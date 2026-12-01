@@ -17,8 +17,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { tonight } from './tasks.mjs';
 import { resolve, mark, menu } from './kernel.mjs';
-import { recall } from './inherit.mjs';
-import { ladder, sameCall, remember } from './chambers.mjs';
+import { ladder, sameCall, remember, recall } from './chambers.mjs';
 import { ask } from './ollama.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));

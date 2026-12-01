@@ -2,189 +2,403 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sovereign Reach</title>
-<meta name="description" content="A small local AI model that reaches for a tool instead of guessing. The tool runs real code, and the tool's answer is the one kept — so a tiny model on your own machine can beat a big rented one on anything a computer can check.">
+<meta name="description" content="A small AI model on your own machine that picks a tool and does not guess. Measured against a bigger model, with every pass mark published first and every miss kept on the page.">
+<meta name="theme-color" content="#02070c">
 <style>
-  :root{
-    --bg:#0b0f17; --panel:#121826; --panel2:#0e141f; --ink:#e8eef7; --dim:#9fb0c6; --muted:#6b7c95;
-    --line:#223049; --chip:#1a2335; --accent:#5eead4; --accent2:#38bdf8; --good:#4ade80; --bad:#f87171; --gold:#fbbf24; --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
-  }
-  :root:not([data-theme="light"]) {}
-  @media (prefers-color-scheme: light){ :root:not([data-theme="dark"]){
-    --bg:#f6f8fc; --panel:#ffffff; --panel2:#f0f4fa; --ink:#0f1a2b; --dim:#44576f; --muted:#6b7c95;
-    --line:#dbe4f0; --chip:#eef3fa; --accent:#0d9488; --accent2:#0284c7; --good:#15803d; --bad:#b91c1c; --gold:#b45309;
-  }}
-  :root[data-theme="dark"]{
-    --bg:#0b0f17; --panel:#121826; --panel2:#0e141f; --ink:#e8eef7; --dim:#9fb0c6; --line:#223049; --chip:#1a2335; --accent:#5eead4; --accent2:#38bdf8; --good:#4ade80; --bad:#f87171; --gold:#fbbf24;
-  }
-  *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-  .wrap{max-width:860px;margin:0 auto;padding:0 16px 5rem}
-  header{padding:3.2rem 0 1.5rem}
-  .eyebrow{font:600 .8rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
-  h1{font-size:clamp(2rem,6vw,3rem);line-height:1.05;margin:.5rem 0 .3rem;letter-spacing:-.02em}
-  h1 .g{background:linear-gradient(100deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-  .tag{font-size:1.2rem;color:var(--dim);max-width:44ch}
-  h2{font-size:1.5rem;margin:2.8rem 0 .4rem;letter-spacing:-.01em;scroll-margin-top:1rem}
-  h3{font-size:1rem;margin:1.2rem 0 .3rem;color:var(--dim)}
-  p{margin:.5rem 0}
-  a{color:var(--accent2)}
-  .lede{font-size:1.1rem;color:var(--ink)}
-  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:1.1rem 1.2rem;margin:1rem 0}
-  .thesis{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:12px;padding:1rem 1.2rem;margin:1.2rem 0}
-  code{font:.9em var(--mono);background:var(--chip);padding:.1em .4em;border-radius:5px}
-  .mono{font-family:var(--mono)}
-  .pill{display:inline-block;font:600 .72rem var(--mono);text-transform:uppercase;letter-spacing:.08em;padding:.2em .6em;border-radius:999px;border:1px solid var(--line);color:var(--dim);background:var(--chip)}
-  .pill.good{color:var(--good);border-color:color-mix(in srgb,var(--good) 40%,transparent)}
-  .pill.bad{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 40%,transparent)}
-  button{font:inherit;cursor:pointer}
-  .ex{display:flex;flex-wrap:wrap;gap:.4rem;margin:.6rem 0}
-  .ex button{background:var(--chip);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:.35rem .8rem;font-size:.85rem}
-  .ex button:hover{border-color:var(--accent)}
-  textarea,input{width:100%;background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:.6rem .8rem;font:.95rem var(--mono)}
-  .go{background:linear-gradient(100deg,var(--accent),var(--accent2));color:#06231f;border:0;border-radius:10px;padding:.65rem 1.4rem;font-weight:800;margin:.7rem 0}
-  .flow{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;font:.82rem var(--mono);color:var(--dim);margin:.6rem 0}
-  .flow b{color:var(--ink)} .flow .s{color:var(--accent)}
-  .out{margin-top:.8rem;display:grid;gap:.7rem}
-  .lane{border:1px solid var(--line);border-radius:11px;padding:.8rem 1rem;background:var(--panel2)}
-  .lane h4{margin:0 0 .35rem;font:700 .8rem var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--dim)}
-  .lane .big{font:800 1.3rem var(--mono)}
-  .reach{color:var(--accent)} .ans{color:var(--good)} .refused{color:var(--bad)}
-  table{width:100%;border-collapse:collapse;font-size:.9rem;margin:.6rem 0}
-  th,td{text-align:left;padding:.45rem .5rem;border-bottom:1px solid var(--line);vertical-align:top}
-  th{color:var(--muted);font:600 .72rem var(--mono);text-transform:uppercase;letter-spacing:.06em}
-  .scroll{overflow-x:auto}
-  ul{margin:.4rem 0 .4rem 0;padding-left:1.2rem} li{margin:.3rem 0}
-  .grid2{display:grid;gap:.8rem} @media(min-width:640px){.grid2{grid-template-columns:1fr 1fr}}
-  .role{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:.9rem 1rem}
-  .role b{color:var(--accent)}
-  .diagram{font:.8rem var(--mono);color:var(--dim);white-space:pre;overflow-x:auto;background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:1rem;margin:.8rem 0;line-height:1.5}
-  footer{margin-top:3rem;padding-top:1.3rem;border-top:1px solid var(--line);color:var(--muted);font-size:.86rem}
-  .note{color:var(--gold)}
-  .dim{color:var(--dim)}
-  h3{margin:1.6rem 0 .4rem;font-size:1.05rem}
+/* house.css — the AI Native house standard: one token sheet, one kit. Every page is built from these and nothing else.
+   HERO · RECEIPTS · THE STACK · THE GLASS · HONEST EXPANDER. The law of the page: the loudest true number leads, every
+   caveat waits behind a click, and no section is prose. Fonts are the house's three faces, served from the page. */
+@font-face{font-family:'Fraunces';src:url('vendor/fonts/fraunces/files/fraunces-latin-full-italic.woff2') format('woff2');font-weight:100 900;font-style:italic;font-display:swap}
+@font-face{font-family:'Fraunces';src:url('vendor/fonts/fraunces/files/fraunces-latin-full-normal.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:'Hanken Grotesk';src:url('vendor/fonts/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2') format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:'JetBrains Mono';src:url('vendor/fonts/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2') format('woff2');font-weight:100 800;font-display:swap}
+:root{color-scheme:dark;--bg:#02070c;--bg2:#060e18;--panel:#081320;--ink:#e9f2f6;--soft:#aebecb;--muted:#6f8698;--cyan:#49e8c8;--cyan-dim:#1f6a60;--gold:#ffcf6a;--red:#ff6b6b;--line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.055);--display:'Fraunces',Georgia,serif;--sans:'Hanken Grotesk',system-ui,-apple-system,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;--gut:max(20px,env(safe-area-inset-left,0px));--gutr:max(20px,env(safe-area-inset-right,0px))}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{line-height:1.5;font-size:16px}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1080px;margin:0 auto;padding-left:var(--gut);padding-right:var(--gutr)}
+.mono{font-family:var(--mono)}
+em{font-style:italic;font-family:var(--display);font-weight:600}
+code{font:500 .88em var(--mono);color:var(--cyan);overflow-wrap:anywhere}
+.pass{color:var(--cyan)}.fail{color:var(--red)}.pend{color:var(--gold)}.dim{color:var(--muted)}
+
+/* HERO: the crystal behind the headline */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;overflow:hidden;background:radial-gradient(120% 90% at 70% 18%,#0a1826 0%,var(--bg) 58%)}
+#crystal{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0}
+.hero-shade{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(2,7,12,.78) 0%,rgba(2,7,12,.34) 46%,rgba(2,7,12,0) 70%),radial-gradient(130% 110% at 50% 42%,transparent 50%,rgba(2,6,12,.7) 100%)}
+.hero .wrap{position:relative;z-index:2;width:100%;padding-block:12vh;pointer-events:none}
+.hero .wrap>*{pointer-events:auto}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.34em;text-transform:uppercase;color:var(--muted);margin:0}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(44px,9vw,104px);line-height:.98;letter-spacing:-.02em;margin:18px 0 0;text-wrap:balance;max-width:14ch}
+h1 em{color:var(--cyan)}
+.sub{font-size:clamp(16px,2.3vw,21px);color:var(--soft);max-width:46ch;margin:26px 0 0;line-height:1.55}
+.cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:38px}
+.btn{display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);font-size:13.5px;letter-spacing:.02em;padding:13px 20px;min-height:46px;border-radius:999px;text-decoration:none;transition:.18s ease;white-space:nowrap;cursor:pointer;border:1px solid transparent;background:none;color:var(--ink)}
+.btn.primary{background:var(--cyan);color:#021310;font-weight:700}
+.btn.primary:hover{transform:translateY(-2px);box-shadow:0 10px 30px -12px var(--cyan)}
+.btn.ghost{border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--cyan);color:var(--cyan)}
+.btn:disabled{opacity:.5;cursor:default;transform:none}
+.facet{position:absolute;z-index:3;left:var(--gut);bottom:22px;font:500 12px/1.5 var(--mono);color:var(--soft);max-width:min(560px,calc(100vw - 40px));min-height:18px;pointer-events:none}
+.facet b{color:var(--ink);font-weight:500}
+
+/* SECTIONS */
+section{position:relative;z-index:2}
+.pad{padding-block:clamp(72px,11vh,140px)}
+.alt{background:linear-gradient(180deg,var(--bg),#040b14);border-top:1px solid var(--line2)}
+.deep{background:var(--bg2);border-top:1px solid var(--line2);border-bottom:1px solid var(--line2)}
+.kline{font-family:var(--mono);font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--cyan);margin:0 0 20px}
+.claim{font-family:var(--display);font-weight:400;font-size:clamp(30px,5.2vw,58px);line-height:1.05;letter-spacing:-.015em;text-wrap:balance;max-width:20ch;margin:0}
+.claim b{font-weight:600}
+.claim em{color:var(--cyan)}
+.lede{color:var(--soft);font-size:clamp(15px,1.9vw,18px);line-height:1.6;max-width:52ch;margin:26px 0 0}
+.lede b{color:var(--ink);font-weight:600}
+
+/* RECEIPTS: the number is the hero */
+/* a receipt's number is sized by its own column (cqi), so a long before→after never pushes a receipt off the page:
+   by default a number of up to 11 characters fits; a row of short numbers (7 or fewer) may be marked .loud */
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:64px;border-top:1px solid var(--line);padding-top:48px}
+.stats.loud{--fit:21cqi}
+.stat{min-width:0;container-type:inline-size}
+.stat .n{font-family:var(--mono);font-weight:700;font-size:clamp(30px,4.2vw,56px);font-size:clamp(30px,var(--fit,14.2cqi),76px);line-height:1;letter-spacing:-.02em;white-space:nowrap}
+.stat .n .was{color:var(--muted)}.stat .n .arrow{color:var(--cyan-dim);padding:0 .12em}.stat .n .now{color:var(--cyan)}.stat .n .bad{color:var(--red)}.stat .n .wait{color:var(--gold)}
+.stat .lab{color:var(--soft);font-size:14px;margin-top:16px;line-height:1.5;max-width:28ch}
+.stat .lab b{color:var(--ink);font-weight:600}
+.src{display:inline-block;font:500 11px/1 var(--mono);letter-spacing:.06em;color:var(--muted);text-decoration:none;margin-top:10px;border-bottom:1px dotted var(--muted);padding-bottom:2px}
+.src:hover{color:var(--cyan);border-color:var(--cyan)}
+.wins{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:42px}
+.win{border:1px solid var(--line2);border-radius:16px;padding:26px 22px;background:var(--panel)}
+.win .wn{font-family:var(--mono);font-weight:700;font-size:clamp(26px,3.6vw,42px);color:var(--cyan);letter-spacing:-.02em;line-height:1;white-space:nowrap}
+.win .wn .of{color:var(--muted)}
+.win .wl{color:var(--soft);font-size:13px;margin-top:12px;line-height:1.5}
+
+/* CARDS */
+.acts{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+.acts.two{grid-template-columns:repeat(2,1fr)}
+.act{position:relative;display:flex;flex-direction:column;background:linear-gradient(180deg,var(--panel),#050c15);border:1px solid var(--line2);border-radius:18px;padding:28px 24px 24px;text-decoration:none;transition:.2s ease;overflow:hidden}
+a.act:hover,.act.lift:hover{border-color:var(--cyan);transform:translateY(-4px);box-shadow:0 24px 60px -34px #000}
+.act::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(73,232,200,.10),transparent 60%)}
+.act:hover::before{opacity:1}
+.act .num{font-family:var(--mono);font-size:12px;letter-spacing:.22em;color:var(--muted)}
+.act h3{font-family:var(--display);font-weight:500;font-size:26px;letter-spacing:-.01em;margin:14px 0 0}
+.act p{color:var(--soft);font-size:14.5px;line-height:1.55;margin:10px 0 0;flex:1}
+.act .go{font-family:var(--mono);font-size:12.5px;color:var(--cyan);margin-top:18px;display:inline-flex;gap:7px;align-items:center}
+
+/* THE STACK: one line per layer */
+.stack{margin-top:44px;border:1px solid var(--line2);border-radius:18px;overflow:hidden;background:#040b13}
+.srow{display:grid;grid-template-columns:64px minmax(0,1fr);align-items:center;border-top:1px solid var(--line2);padding:16px 22px;transition:.16s}
+.srow:first-child{border-top:none}
+.srow:hover{background:#08141f}
+.srow .d{font-family:var(--mono);font-size:12px;color:var(--cyan);letter-spacing:.12em}
+.srow .nm{display:flex;gap:6px 14px;align-items:baseline;flex-wrap:wrap;min-width:0}
+.srow .nm b{font-family:var(--display);font-weight:500;font-size:19px}
+.srow .nm span{color:var(--soft);font-size:14px;min-width:0;overflow-wrap:anywhere}
+.srow.red .d{color:var(--red)}.srow.gold .d{color:var(--gold)}
+.tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.tag.off{color:var(--muted);border:1px solid var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.spark{display:block;width:100%;max-width:520px;height:64px;margin:12px 0 0}
+.tag.cy{color:var(--cyan);border:1px solid rgba(73,232,200,.32)}
+.tag.gd{color:var(--gold);border:1px solid rgba(255,207,106,.34);animation:breathe 2.4s ease-in-out infinite}
+.tag.rd{color:var(--red);border:1px solid rgba(255,107,107,.4)}
+/* in a stack row the words are soft; a verdict tag keeps its own colour there, so a failure reads red */
+.srow .nm .tag.off{color:var(--muted)}.srow .nm .tag.cy{color:var(--cyan)}.srow .nm .tag.gd{color:var(--gold)}.srow .nm .tag.rd{color:var(--red)}
+@keyframes breathe{50%{opacity:.55}}
+
+/* THE GLASS: it runs here, on the visitor's own device */
+.glass{margin-top:44px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,#07121d,#040b13);padding:26px 24px;box-shadow:0 30px 80px -50px #000,inset 0 1px 0 rgba(255,255,255,.04)}
+.glass h3{font-family:var(--display);font-weight:500;font-size:24px;margin:0 0 6px}
+.glass .hint{color:var(--soft);font-size:14px;margin:0 0 16px;max-width:60ch}
+.glass .out{font:500 13px/1.6 var(--mono);color:var(--soft);margin:14px 0 0;min-height:22px}
+.glass textarea,.glass input,.glass select{font:500 13px/1.5 var(--mono);color:var(--ink);background:rgba(2,7,12,.75);border:1px solid var(--line);border-radius:10px;padding:10px 12px;max-width:100%;min-height:42px}
+.glass textarea{width:100%;min-height:128px}
+.glass label{font:500 11px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:inline-flex;flex-direction:column;gap:5px}
+.row{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.box{border:1px solid var(--line2);border-radius:14px;padding:14px 16px;background:rgba(2,7,12,.5);min-width:0}
+.box h4{font:500 11px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+pre{font:500 12.5px/1.55 var(--mono);color:var(--ink);margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.wall svg{width:100%;height:auto;display:block}
+.wall rect{cursor:pointer;transition:opacity .15s}
+.wall rect:hover{opacity:.7}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;margin:12px 0 0;font:500 11.5px/1.4 var(--mono);color:var(--muted)}
+.key i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+
+/* PROOF + THE HONEST EXPANDER */
+.proof{text-align:center}
+.proof .hl{font-family:var(--display);font-style:italic;font-weight:500;font-size:clamp(38px,8vw,88px);line-height:1;letter-spacing:-.02em;margin:0}
+.proof .hl .a{color:var(--muted)}.proof .hl .b{color:var(--cyan)}
+.proof .sub2{color:var(--soft);margin:24px auto 0;max-width:42ch;font-size:16px}
+.links{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:36px}
+.plink{font-family:var(--mono);font-size:13px;text-decoration:none;color:var(--ink);border:1px solid var(--line);padding:11px 18px;border-radius:999px;transition:.18s;min-height:44px;display:inline-flex;align-items:center}
+.plink:hover{border-color:var(--cyan);color:var(--cyan)}
+details.honest{max-width:680px;margin:22px auto 0;border:1px solid var(--line2);border-radius:14px;background:#040b13;text-align:left}
+details.honest:first-of-type{margin-top:52px}
+details.honest summary{font-family:var(--mono);font-size:12.5px;letter-spacing:.04em;color:var(--muted);padding:16px 20px;cursor:pointer;list-style:none;min-height:48px}
+details.honest summary::-webkit-details-marker{display:none}
+details.honest summary::before{content:"+ ";color:var(--cyan)}
+details.honest[open] summary::before{content:"– "}
+details.honest .in{padding:0 20px 20px;color:var(--soft);font-size:14px;line-height:1.6}
+details.honest .in p{margin:0 0 10px}
+details.honest .in b{color:var(--ink)}
+details.honest .in a{color:var(--cyan)}
+
+footer{border-top:1px solid var(--line2);padding-block:46px;position:relative;z-index:2}
+.frow{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.brand{font-family:var(--display);font-size:22px}
+.taglist{font-family:var(--mono);font-size:12px;color:var(--muted);line-height:1.9;letter-spacing:.02em}
+.taglist span{color:var(--cyan)}
+.fnote{font-family:var(--mono);font-size:11.5px;color:var(--muted);margin-top:14px;letter-spacing:.02em;line-height:1.8}
+.fnote a{color:var(--soft)}
+
+/* MOTION */
+.js .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.js .reveal.in{opacity:1;transform:none}
+@media(max-width:860px){.acts{grid-template-columns:repeat(2,1fr)}.wins{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){.stats{grid-template-columns:1fr;gap:40px}.two{grid-template-columns:1fr}.hero-shade{background:linear-gradient(180deg,rgba(2,7,12,.2) 0%,rgba(2,7,12,.82) 62%)}.hero{align-items:flex-end}.hero .wrap{padding-block:9vh}}
+@media(max-width:680px){.acts,.acts.two{grid-template-columns:1fr}.srow{grid-template-columns:48px minmax(0,1fr);padding:14px 16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .reveal{opacity:1;transform:none;transition:none}.tag.gd{animation:none}.btn,.act{transition:none}}
+.hero h1{max-width:13ch}
+.chart{margin-top:44px;max-width:760px}.chart svg{width:100%;height:auto;display:block}
+.chart .cl{font:500 13px 'JetBrains Mono',monospace;fill:#aebecb}.chart .cn{font:500 12px 'JetBrains Mono',monospace;fill:#6f8698}.chart .ce2{fill:#49e8c8}
+.chart .cr{fill:#3a4d5e}.chart .ce{fill:#49e8c8}
+.flow{margin-top:44px}.flow svg{width:100%;height:auto;display:block;max-width:860px}
+.flow .fb{fill:#081320;stroke:rgba(255,255,255,.14)}.flow .fk{fill:#081320;stroke:#49e8c8}.flow .ft{font:600 14px 'Hanken Grotesk',sans-serif;fill:#e9f2f6}.flow .fs{font:500 11px 'JetBrains Mono',monospace;fill:#6f8698}.flow .fa{stroke:#1f6a60;stroke-width:2;fill:none}.flow .fr{fill:#ff6b6b;font:500 11px 'JetBrains Mono',monospace}
+.steps{margin:34px 0 0;padding-left:1.2em;color:var(--soft);max-width:56ch}.steps li{margin:.5em 0}
+.glass{text-align:left}.glass+.glass{margin-top:22px}
+.ex{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.ex button{font:500 12.5px var(--mono);color:var(--soft);background:rgba(2,7,12,.6);border:1px solid var(--line);border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer}
+.ex button:hover,.ex button:focus-visible{color:var(--cyan);border-color:var(--cyan)}
+.glass label{display:flex;margin:0 0 12px}.glass label input{width:100%}
+.glass .two{margin-top:14px}
+.box .big{font:700 22px var(--mono);color:var(--cyan);overflow-wrap:anywhere}.box .no{color:var(--red)}.box p{margin:6px 0 0;color:var(--soft);font-size:13.5px}
+.trace{margin-top:44px;max-width:760px}.trace .q{color:var(--ink);font-size:15px;margin:0 0 6px}.trace ol{margin:6px 0 10px;padding-left:1.2em;color:var(--soft);font-size:14.5px}.trace li{margin:.4em 0}.trace b{color:var(--ink)}
+.srow .mono{font-size:.86em;color:var(--muted)}
+.act h3{font-size:21px}
+details.honest .in ol,details.honest .in ul{margin:0 0 10px;padding-left:1.2em}details.honest .in li{margin:.35em 0}
+details.fold{border:1px solid var(--line2);border-radius:14px;margin:12px 0;background:#040b13}
+details.fold>summary{padding:16px 20px;cursor:pointer;font-weight:600;min-height:48px}
+details.fold>.in{padding:0 20px 20px;color:var(--soft);font-size:14.5px;line-height:1.6;overflow-x:auto}
+details.fold h3{font-family:var(--display);font-weight:500;font-size:21px;color:var(--ink);margin:26px 0 6px}
+details.fold b{color:var(--ink)}details.fold a{color:var(--cyan)}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:13.5px;margin:10px 0}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line2);vertical-align:top}
+th{font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+ul.marks{list-style:none;padding:0;margin:10px 0}ul.marks li{margin:.55em 0}
+#result .wins{margin-top:28px}
+@media(max-width:760px){.hero .wrap{padding-bottom:84px}}
 </style>
 </head>
 <body>
-<div class="wrap">
-<header>
-  <div class="eyebrow">Sovereign Reach</div>
-  <h1>A small model that <span class="g">reaches for a tool</span> instead of guessing.</h1>
-  <p class="tag">On anything a computer can check, a tiny model on your own machine beats a big one in the cloud — because it doesn't try to remember the answer. It runs it.</p>
+<header class="hero" id="top">
+  <canvas id="crystal" role="img" aria-label="A crystal of faces. Each lit face is one pass mark: cyan when it was met, red when it was missed and kept, gold while it is still being sealed."></canvas>
+  <div class="hero-shade"></div>
+  <div class="wrap">
+    <p class="eyebrow">AI Native Solutions · Sovereign Reach</p>
+    <h1>A small AI that reaches for a <em>tool.</em></h1>
+    <p class="sub">A small AI model on your own machine does not guess. It picks a tool, the tool runs, and the tool's answer is the one kept. Every run is on this page, the losses too.</p>
+    <div class="cta"><a class="btn primary" href="#result">See the numbers →</a><a class="btn ghost" href="#glass">Try it yourself</a></div>
+  </div>
+  <p class="facet" id="facet" aria-live="polite">9 of 12 pass marks met · 3 missed and kept · 1 still sealing · point at the crystal to read each face</p>
 </header>
 
-<h2 id="what">What this is, in plain words</h2>
-<p class="lede">Ask a large language model "what is the first part of the fingerprint of the word <i>abc</i>?" and it will often give you a confident, wrong answer that <em>looks</em> exactly right. It's recalling, not computing, and recall can be sure of a lie.</p>
-<p>Sovereign Reach turns that around. A small model — the kind that runs on your own laptop, offline, for free — is given a set of <b>tools</b>: little pieces of real code that multiply, hash, count letters, work out a weekday. When it's asked a checkable question, it does not answer. It <b>reaches</b> for the one tool that fits and fills in the arguments. The tool runs, and <b>the tool's answer is the one kept.</b> The model's only job is to point at the right tool.</p>
-<div class="thesis">A 0.5-billion model that reaches for a hash beats a 70-billion model that recalls one — because the reach can't be confidently wrong. This is the whole estate's rule made into one organ: <b>the model is not the mind; the check is.</b></div>
+<section class="pad" id="result">
+  <div class="wrap">
+    <p class="kline reveal">Measured, not claimed</p>
+    <h2 class="claim reveal">Each number has its run file <b>one click away.</b></h2>
+    <div class="stats"><div class="stat reveal"><div class="n"><span class="was">8</span><span class="arrow">→</span><span class="now">20</span></div><div class="lab">right answers out of 30 for <b>the tiny model (0.5B)</b>: before and after it was shown calls another model got right.</div><a class="src" href="runs/inherit-20261203-qwen2.5_0.5b.json">receipt: the memory run ↗</a></div><div class="stat reveal"><div class="n"><span class="now">18</span><span class="was" style="font-size:.42em"> of 96</span></div><div class="lab">questions that needed the big model at all, when two models had to agree.</div><a class="src" href="runs/revolver2-20261205_20261206_20261207.json">receipt: round 2, every answer ↗</a></div><div class="stat reveal"><div class="n"><span class="wait">…</span></div><div class="lab">Round 3 runs each model alone and then inside the system. <b>Sealing now.</b></div></div></div>
+    
+    <div class="wins"><div class="win reveal"><div class="wn">0</div><div class="wl">wrong answers let through in 96 when two models had to agree. Smallest first, alone, let through 5.</div></div><div class="win reveal"><div class="wn" style="color:var(--red)">3</div><div class="wl">of 12 pass marks missed. Each one is kept below, in red.</div></div></div>
+  </div>
+</section>
 
-<h2 id="start">Start here — try it</h2>
-<p>Pick a question. You'll see two things: what a <b>small model with tools</b> does (it reaches, the tool runs, you get the checked answer), and what the same model does if it just <b>guesses</b> (it's refused — on a checkable task, a guess is not allowed).</p>
-<div class="ex" id="examples"></div>
-<div class="card">
-  <h3>The question</h3>
-  <input id="q" value="What are the first 8 hex characters of the SHA-256 hash of the text &quot;abc&quot;?" aria-label="question">
-  <h3 style="margin-top:.8rem">How the small model reaches (the line it would emit)</h3>
-  <input id="call" class="mono" value="TOOL: sha256_8(&quot;abc&quot;)" aria-label="the model's tool call">
-  <div class="flow"><span>question</span><span class="s">→</span><b>small model picks a tool</b><span class="s">→</span><b>tool runs (real code)</b><span class="s">→</span><span class="ans">checked answer</span></div>
-  <button class="go" id="run">Run it</button>
-  <div class="out" id="out"></div>
-</div>
-<p class="note" id="menuhint"></p>
+<section class="pad alt" id="start">
+  <div class="wrap">
+    <p class="kline reveal">Start here</p>
+    <h2 class="claim reveal">Four steps. <b>No sign-up.</b></h2>
+    <ol class="steps reveal">
+      <li>Press one of the questions in the box below.</li>
+      <li>Press <b>Run it</b>. The tool runs here, in your browser.</li>
+      <li>Read the answer the tool gave. That is the one kept.</li>
+      <li>Now change the line to a plain guess, and run it again. It is turned away.</li>
+    </ol>
+  </div>
+</section>
 
-<h2 id="how">How it works</h2>
-<p>Four small parts, each doing one plain thing. The code you see below is the exact code that just ran above — it's injected into this page from the gated kernel, so the live demo and the proven logic are the same file.</p>
-<div class="diagram">  a checkable question
-          │
-          ▼
-  ┌─────────────────┐     the small model is shown a menu of tools and told:
-  │   SMALL MODEL   │     "do not work it out — reach for the one tool that fits."
-  └────────┬────────┘
-           │  TOOL: multiply(17, 23)
-           ▼
-  ┌─────────────────┐   READER   turns that line into a tool name + arguments
-  │   THE  READER   │            (forgiving of spacing, quotes, named or positional args)
-  └────────┬────────┘
-           ▼
-  ┌─────────────────┐   RUNNER   runs the tool — real, re-runnable code.
-  │   THE  RUNNER   │            A bad argument is a clean refusal, never a crash.
-  └────────┬────────┘            A direct guess, with no tool, is REFUSED.
-           ▼
-  ┌─────────────────┐   MARK     the tool's answer is compared to the known answer.
-  │    THE  MARK    │            No model judges anything — code does.
-  └─────────────────┘</div>
-<ul>
-  <li><b>The rail</b> — the tools. Each is a pure function anyone can re-run: multiply, add, remainder, last digit of a power, is-it-prime, letter count, SHA-256, days between dates, weekday, digit sum, which-is-larger, compare. A tool can't be confidently wrong: it computes.</li>
-  <li><b>The reader</b> — reads the model's line into a tool name and its arguments, however the model phrased it.</li>
-  <li><b>The runner</b> — runs the tool. If the model reached for a tool that doesn't fit the argument, that's a clean refusal, not a crash. And on a checkable task, a model that answers <em>directly</em> — from its weights — is refused. It has to reach.</li>
-  <li><b>The mark</b> — did the tool's answer match the known answer? Decided by code, the same way the rest of the estate decides: never by a model's opinion.</li>
-</ul>
+<section class="pad proof" id="glass">
+  <div class="wrap">
+    <h2 class="hl reveal"><span class="a">Don't trust us.</span><br><span class="b">Run it.</span></h2>
+    <p class="sub2 reveal">This is the same code the tests check. It runs on your device, and it sends nothing.</p>
+    <div class="glass reveal">
+      <h3>Ask a question a tool can check</h3>
+      <div class="ex" id="examples"></div>
+      <label>The question<input id="q" value="What is 17 times 23?"></label>
+      <label>The one line a small model replies with<input id="call" value="TOOL: multiply(17, 23)"></label>
+      <div class="row"><button id="run" class="btn primary" type="button">Run it</button></div>
+      <div class="two" id="out" aria-live="polite"></div>
+      <p class="out" id="menuhint"></p>
+    </div>
+    <div class="glass reveal" id="sum">
+      <h3>Your own numbers</h3>
+      <p class="hint">In round 2, the big model was needed for 18 of 96 questions. Put in your own numbers to see that share on your work.</p>
+      <div class="row"><label>Questions a month<input id="sq" inputmode="numeric" value="10000"></label><label>What one big-model call costs you<input id="sc" inputmode="decimal" value="1"></label><button id="sgo" class="btn ghost" type="button">Work it out</button></div>
+      <p class="out" id="sout" aria-live="polite">10,000 big-model calls become 1,875.</p>
+    </div>
+  </div>
+</section>
 
-<h2 id="measure">The proof: what was measured</h2>
-<p>A claim only counts if it is measured. Every test below had its pass marks published before it ran. Code marks every answer. No model judges. The failures are shown beside the passes.</p>
-<!-- ⟦PROOF-BEGIN⟧ written from runs/ by make-proof.mjs — do not edit here -->
-<h3>1. A small model with tools against a raw 7B</h3>
-<p>The small model must answer by calling a tool. The 7B answers from its own weights. Each run is 30 fresh questions.</p>
-<div class="scroll"><table><tr><th>Small model</th><th>Right with tools</th><th>Reached for a tool</th><th>Raw 7B right</th></tr><tr><td>the 0.5B</td><td>9 of 30</td><td>9 of 30</td><td>12 of 30</td></tr><tr><td>the 1B</td><td>24 of 30</td><td>25 of 30</td><td>18 of 30</td></tr></table></div>
-<p>The 0.5B lost. It only called a tool 9 times in 30. The 1B won. The two runs used different questions, so they are not a like-for-like pair.</p>
-<h3>2. The inheritance: a skill carried in memory, not in the model</h3>
-<p>The estate kept 24 correct tool calls made by the 1B. The 0.5B, from a different maker, was shown the 4 most similar ones. Code picked them. No model was retrained.</p>
-<div class="scroll"><table><tr><th>Arm</th><th>Right</th><th>Reached for a tool</th></tr><tr><td>the 0.5B, bare</td><td>8 of 30</td><td>9 of 30</td></tr><tr><td>the 0.5B, with the remembered calls</td><td>20 of 30</td><td>21 of 30</td></tr><tr><td>the 7B, raw, no tools</td><td>10 of 30</td><td>n/a</td></tr></table></div>
-<ul><li><span class="pill good">pass</span> <b>I1.</b> With the memory, it reaches for a tool at least 20 times in 30. <span class="dim">21</span></li><li><span class="pill good">pass</span> <b>I2.</b> With the memory, it gets more right than the raw 7B. <span class="dim">20 against 10</span></li><li><span class="pill good">pass</span> <b>I3.</b> With the memory, it gets at least 8 more right than itself bare. <span class="dim">12 more</span></li></ul>
+<section class="pad" id="how">
+  <div class="wrap">
+    <p class="kline reveal">How it works</p>
+    <h2 class="claim reveal">The model points. <b>The tool answers.</b></h2>
+    <p class="lede reveal">A model that works a sum out in its head can be sure and wrong. So this one is not asked to. It picks a tool, and code does the rest.</p>
+    <div class="flow reveal"><svg viewBox="0 0 860 300" role="img" aria-label="A question goes to a small model. The model picks a tool. The reader reads its line. The runner runs the tool. Code marks the answer. A memory of right calls feeds the model, and a second model must make the same call before an answer is kept. A plain guess is turned away.">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f6a60"/></marker></defs>
+<rect class="fb" x="10" y="110" width="130" height="64" rx="12"/><text class="ft" x="75" y="138" text-anchor="middle">A question</text><text class="fs" x="75" y="158" text-anchor="middle">a tool can check</text>
+<rect class="fk" x="190" y="110" width="140" height="64" rx="12"/><text class="ft" x="260" y="138" text-anchor="middle">Small model</text><text class="fs" x="260" y="158" text-anchor="middle">picks a tool</text>
+<rect class="fb" x="380" y="110" width="120" height="64" rx="12"/><text class="ft" x="440" y="138" text-anchor="middle">Reader</text><text class="fs" x="440" y="158" text-anchor="middle">reads the line</text>
+<rect class="fb" x="550" y="110" width="120" height="64" rx="12"/><text class="ft" x="610" y="138" text-anchor="middle">Runner</text><text class="fs" x="610" y="158" text-anchor="middle">runs the tool</text>
+<rect class="fk" x="720" y="110" width="130" height="64" rx="12"/><text class="ft" x="785" y="138" text-anchor="middle">Mark</text><text class="fs" x="785" y="158" text-anchor="middle">code checks it</text>
+<path class="fa" d="M140 142H186" marker-end="url(#ah)"/><path class="fa" d="M330 142H376" marker-end="url(#ah)"/><path class="fa" d="M500 142H546" marker-end="url(#ah)"/><path class="fa" d="M670 142H716" marker-end="url(#ah)"/>
+<rect class="fb" x="190" y="14" width="140" height="56" rx="12"/><text class="ft" x="260" y="38" text-anchor="middle">Memory</text><text class="fs" x="260" y="56" text-anchor="middle">calls that were right</text>
+<path class="fa" d="M260 70V106" marker-end="url(#ah)"/>
+<rect class="fb" x="190" y="222" width="140" height="56" rx="12"/><text class="ft" x="260" y="246" text-anchor="middle">Second model</text><text class="fs" x="260" y="264" text-anchor="middle">must make the same call</text>
+<path class="fa" d="M260 222V178" marker-end="url(#ah)"/>
+<path class="fa" d="M785 110V42H334" marker-end="url(#ah)"/><text class="fs" x="560" y="34" text-anchor="middle">an agreed call is remembered</text>
+<text class="fr" x="610" y="204" text-anchor="middle">a plain guess is turned away</text>
+</svg></div>
+    <div class="box reveal trace"><h4>One real question from round 2, step by step</h4><p class="q">Which is larger, 41.75 or 42.25? Give the number only.</p><ol><li><b>The tiny model (0.5B)</b> called a tool, and it ran. One model is not enough, so the next model was asked.</li><li><b>The small model (1B)</b> called a tool, and it ran. Its call did not match the first one, so a third model was asked.</li><li><b>The big model (7B)</b> called a tool, and it ran. Its call matched the one from the small model (1B). <b>Two agreed, so this answer was kept.</b></li></ol><p class="q">The kept answer was <b class="pass">right</b>. The first model's call ran too, but no other model made the same call. So it was not kept.</p><a class="src" href="runs/revolver2-20261205_20261206_20261207.json">receipt: question 20261205-6 in the round 2 file ↗</a></div>
+  </div>
+</section>
+
+<section class="pad alt" id="built">
+  <div class="wrap">
+    <p class="kline reveal">How it is built</p>
+    <h2 class="claim reveal">Eight small parts. <b>One job each.</b></h2>
+    <div class="stack reveal"><div class="srow" title="kernel.mjs"><div class="d">01</div><div class="nm"><b>The tools</b><span>Small pieces of real code. They multiply, count letters, find a weekday. A tool cannot guess.</span><span class="tag cy">tested on every change</span></div></div><div class="srow" title="kernel.mjs"><div class="d">02</div><div class="nm"><b>The reader</b><span>Reads the model's one line, and finds the tool name and the values in it.</span><span class="tag cy">tested on every change</span></div></div><div class="srow" title="kernel.mjs"><div class="d">03</div><div class="nm"><b>The runner</b><span>Runs the tool. A plain guess with no tool is turned away.</span><span class="tag cy">tested on every change</span></div></div><div class="srow" title="kernel.mjs"><div class="d">04</div><div class="nm"><b>The mark</b><span>Code compares the tool's answer to the known answer. No model judges.</span><span class="tag cy">tested on every change</span></div></div><div class="srow" title="chambers.mjs"><div class="d">05</div><div class="nm"><b>The memory</b><span>Keeps tool calls that were right, and shows the closest few to the next model.</span><span class="tag cy">tested on every change</span></div></div><div class="srow" title="chambers.mjs"><div class="d">06</div><div class="nm"><b>The turns</b><span>Smallest model first. If it fails, the next one takes the same question.</span><span class="tag cy">tested on every change</span></div></div><div class="srow" title="chambers.mjs"><div class="d">07</div><div class="nm"><b>Two must agree</b><span>An answer is kept only when two different models make the same call.</span><span class="tag cy">tested on every change</span></div></div><div class="srow" title="tasks.mjs"><div class="d">08</div><div class="nm"><b>The question maker</b><span>Makes fresh questions from a number, so a set cannot be learned by heart.</span><span class="tag cy">tested on every change</span></div></div></div>
+    <p class="lede reveal">Each part is tested by breaking it on purpose, on every change. <a href="https://github.com/sjgant80-hub/sovereign-reach/actions">See the latest test run ↗</a></p>
+  </div>
+</section>
+
+<section class="pad" id="marks">
+  <div class="wrap">
+    <p class="kline reveal">Pass marks made public before each run</p>
+    <h2 class="claim reveal">9 of 12 met. <b>3 missed, and kept.</b></h2>
+    <div class="stack reveal"><div class="srow red"><div class="d">H1</div><div class="nm"><span>The tiny model (0.5B) with tools gets more right than the big model alone. <span class="mono">9 against 12</span></span><span class="tag rd">missed · kept</span></div></div><div class="srow"><div class="d">H2</div><div class="nm"><span>The small model (1B) with tools gets more right than the big model alone. <span class="mono">24 against 18</span></span><span class="tag cy">met</span></div></div><div class="srow"><div class="d">I1</div><div class="nm"><span>With the memory, it calls a tool at least 20 times in 30. <span class="mono">21</span></span><span class="tag cy">met</span></div></div><div class="srow"><div class="d">I2</div><div class="nm"><span>With the memory, it gets more right than the big model alone. <span class="mono">20 against 10</span></span><span class="tag cy">met</span></div></div><div class="srow"><div class="d">I3</div><div class="nm"><span>With the memory, it gets at least 8 more right than it does without. <span class="mono">12 more</span></span><span class="tag cy">met</span></div></div><div class="srow"><div class="d">R1</div><div class="nm"><span>Taking turns gets at least as many right as one big model. <span class="mono">32 against 32</span></span><span class="tag cy">met</span></div></div><div class="srow"><div class="d">R2</div><div class="nm"><span>Taking turns makes fewer big-model calls. <span class="mono">16 against 32</span></span><span class="tag cy">met</span></div></div><div class="srow"><div class="d">R3</div><div class="nm"><span>Dropping a model that keeps failing does no harm. <span class="mono">no model failed enough to be dropped</span></span><span class="tag cy">met · not tested</span></div></div><div class="srow"><div class="d">R4</div><div class="nm"><span>Taking turns lets no more wrong answers through than one big model. <span class="mono">0 against 0</span></span><span class="tag cy">met</span></div></div><div class="srow red"><div class="d">U1</div><div class="nm"><span>Smallest first gets as many right as one big model, with a quarter of its big-model calls. <span class="mono">91 against 96 right</span></span><span class="tag rd">missed · kept</span></div></div><div class="srow red"><div class="d">U2</div><div class="nm"><span>From an empty memory, the tiny model improves by 15 points in the second half, and the total stays within 3 of the big model. <span class="mono">87.5% then 93.8%; 77 right</span></span><span class="tag rd">missed · kept</span></div></div><div class="srow"><div class="d">U3</div><div class="nm"><span>Making two models agree lets through no more wrong answers than smallest first. <span class="mono">0 against 5</span></span><span class="tag cy">met</span></div></div></div>
+  </div>
+</section>
+
+<section class="pad alt" id="ahead">
+  <div class="wrap">
+    <p class="kline reveal">Said in advance</p>
+    <h2 class="claim reveal">Bigger models are next. <b>Our guess goes up first.</b></h2>
+    <p class="lede reveal">If the system sets the score, a bigger model alone should still lose to a small one inside it. We wrote that down before running it.</p>
+    <div class="stack reveal"><div class="srow gold"><div class="d">B0</div><div class="nm"><span>The bigger model (14B), alone, gets fewer right on the round 3 questions than the small model (1B) in the system.</span><span class="tag gd">sealing now</span></div></div></div>
+  </div>
+</section>
+
+<section class="pad" id="who">
+  <div class="wrap">
+    <p class="kline reveal">Who it is for</p>
+    <h2 class="claim reveal">Work that must be exact. <b>Something for each role.</b></h2>
+    <div class="acts"><div class="act reveal"><h3>The chief executive</h3><p>A small AI on your own machines can be trusted with exact work. The proof is on this page.</p></div><div class="act reveal"><h3>Finance</h3><p>Sums are done by code, not by guesswork. Fewer calls go to the big paid model.</p></div><div class="act reveal"><h3>Operations</h3><p>A wrong number caught late costs a day. Here the number comes from a tool, and it is checked.</p></div><div class="act reveal"><h3>Technology and security</h3><p>It runs on your own hardware, offline. No data leaves the building.</p></div><div class="act reveal"><h3>The teams</h3><p>Nothing new to learn. They ask a question, and they get an answer with the tool call that made it.</p></div><div class="act reveal"><h3>The board</h3><p>You own it. It is open code, with its tests, its failures and its records all public.</p></div></div>
+  </div>
+</section>
+
+<section class="pad alt" id="honest">
+  <div class="wrap">
+    <p class="kline reveal">Said straight</p>
+    <h2 class="claim reveal">What it cannot do. <b>What can go wrong.</b></h2>
+    <details class="honest reveal"><summary>What this does not claim</summary><div class="in">
+      <p><b>Only questions a tool can check.</b> Sums, digits, dates, primes, letter counts and text fingerprints. It says nothing about writing, advice or judgement.</p>
+      <p><b>Small sets.</b> Each run is 30 to 96 questions, on one laptop with 16 GB of memory.</p>
+      <p><b>The big model here is a 7B model on that laptop.</b> It is not a large cloud model. No cloud model was measured.</p>
+      <p><b>The questions come from our own question maker.</b> They are not a public test set.</p>
+      <p><b>A tool that ran is not always the right tool.</b> A model can call the wrong tool and get a wrong answer that passes. That is why two models must agree.</p></div></details>
+    <details class="honest reveal"><summary>What can go wrong</summary><div class="in">
+      <p>3 pass marks were missed: H1, U1, U2. Each is in red above, with what happened.</p>
+      <p>When two models had to agree, it got 95 of 96 right and left 1 unanswered. One big model got 96. It made 210 calls where the big model made 96, most of them small.</p>
+      <p>A memory that keeps every answer let through gets worse, not better. Ours keeps only calls that two models agreed on.</p>
+      <p>A question with no tool for it cannot be answered this way. Someone has to write the tool first.</p></div></details>
+    <details class="honest reveal"><summary>What you pay now, and what changes</summary><div class="in">
+      <p>Most teams pay for a big model on every question, by the call or by the seat. Here the small models run on your own machine, and the big one is asked only when the small ones do not agree.</p>
+      <p>In round 2 that was 18 of 96 questions. The box called Your own numbers applies that share to your work. It is a share from one kind of question. Yours may differ.</p>
+      <p>The code is open, under the MIT licence. There is no licence fee.</p></div></details>
+    <details class="honest reveal"><summary>How you would roll it out</summary><div class="in">
+      <ol><li>Pick one kind of exact work, like invoice totals or date checks.</li><li>Write a tool for each sum that work needs. A tool is a few lines of code.</li><li>Run your own questions through it, and count what is right.</li><li>Keep a person on the answers it leaves unanswered.</li><li>Add a second kind of work only when the first holds up.</li></ol></div></details>
+    <details class="honest reveal"><summary>Your data, who owns it, and support</summary><div class="in">
+      <p>The models and the tools run on your own machine. This page cannot connect to anything: its security rules forbid it.</p>
+      <p>Your copy is yours to run, change and keep, with or without us.</p>
+      <p>It is supplied by <a href="https://www.ai-nativesolutions.com">AI Native Solutions</a>. Support is agreed per deployment, in each deployment's agreement.</p></div></details>
+    <details class="honest reveal"><summary>Which models were used</summary><div class="in">
+      <p>The tiny model is qwen2.5:0.5b. The small model is llama3.2:1b. The big model is qwen2.5:7b. Round 1 also used gemma3:12b. All ran locally through Ollama, set to give the same reply each time.</p>
+      <p>B stands for billion: a rough count of how much a model holds. Bigger models cost more to run.</p></div></details>
+    <details class="honest reveal"><summary>What a buyer walk found</summary><div class="in">
+      <p>No buyer walk is recorded for this version of the page. Until one is, treat the page as unchecked by a reader.</p></div></details>
+  </div>
+</section>
+
+<section class="pad" id="full">
+  <div class="wrap">
+    <p class="kline reveal">Every detail</p>
+    <h2 class="claim reveal">The full tables. <b>One click opens each.</b></h2>
+    <details class="fold" id="fold-proof"><summary>Every run, with its table and its pass marks</summary><div class="in">
+<h3>1. A small model with tools against a big one without</h3>
+<p>The small model must answer by calling a tool. The big model answers from memory. Each run is 30 fresh questions.</p>
+<div class="scroll"><table><tr><th>Model with tools</th><th>Right with tools</th><th>Called a tool</th><th>Big model alone, right</th></tr><tr><td>the tiny model (0.5B)</td><td>9 of 30</td><td>9 of 30</td><td>12 of 30</td></tr><tr><td>the small model (1B)</td><td>24 of 30</td><td>25 of 30</td><td>18 of 30</td></tr></table></div>
+<p>The tiny model (0.5B) lost. It only called a tool 9 times in 30. The small model (1B) won. The two runs used different questions, so they are not a like-for-like pair.</p>
+<ul class="marks"><li><span class="tag rd">missed · kept</span> <b>H1.</b> The tiny model (0.5B) with tools gets more right than the big model alone. <span class="dim">9 against 12</span></li><li><span class="tag cy">met</span> <b>H2.</b> The small model (1B) with tools gets more right than the big model alone. <span class="dim">24 against 18</span></li></ul>
+<h3>2. A skill kept in memory, not in the model</h3>
+<p>The system kept 24 correct tool calls made by the small model (1B). The tiny model (0.5B), from a different maker, was shown the 4 most similar ones. Code picked them. No model was retrained.</p>
+<div class="scroll"><table><tr><th>Who answered</th><th>Right</th><th>Called a tool</th></tr><tr><td>the tiny model (0.5B), alone with tools</td><td>8 of 30</td><td>9 of 30</td></tr><tr><td>the tiny model (0.5B), with the remembered calls</td><td>20 of 30</td><td>21 of 30</td></tr><tr><td>the big model (7B), no tools</td><td>10 of 30</td><td>none</td></tr></table></div>
+<ul class="marks"><li><span class="tag cy">met</span> <b>I1.</b> With the memory, it calls a tool at least 20 times in 30. <span class="dim">21</span></li><li><span class="tag cy">met</span> <b>I2.</b> With the memory, it gets more right than the big model alone. <span class="dim">20 against 10</span></li><li><span class="tag cy">met</span> <b>I3.</b> With the memory, it gets at least 8 more right than it does without. <span class="dim">12 more</span></li></ul>
 <p class="dim">One run, one set of 30 questions.</p>
-<h3>3. The revolver: models take turns, the gate checks every shot</h3>
-<p>The memory, the tools and the gate stay fixed. The models rotate like chambers. A shot counts only if a tool really ran. A misfire passes the task to the next chamber.</p>
-<p><b>Pass 1.</b> 32 tasks, four chambers.</p>
-<div class="scroll"><table><tr><th>Arm</th><th>Right</th><th>Wrong but passed</th><th>Shots</th><th>Big-model shots</th></tr><tr><td>FIXED</td><td>32 of 32</td><td>0</td><td>32</td><td>32</td></tr><tr><td>REVOLVER</td><td>32 of 32</td><td>0</td><td>34</td><td>16</td></tr><tr><td>SEATS</td><td>32 of 32</td><td>0</td><td>34</td><td>16</td></tr></table></div>
-<ul><li><span class="pill good">pass</span> <b>R1.</b> The revolver gets at least as many right as one fixed 7B. <span class="dim">32 against 32</span></li><li><span class="pill good">pass</span> <b>R2.</b> The revolver fires fewer big-model shots. <span class="dim">16 against 32</span></li><li><span class="pill good">pass, not tested</span> <b>R3.</b> Unloading a chamber that keeps misfiring does no harm and costs no extra shots. <span class="dim">no chamber misfired enough to be unloaded</span></li><li><span class="pill good">pass</span> <b>R4.</b> The revolver lets no more wrong answers through than the fixed 7B. <span class="dim">0 against 0</span></li></ul>
-<p class="dim">Every arm scored full marks, so this pass shows the saving in cost and nothing about quality.</p>
-<p><b>Pass 2.</b> 96 tasks over 3 question sets, three chambers, smallest first.</p>
-<div class="scroll"><table><tr><th>Arm</th><th>Right</th><th>Wrong but passed</th><th>Shots</th><th>Big-model shots</th></tr><tr><td>One fixed 7B</td><td>96 of 96</td><td>0</td><td>96</td><td>96</td></tr><tr><td>Ladder, smallest first</td><td>91 of 96</td><td>5</td><td>109</td><td>1</td></tr><tr><td>Empty memory, remembers every passed shot</td><td>77 of 96</td><td>19</td><td>106</td><td>1</td></tr><tr><td>Two chambers must agree</td><td>95 of 96</td><td>0</td><td>210</td><td>18</td></tr></table></div>
-<ul><li><span class="pill bad">fail</span> <b>U1.</b> The ladder gets at least as many right as the fixed 7B, with a quarter of its big-model shots or fewer. <span class="dim">91 against 96 right</span></li><li><span class="pill bad">fail</span> <b>U2.</b> From an empty memory, the smallest chamber improves by 15 points in the second half, and the total stays within 3 of the fixed 7B. <span class="dim">87.5% then 93.8%; 77 right</span></li><li><span class="pill good">pass</span> <b>U3.</b> Asking two chambers to agree lets through no more wrong answers than the plain ladder. <span class="dim">0 against 5</span></li></ul>
-<p class="dim">The cheap ladder alone let wrong answers through. Remembering every passed shot made it worse. Two chambers agreeing fixed both.</p>
-<h3>What failed, kept on the record</h3>
-<ul><li><span class="pill bad">fail</span> <b>U1.</b> The ladder gets at least as many right as the fixed 7B, with a quarter of its big-model shots or fewer. <span class="dim">91 against 96 right</span></li><li><span class="pill bad">fail</span> <b>U2.</b> From an empty memory, the smallest chamber improves by 15 points in the second half, and the total stays within 3 of the fixed 7B. <span class="dim">87.5% then 93.8%; 77 right</span></li></ul>
-<p>Also: the 0.5B with tools lost its first head-to-head, 9 against 12.</p>
+<h3>3. Models take turns, and every answer is checked</h3>
+<p>The memory, the tools and the check stay fixed. The models take turns. An answer counts only if a tool really ran. If a model fails, the next one takes the same question.</p>
+<p><b>Round 1.</b> 32 questions, four models.</p>
+<div class="scroll"><table><tr><th>Set-up</th><th>Right</th><th>Wrong but let through</th><th>Calls</th><th>Big-model calls</th></tr><tr><td>One big model, every time</td><td>32 of 32</td><td>0</td><td>32</td><td>32</td></tr><tr><td>Four models take turns</td><td>32 of 32</td><td>0</td><td>34</td><td>16</td></tr><tr><td>Turns, and a failing model is dropped</td><td>32 of 32</td><td>0</td><td>34</td><td>16</td></tr></table></div>
+<ul class="marks"><li><span class="tag cy">met</span> <b>R1.</b> Taking turns gets at least as many right as one big model. <span class="dim">32 against 32</span></li><li><span class="tag cy">met</span> <b>R2.</b> Taking turns makes fewer big-model calls. <span class="dim">16 against 32</span></li><li><span class="tag cy">met · not tested</span> <b>R3.</b> Dropping a model that keeps failing does no harm. <span class="dim">no model failed enough to be dropped</span></li><li><span class="tag cy">met</span> <b>R4.</b> Taking turns lets no more wrong answers through than one big model. <span class="dim">0 against 0</span></li></ul>
+<p class="dim">Every set-up scored full marks. So this round shows the saving in big-model calls, and nothing about quality.</p>
+<p><b>Round 2.</b> 96 questions in 3 sets. Three models, smallest first.</p>
+<div class="scroll"><table><tr><th>Set-up</th><th>Right</th><th>Wrong but let through</th><th>Calls</th><th>Big-model calls</th></tr><tr><td>One big model, every time</td><td>96 of 96</td><td>0</td><td>96</td><td>96</td></tr><tr><td>Smallest first</td><td>91 of 96</td><td>5</td><td>109</td><td>1</td></tr><tr><td>Empty memory that keeps every answer let through</td><td>77 of 96</td><td>19</td><td>106</td><td>1</td></tr><tr><td>Two models must agree</td><td>95 of 96</td><td>0</td><td>210</td><td>18</td></tr></table></div>
+<ul class="marks"><li><span class="tag rd">missed · kept</span> <b>U1.</b> Smallest first gets as many right as one big model, with a quarter of its big-model calls. <span class="dim">91 against 96 right</span></li><li><span class="tag rd">missed · kept</span> <b>U2.</b> From an empty memory, the tiny model improves by 15 points in the second half, and the total stays within 3 of the big model. <span class="dim">87.5% then 93.8%; 77 right</span></li><li><span class="tag cy">met</span> <b>U3.</b> Making two models agree lets through no more wrong answers than smallest first. <span class="dim">0 against 5</span></li></ul>
+<p class="dim">Smallest first, alone, let wrong answers through. Keeping every answer made it worse. Two models agreeing fixed both.</p>
 <h3>Said in advance, about a bigger model</h3>
-<p>Before a bigger model is measured, the expected result is written down and published. Then it is run. This one is still open.</p>
-<div class="card"><span class="pill">open</span> <p style="margin-top:.6rem">A raw 14B will get fewer right on the pass 3 tasks than the 1B in the estate.</p></div>
-<p class="note">Limits. These are questions a tool can check: arithmetic, digits, dates, hashes, primes and letter counts. Every run was on one 16 GB laptop with local models. The sets are small, 30 to 96 tasks. Every bar was published in <a href="https://github.com/sjgant80-hub/sovereign-reach/tree/main/runs">the runs folder</a> before its run.</p>
-<!-- ⟦PROOF-END⟧ -->
-
-<h2 id="blueprint">The blueprint</h2>
-<p>Everything here is one small file of pure logic (<code>kernel.mjs</code>), a task maker that generates fresh checkable questions from a seed, and a measure script that runs the head-to-head. The logic is held to a mutation gate: the test suite is attacked with hundreds of deliberate code changes, and it has to catch every one (two date-equivalent and one cosmetic change are reviewed and listed, with reasons, in the open). The live page carries the kernel verbatim, checked by the build. Nothing here phones home; the demo runs entirely in your browser.</p>
-<div class="scroll"><table>
-  <thead><tr><th>Part</th><th>What it guarantees</th></tr></thead>
-  <tbody>
-    <tr><td class="mono">the rail</td><td>Every tool is pure and re-runnable. The same arguments always give the same answer, and anyone can check it.</td></tr>
-    <tr><td class="mono">resolve()</td><td>A tool call runs the tool; a direct guess on a checkable task is refused; a bad argument is a clean refusal, never a crash.</td></tr>
-    <tr><td class="mono">mark()</td><td>Right or wrong is decided by comparing to a code-computed answer — no model in the loop.</td></tr>
-    <tr><td class="mono">tasks</td><td>Questions are generated fresh from a seed, so the set is different every run and cannot be memorised.</td></tr>
-  </tbody>
-</table></div>
-
-<h2 id="buyer">For a business weighing this up</h2>
-<p>If you run AI over anything where being exactly right matters — invoices, dates, totals, identifiers, reconciliations — this is the pattern that makes a small, cheap, private model trustworthy on those tasks.</p>
-<div class="grid2">
-  <div class="role"><b>For the CFO.</b> A model that computes instead of recalling doesn't quietly get a number wrong. Every checkable answer is produced by code you can re-run and audit — no "the AI said so."</div>
-  <div class="role"><b>For the CTO / CISO.</b> The model is small enough to run on your own hardware, offline. No data leaves the building, no per-token cloud bill, no dependence on a vendor's uptime or pricing.</div>
-  <div class="role"><b>For the COO.</b> The cost of a wrong number caught late is a day of someone's week. Here the arithmetic is done by a function, not a guess, so the class of "confident but wrong" error is removed, not reduced.</div>
-  <div class="role"><b>For the board.</b> It's the cheapest capable model on your own electric, made to beat the expensive rented one on the half of the work that has to be exact — by reaching for tools and being checked, not by being bigger.</div>
-</div>
-<div class="thesis"><b>What you'd be buying:</b> not a model, but the rail, the gate, and the pattern — the thing that lets a small sovereign model be trusted on checkable work. It installs where your data already is, and every answer it gives on a checkable task comes with the re-runnable code that produced it.</div>
-
-<h2 id="place">Where this sits</h2>
-<p>This is one organ of a larger sovereign estate. The same principle — <i>trust the check, not the model</i> — runs through its other parts: a mutation gate that proves code honestly (<a href="https://sjgant80-hub.github.io/">the estate</a>), a sitting where several models answer blind and a fact counts only when they agree and a code check confirms it, and a nightly loop where a model's own improvements are kept only when code can measure the gain. Sovereign Reach is that principle turned on the small model itself: let it reach, and check the reach.</p>
+<p>Before a bigger model is measured, the expected result is written down and published. Then it is run.</p>
+<ul class="marks"><li><span class="tag gd">sealing now</span> <b>B0.</b> The bigger model (14B), alone, gets fewer right on the round 3 questions than the small model (1B) in the system. <span class="dim"></span></li></ul>
+    <p>Every run file is in <a href="https://github.com/sjgant80-hub/sovereign-reach/tree/main/runs">the runs folder</a>. The files named prereg hold the pass marks, and each was published before its run.</p></div></details>
+    <details class="fold" id="fold-paper"><summary>The idea, in one page</summary><div class="in">
+      <p>A language model answers from what it remembers. On a sum or a date, what it remembers can be wrong, and it sounds just as sure. A bigger model remembers more, so it is wrong less often. It is still guessing.</p>
+      <p>This build takes the guessing away. The model is given a list of tools and one job: point at the right tool, and fill in the values. Code runs the tool. Code checks the answer. The model never has to know the answer.</p>
+      <p>That moves the skill out of the model. The tools hold the sums. The memory holds calls that worked, so a model that has never seen a kind of question can copy one that has. The check throws away anything that did not really run. Two models agreeing catches a call to the wrong tool.</p>
+      <p>So the model becomes a part you can swap. We ran three sizes through the same system to see how much the size still mattered. The tables above are what we found, with the misses.</p>
+      <p>The design idea is credited below: a system that reaches for a model as a tool, for one job, and scores what comes back.</p></div></details>
+    <details class="fold" id="fold-files"><summary>The files, for an engineer</summary><div class="in">
+      <div class="scroll"><table><tr><th>File</th><th>What it holds</th></tr>
+      <tr><td class="mono">kernel.mjs</td><td>The tools, the reader, the runner and the mark. This page runs it as it is.</td></tr>
+      <tr><td class="mono">chambers.mjs</td><td>The memory look-up, the turn order, the agreement rule and what is remembered.</td></tr>
+      <tr><td class="mono">tasks.mjs</td><td>The question maker.</td></tr>
+      <tr><td class="mono">saving.mjs</td><td>The sum behind Your own numbers.</td></tr>
+      <tr><td class="mono">proof.mjs</td><td>Works out every pass mark on this page again from the run files.</td></tr>
+      <tr><td class="mono">measure, inherit, revolver 1 to 3</td><td>The scripts that made each run. Running them needs Ollama and the models.</td></tr></table></div>
+      <p>Each of the first four is tested, and its tests are attacked with small code changes on every push. <a href="https://github.com/sjgant80-hub/sovereign-reach">Read the code ↗</a></p></div></details>
+  </div>
+</section>
 
 <footer>
-  <p>MIT · <a href="https://github.com/sjgant80-hub/sovereign-reach">source &amp; mutation gate</a> — the demo above runs the gated <code>kernel.mjs</code> verbatim, injected and checked by the build. Entirely client-side; nothing is sent anywhere.</p>
-  <p>Design credit: Gary W. Floyd, Lumiea Systems Research Division — ThunderStruck Service LLC — "NEXUS — Distributed Synthetic Intelligence: Architecture, Ethics, and the GEP-Native Mind," 2026. The architecture in which the model is a tool the system reaches for, invoked for one domain and its output returned to be scored — rather than the system itself — is his. This is a small, checkable version of that idea.</p>
+  <div class="wrap frow">
+    <div><div class="brand">Sovereign Reach</div><div class="fnote">Built by Kar · MIT licence (holder Simon Gant) · supplied by <a href="https://www.ai-nativesolutions.com">AI Native Solutions</a><br>Powered by the Konomi architecture, created by Thomas Frumkin.<br>Design credit: Gary W. Floyd, Lumiea Systems Research Division — ThunderStruck Service LLC — "NEXUS — Distributed Synthetic Intelligence: Architecture, Ethics, and the GEP-Native Mind," 2026.</div></div>
+    <div class="taglist"><span>›</span> The tool answers. The model points.<br><span>›</span> Every miss is kept.</div>
+  </div>
 </footer>
-</div>
-
 <script type="module">
-// a synchronous SHA-256 so the kernel's createHash runs in the browser, byte-identical to node's.
+// a synchronous SHA-256, so the tool that needs one runs in the browser and gives the same answer as node's.
 function sha256hex(ascii){
   function rotr(n,x){return (x>>>n)|(x<<(32-n));}
   const K=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
@@ -199,8 +413,7 @@ function sha256hex(ascii){
 }
 // a createHash shim with the exact shape the kernel calls: createHash('sha256').update(x).digest('hex')
 function createHash(){ let data=''; return { update(x){ data+=String(x); return this; }, digest(){ return sha256hex(data); } }; }
-
-// ⟦KERNEL-BEGIN⟧ generated from kernel.mjs by make-page.mjs — do not edit here
+// ⟦KERNEL-BEGIN⟧ kernel.mjs, byte for byte (imports and exports removed)
 // sovereign-reach — the small model reaches for a tool instead of guessing.
 //
 // The whole estate already says the model is not the mind: witness trusts the gate, the sitting trusts a code
@@ -315,43 +528,374 @@ function menu() {
   return Object.entries(TOOLS).map(([name, t]) => `${name}(${t.args.join(', ')}) — ${t.help}`);
 }
 // ⟦KERNEL-END⟧
+// saving.mjs, inlined byte for byte (export removed)
+const SAVING = (() => {
+// saving.mjs — a buyer's own numbers, set against one measured run. Pure: no model, no clock, no network.
+//
+//   measured(run)                 → what round 2 counted: { tasks, bigBefore, bigAfter, smallAfter, rightBefore,
+//                                   rightAfter, unanswered, wrongAfter } — one big model on every question, against
+//                                   "two models must agree, smallest first"
+//   saving(tasks, costPerCall, m) → the same share applied to `tasks` questions a month at the buyer's own cost for
+//                                   one big-model call. Refuses, with a reason, anything that is not a plain number.
+// It says what the run counted. It does not promise the share holds for other work: the page says so beside it.
+const num = (x) => (typeof x === 'number' ? x : typeof x === 'string' && x.trim() !== '' ? Number(x) : NaN);
+const pence = (x) => Math.round(x * 100) / 100;
 
-const $=id=>document.getElementById(id);
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const EXAMPLES=[
-  ['What is 17 × 23?','TOOL: multiply(17, 23)','391'],
-  ['First 8 hex of SHA-256 of "abc"?','TOOL: sha256_8("abc")',null],
-  ['How many r in "strawberry"?','TOOL: letter_count("r", "strawberry")','3'],
-  ['Which is larger, 9.11 or 9.9?','TOOL: larger(9.11, 9.9)','9.9'],
-  ['Is 1009 prime?','TOOL: is_prime(1009)','yes'],
-  ['Last digit of 7^2026?','TOOL: power_last_digit(7, 2026)','9'],
-  ['What day was 2000-01-01?','TOOL: weekday(2000-01-01)','saturday'],
-];
-$('menuhint').textContent = 'The tools the model can reach for: ' + menu().map(m=>m.split(' — ')[0]).join('  ');
-const exBox=$('examples');
-EXAMPLES.forEach(([q,call])=>{ const b=document.createElement('button'); b.textContent=q; b.onclick=()=>{ $('q').value=q; $('call').value=call; run(); }; exBox.appendChild(b); });
-
-function run(){
-  const call=$('call').value;
-  const res=resolve(call);                              // the real kernel: a checkable task forbids a direct answer
-  const guess=resolve('ANSWER: 42');                    // what a guess would do: refused
-  const lanes=[];
-  if(res.ok && res.via==='tool'){
-    lanes.push(`<div class="lane"><h4>The small model reached</h4><div class="mono reach">${esc(res.tool)}(${res.args.map(esc).join(', ')})</div><p style="margin:.3rem 0 0;color:var(--dim)">it pointed at a tool and filled the arguments — it did not try to answer</p></div>`);
-    lanes.push(`<div class="lane"><h4>The tool ran, and this is the answer kept</h4><div class="big ans">${esc(res.answer)}</div><p style="margin:.3rem 0 0;color:var(--dim)">computed by real code — the same function, re-runnable, that the gate proves</p></div>`);
-  } else if(!res.ok && res.via==='direct'){
-    lanes.push(`<div class="lane"><h4 class="refused">Refused</h4><div class="mono refused">${esc(res.why)}</div></div>`);
-  } else if(!res.ok && res.via==='tool'){
-    lanes.push(`<div class="lane"><h4 class="refused">The reach didn't fit</h4><div class="mono refused">${esc(res.why)}</div><p style="margin:.3rem 0 0;color:var(--dim)">a clean refusal — the organ never crashes on a bad argument</p></div>`);
-  } else {
-    lanes.push(`<div class="lane"><h4 class="refused">Not a tool call</h4><div class="mono refused">${esc(res.why)}</div><p style="margin:.3rem 0 0;color:var(--dim)">try one of the examples above, or write <span class="mono">TOOL: name(args)</span></p></div>`);
-  }
-  lanes.push(`<div class="lane"><h4>If the model had just guessed</h4><div class="mono refused">ANSWER: 42 → ${esc(guess.why)}</div><p style="margin:.3rem 0 0;color:var(--dim)">on a checkable task a direct answer is not allowed — it has to reach</p></div>`);
-  $('out').innerHTML=lanes.join('');
+function measured(run) {
+  const s = run && run.summary;
+  if (!s || !Array.isArray(run.seeds) || !(run.n > 0)) return null;
+  const tasks = run.seeds.length * run.n;
+  return { tasks, bigBefore: s.bigShots.A, bigAfter: s.bigShots.D, smallAfter: s.shots.D - s.bigShots.D, rightBefore: s.right.A, rightAfter: s.right.D, unanswered: s.unfinished.D, wrongAfter: s.wrongPassed.D };
 }
-$('run').onclick=run;
-$('call').addEventListener('keydown',e=>{if(e.key==='Enter')run();});
+
+function saving(tasks, costPerCall, m) {
+  const t = num(tasks), c = num(costPerCall);
+  if (!m || !(m.tasks > 0)) return { ok: false, why: 'no measured run to work from' };
+  if (!Number.isFinite(t) || t < 0) return { ok: false, why: 'questions a month must be a number, 0 or more' };
+  if (!Number.isFinite(c) || c < 0) return { ok: false, why: 'the cost of one call must be a number, 0 or more' };
+  const before = Math.round((t * m.bigBefore) / m.tasks), after = Math.round((t * m.bigAfter) / m.tasks);
+  return { ok: true, bigBefore: before, bigAfter: after, small: Math.round((t * m.smallAfter) / m.tasks), costBefore: pence(before * c), costAfter: pence(after * c), saved: pence(before * c - after * c) };
+}
+return { measured, saving };
+})();
+
+// vendor/house/crystal.js, inlined byte for byte (export removed)
+const CRYSTAL = (() => {
+// crystal.js — the house hero: a living crystal, drawn by one fragment shader. No library is fetched.
+//
+// It is a real solid, not a picture of one: a 32-faced gem (an icosahedron cut by a dodecahedron) that every pixel's
+// ray is intersected with exactly. Light is bent into the body, carried through it, turned back where it cannot leave
+// and bent out again, once for each of three colours, so the facets split light the way glass does. The body absorbs
+// as it carries; its edges burn; a slow lattice of light moves inside it.
+//
+// And it is bound to data. Each of the 32 faces holds a state the page gives it: dark, proven (cyan), sealing (gold,
+// breathing) or failed (red, kept). A page lights a face only for a receipt it has re-derived, so the crystal is the
+// record, not decoration. A face can be pointed at and pressed: the page is told which one.
+//
+//   mount(canvas, options) → { setFaces, setEnergy, setCentre, onHover, onPick, redraw, destroy, FACES }   or null
+// It decides nothing. With no WebGL the canvas is left as it is (the page's own background shows) and null is returned.
+
+const FACES = 32;
+const STATE = { dark: 0, proven: 1, sealing: 2, failed: 3 };
+const PHI = (1 + Math.sqrt(5)) / 2;
+const unit = (v) => { const l = Math.hypot(v[0], v[1], v[2]); return [v[0] / l, v[1] / l, v[2] / l]; };
+// ten icosahedron normals, then six dodecahedron normals; each stands for a pair of opposite faces (i and i + 16)
+const NORMALS = [[1, 1, 1], [-1, 1, 1], [1, -1, 1], [1, 1, -1], [0, 1, PHI + 1], [0, -1, PHI + 1], [PHI + 1, 0, 1], [-PHI - 1, 0, 1], [1, PHI + 1, 0], [-1, PHI + 1, 0], [0, PHI, 1], [0, -PHI, 1], [1, 0, PHI], [-1, 0, PHI], [PHI, 1, 0], [-PHI, 1, 0]].map(unit);
+const R_ICOSA = 1.2, R_CUT = 1.37, CAMERA = 5.2, FOV = 0.8284;
+
+const VERT = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
+const FRAG = `
+precision highp float;
+uniform vec2 uRes; uniform float uTime; uniform mat3 uRot; uniform mat3 uInv; uniform vec3 uCen;
+uniform vec3 uN[16]; uniform float uR[16]; uniform float uState[32]; uniform float uEnergy; uniform float uHot;
+const vec3 CYAN = vec3(0.286, 0.910, 0.784); const vec3 GOLD = vec3(1.0, 0.812, 0.416); const vec3 RED = vec3(1.0, 0.42, 0.42);
+float hash(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+float hash3(vec3 p){ p = fract(p * 0.3183099 + 0.1); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
+float noise(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
+  return mix(mix(mix(hash3(i), hash3(i + vec3(1,0,0)), f.x), mix(hash3(i + vec3(0,1,0)), hash3(i + vec3(1,1,0)), f.x), f.y),
+             mix(mix(hash3(i + vec3(0,0,1)), hash3(i + vec3(1,0,1)), f.x), mix(hash3(i + vec3(0,1,1)), hash3(i + vec3(1,1,1)), f.x), f.y), f.z); }
+vec3 tint(float s){ return s < 0.5 ? vec3(0.0) : s < 1.5 ? CYAN : s < 2.5 ? GOLD : RED; }
+// the solid: sixteen pairs of planes. Where a ray enters and leaves, through which faces, and how near an edge.
+bool solid(vec3 ro, vec3 rd, out float tN, out float tF, out vec3 nN, out vec3 nF, out float sN, out float sF, out float eN, out float eF, out float iN){
+  tN = -1e9; tF = 1e9; float tN2 = -1e9; float tF2 = 1e9; nN = vec3(0.0); nF = vec3(0.0); sN = 0.0; sF = 0.0; iN = -1.0;
+  for (int i = 0; i < 16; i++){
+    vec3 n = uN[i]; float dn = dot(rd, n); dn = abs(dn) < 1e-5 ? 1e-5 : dn; float po = dot(ro, n);
+    float tp = (uR[i] - po) / dn; float tm = (-uR[i] - po) / dn;
+    float ta; float tb; vec3 na; vec3 nb; float sa; float sb; float ia;
+    if (dn < 0.0) { ta = tp; na = n; sa = uState[i]; ia = float(i); tb = tm; nb = -n; sb = uState[i + 16]; }
+    else { ta = tm; na = -n; sa = uState[i + 16]; ia = float(i) + 16.0; tb = tp; nb = n; sb = uState[i]; }
+    if (ta > tN) { tN2 = tN; tN = ta; nN = na; sN = sa; iN = ia; } else if (ta > tN2) { tN2 = ta; }
+    if (tb < tF) { tF2 = tF; tF = tb; nF = nb; sF = sb; } else if (tb < tF2) { tF2 = tb; }
+  }
+  eN = tN - tN2; eF = tF2 - tF;
+  return tN < tF && tF > 0.0;
+}
+// what the crystal reflects and bends: a dark sea, three lamps, a horizon, slow bars of light
+vec3 world(vec3 d){
+  vec3 c = mix(vec3(0.0006, 0.003, 0.006), vec3(0.006, 0.028, 0.042), pow(clamp(d.y * 0.5 + 0.5, 0.0, 1.0), 1.5));
+  c += CYAN * 2.2 * pow(max(dot(d, normalize(vec3(0.6, 0.7, 0.4))), 0.0), 26.0);
+  c += vec3(0.6, 0.8, 1.0) * 1.3 * pow(max(dot(d, normalize(vec3(-0.7, 0.3, 0.5))), 0.0), 60.0);
+  c += GOLD * 0.55 * pow(max(dot(d, normalize(vec3(0.1, -0.8, 0.5))), 0.0), 28.0);
+  c += vec3(0.15, 0.5, 0.45) * exp(-abs(d.y) * 14.0) * 0.12;
+  float bars = smoothstep(0.9, 1.0, sin(d.x * 9.0 + d.z * 5.0 + uTime * 0.07) * 0.5 + 0.5);
+  return c + vec3(0.5, 0.9, 0.85) * bars * 0.22 * smoothstep(-0.2, 0.6, d.y);
+}
+// one colour of light through the body: bent in, carried, turned back once if it cannot leave, bent out
+vec3 through(vec3 p, vec3 rd, vec3 n, float ior, out float path, out float sX, out float eX){
+  vec3 d = refract(rd, n, 1.0 / ior); vec3 o = p - n * 0.003; vec3 leave = d; path = 0.0; sX = 0.0; eX = 1.0;
+  for (int b = 0; b < 2; b++){
+    float tN; float tF; vec3 nN; vec3 nF; float sN; float sF; float eN; float eF; float iN;
+    solid(o, d, tN, tF, nN, nF, sN, sF, eN, eF, iN);
+    path += max(tF, 0.0);
+    if (b == 0) { sX = sF; eX = eF; }
+    vec3 r = refract(d, -nF, ior);
+    if (dot(r, r) > 0.0) { leave = r; break; }
+    vec3 q = o + d * tF; d = reflect(d, -nF); o = q - nF * 0.003; leave = d;
+  }
+  return leave;
+}
+void main(){
+  vec2 uv = (gl_FragCoord.xy - 0.5 * uRes) / uRes.y;
+  vec3 ro = vec3(0.0, 0.0, ${CAMERA.toFixed(1)}); vec3 rd = normalize(vec3(uv * ${FOV.toFixed(4)}, -1.0));
+  // the room: depth, a breath of light round the crystal, three drifts of dust
+  vec3 col = mix(vec3(0.0002, 0.0008, 0.0016), vec3(0.0016, 0.0042, 0.0085), exp(-length(uv - vec2(0.36, 0.3)) * 1.9));
+  float near = length(cross(rd, uCen - ro));
+  col += CYAN * 0.010 * uEnergy * exp(-near * near * 0.42);
+  for (int k = 0; k < 3; k++){
+    float sc = 14.0 + float(k) * 11.0; vec2 g = uv * sc + vec2(uTime * 0.010 * float(k + 1), uTime * 0.006);
+    vec2 id = floor(g); vec2 f = fract(g) - 0.5; float h = hash(id + float(k) * 17.0);
+    vec2 o = vec2(hash(id + 3.1), hash(id + 7.7)) - 0.5; float tw = 0.5 + 0.5 * sin(uTime * (0.6 + h * 2.0) + h * 40.0);
+    col += vec3(0.56, 0.91, 0.85) * smoothstep(0.045, 0.0, length(f - o * 0.7)) * step(0.9, h) * tw * (0.22 - 0.05 * float(k));
+  }
+  vec3 lo = uInv * (ro - uCen); vec3 ld = uInv * rd;
+  float tN; float tF; vec3 nN; vec3 nF; float sN; float sF; float eN; float eF; float iN;
+  if (solid(lo, ld, tN, tF, nN, nF, sN, sF, eN, eF, iN) && tN > 0.0){
+    vec3 p = lo + ld * tN; float facing = max(dot(-ld, nN), 0.0); float fres = pow(1.0 - facing, 3.0);
+    float pa; float sa; float ea; float pathG; float sX; float eX;
+    vec3 dr = through(p, ld, nN, 1.41, pa, sa, ea);
+    vec3 dg = through(p, ld, nN, 1.45, pathG, sX, eX);
+    vec3 db = through(p, ld, nN, 1.50, pa, sa, ea);
+    vec3 bent = vec3(world(uRot * dr).r, world(uRot * dg).g, world(uRot * db).b);
+    vec3 body = exp(-pathG * vec3(1.5, 0.38, 0.52) * 0.8);
+    vec3 c = mix(bent * body, world(uRot * reflect(ld, nN)), 0.06 + 0.9 * fres);
+    vec3 cN = tint(sN); vec3 cX = tint(sX);
+    float breath = (sN > 1.5 && sN < 2.5) ? 0.6 + 0.4 * sin(uTime * 1.8 + iN) : 1.0;
+    c += cN * (0.012 + 0.10 * fres) * breath * uEnergy;                 // a lit face glows from within
+    c += cX * 0.03 * body.g * uEnergy;                                  // the far side, seen through the body
+    float edge = exp(-eN * 90.0) + 0.35 * exp(-eX * 60.0) * body.g;      // edges burn
+    c += mix(vec3(0.16, 0.55, 0.48), cN, step(0.5, sN)) * edge * (0.35 + 0.45 * uEnergy);
+    vec3 mid = p + refract(ld, nN, 1.0 / 1.45) * pathG * 0.5;           // the lattice of light inside
+    c += CYAN * pow(noise(mid * 3.2 + vec3(0.0, uTime * 0.12, uTime * 0.05)), 3.0) * 0.05 * uEnergy;
+    c += vec3(0.5, 0.9, 0.85) * (1.0 - step(0.5, abs(iN - uHot))) * 0.07;         // the face under the pointer
+    col = c;
+  }
+  col *= 1.0 - 0.5 * pow(length(uv * vec2(0.75, 1.0)), 2.2);
+  col = 1.0 - exp(-col * 2.4);
+  col = pow(col, vec3(0.4545)); col = mix(col, col * col * (3.0 - 2.0 * col), 0.65) + (hash(gl_FragCoord.xy + uTime) - 0.5) * 0.014;
+  gl_FragColor = vec4(col, 1.0);
+}`;
+
+const mul = (m, v) => [m[0] * v[0] + m[3] * v[1] + m[6] * v[2], m[1] * v[0] + m[4] * v[1] + m[7] * v[2], m[2] * v[0] + m[5] * v[1] + m[8] * v[2]];
+// rot(yaw, pitch) → the turn of the crystal as a column-major 3×3, and its inverse (its transpose)
+function rot(yaw, pitch) {
+  const cy = Math.cos(yaw), sy = Math.sin(yaw), cx = Math.cos(pitch), sx = Math.sin(pitch);
+  const m = [cy, sx * sy, -cx * sy, 0, cx, sx, sy, -sx * cy, cx * cy];
+  return { m, inv: [m[0], m[3], m[6], m[1], m[4], m[7], m[2], m[5], m[8]] };
+}
+// faceAt(u, v, aspect, turn, centre, cut) → the face (0…31) a ray through that point of the screen enters by, or -1.
+// u, v run 0…1 from the top left. The same sum the shader does, so the page and the picture agree on which face it is.
+function faceAt(u, v, aspect, turn, centre, cut) {
+  const x = (u - 0.5) * aspect * FOV, y = (0.5 - v) * FOV, l = Math.hypot(x, y, 1);
+  const rd = mul(turn.inv, [x / l, y / l, -1 / l]), ro = mul(turn.inv, [-centre[0], -centre[1], CAMERA - centre[2]]);
+  let tN = -1e9, tF = 1e9, face = -1;
+  for (let i = 0; i < 16; i++) {
+    const n = NORMALS[i], r = i < 10 ? R_ICOSA : cut;
+    let dn = rd[0] * n[0] + rd[1] * n[1] + rd[2] * n[2]; if (Math.abs(dn) < 1e-5) dn = 1e-5;
+    const po = ro[0] * n[0] + ro[1] * n[1] + ro[2] * n[2], tp = (r - po) / dn, tm = (-r - po) / dn;
+    const ta = dn < 0 ? tp : tm, tb = dn < 0 ? tm : tp;
+    if (ta > tN) { tN = ta; face = dn < 0 ? i : i + 16; }
+    if (tb < tF) tF = tb;
+  }
+  return tN < tF && tN > 0 ? face : -1;
+}
+
+function mount(canvas, options) {
+  const opt = options || {};
+  let gl = null;
+  try { gl = canvas && canvas.getContext ? canvas.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'high-performance' }) : null; } catch { gl = null; }
+  if (!gl) return null;
+  const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null; };
+  const vs = sh(gl.VERTEX_SHADER, VERT), fs = sh(gl.FRAGMENT_SHADER, FRAG);
+  if (!vs || !fs) return null;
+  const prog = gl.createProgram(); gl.attachShader(prog, vs); gl.attachShader(prog, fs); gl.linkProgram(prog);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return null;
+  gl.useProgram(prog);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  const a = gl.getAttribLocation(prog, 'a'); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
+  const U = (n) => gl.getUniformLocation(prog, n);
+  const u = { res: U('uRes'), time: U('uTime'), rot: U('uRot'), inv: U('uInv'), cen: U('uCen'), n: U('uN[0]'), r: U('uR[0]'), state: U('uState[0]'), energy: U('uEnergy'), hot: U('uHot') };
+  gl.uniform3fv(u.n, new Float32Array(NORMALS.flat()));
+  const still = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const S = { faces: new Float32Array(FACES), energy: opt.energy ?? 0.8, target: opt.energy ?? 0.8, centre: [0, 0, 0], yaw: 0.5, pitch: 0.18, vy: 0, vp: 0, drag: null, hot: -1, scale: 1, ms: 16, t: 0, last: 0, seen: true, raf: 0, dead: false, hover: null, pick: null, turn: rot(0.5, 0.18), cut: R_CUT };
+  const size = () => {
+    const w = canvas.clientWidth || 1, h = canvas.clientHeight || 1, d = Math.min(1.5, globalThis.devicePixelRatio || 1) * S.scale;
+    const W = Math.max(2, Math.round(w * d)), H = Math.max(2, Math.round(h * d));
+    if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; }
+    S.centre = typeof opt.centre === 'function' ? opt.centre(w, h) : [w > 820 ? 1.25 : 0, w > 820 ? 0 : 0.55, 0];
+  };
+  const draw = () => {
+    size();
+    S.turn = rot(S.yaw, S.pitch);
+    S.cut = R_CUT + 0.07 * Math.sin(S.t * 0.35);                        // the cut faces open and close: it breathes
+    const r = new Float32Array(16); for (let i = 0; i < 16; i++) r[i] = i < 10 ? R_ICOSA : S.cut;
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    gl.uniform2f(u.res, canvas.width, canvas.height); gl.uniform1f(u.time, S.t); gl.uniformMatrix3fv(u.rot, false, new Float32Array(S.turn.m)); gl.uniformMatrix3fv(u.inv, false, new Float32Array(S.turn.inv));
+    gl.uniform3f(u.cen, S.centre[0], S.centre[1], S.centre[2]); gl.uniform1fv(u.r, r); gl.uniform1fv(u.state, S.faces); gl.uniform1f(u.energy, S.energy); gl.uniform1f(u.hot, S.hot);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  };
+  const frame = (now) => {
+    if (S.dead) return;
+    S.raf = requestAnimationFrame(frame);
+    if (!S.seen || (typeof document !== 'undefined' && document.hidden)) { S.last = now; return; }
+    const dt = Math.min(0.05, (now - (S.last || now)) / 1000); S.last = now;
+    S.ms += ((dt * 1000) - S.ms) * 0.08;
+    if (S.ms > 30 && S.scale > 0.45) S.scale *= 0.92; else if (S.ms < 14 && S.scale < 1) S.scale = Math.min(1, S.scale * 1.03);
+    if (!still) { S.t += dt; if (!S.drag) { S.yaw += dt * 0.16 + S.vy; S.pitch += (0.18 + 0.12 * Math.sin(S.t * 0.22) - S.pitch) * 0.02 + S.vp; S.vy *= 0.94; S.vp *= 0.94; } }
+    S.energy += (S.target - S.energy) * 0.04;
+    draw();
+  };
+  const where = (e) => { const b = canvas.getBoundingClientRect(); return [(e.clientX - b.left) / b.width, (e.clientY - b.top) / b.height, b.width / b.height]; };
+  const face = (e) => { const [x, y, asp] = where(e); return faceAt(x, y, asp, S.turn, S.centre, S.cut); };
+  const down = (e) => { S.drag = { x: e.clientX, y: e.clientY, moved: 0 }; };
+  const move = (e) => {
+    if (S.drag) { const dx = e.clientX - S.drag.x, dy = e.clientY - S.drag.y; S.drag.x = e.clientX; S.drag.y = e.clientY; S.drag.moved += Math.abs(dx) + Math.abs(dy); S.yaw += dx * 0.006; S.pitch = Math.max(-1.2, Math.min(1.2, S.pitch + dy * 0.006)); S.vy = dx * 0.0006; S.vp = 0; if (still) draw(); return; }
+    const f = face(e); if (f !== S.hot) { S.hot = f; canvas.style.cursor = f >= 0 ? 'pointer' : 'grab'; if (S.hover) S.hover(f, e); if (still) draw(); }
+  };
+  const up = (e) => { const d = S.drag; S.drag = null; if (d && d.moved < 6 && S.pick) { const f = face(e); if (f >= 0) S.pick(f, e); } };
+  const leave = () => { S.drag = null; if (S.hot !== -1) { S.hot = -1; if (S.hover) S.hover(-1, null); if (still) draw(); } };
+  canvas.addEventListener('pointerdown', down); canvas.addEventListener('pointermove', move); canvas.addEventListener('pointerup', up); canvas.addEventListener('pointerleave', leave);
+  canvas.style.cursor = 'grab'; canvas.style.touchAction = 'pan-y';
+  let io = null;
+  if (typeof IntersectionObserver === 'function') { io = new IntersectionObserver((es) => { for (const e of es) S.seen = e.isIntersecting; }); io.observe(canvas); }
+  const onSize = () => { if (still) draw(); };
+  if (typeof addEventListener === 'function') addEventListener('resize', onSize);
+  draw();
+  S.raf = requestAnimationFrame(frame);
+  return {
+    FACES,
+    setFaces(states) { for (let i = 0; i < FACES; i++) S.faces[i] = Number(states && states[i]) || 0; if (still) draw(); },
+    setEnergy(x) { S.target = Math.max(0, Math.min(1.4, Number(x) || 0)); },
+    setCentre(fn) { opt.centre = fn; if (still) draw(); },
+    onHover(fn) { S.hover = fn; }, onPick(fn) { S.pick = fn; },
+    redraw: draw,
+    destroy() { S.dead = true; cancelAnimationFrame(S.raf); if (io) io.disconnect(); canvas.removeEventListener('pointerdown', down); canvas.removeEventListener('pointermove', move); canvas.removeEventListener('pointerup', up); canvas.removeEventListener('pointerleave', leave); if (typeof removeEventListener === 'function') removeEventListener('resize', onSize); },
+  };
+}
+return { FACES, STATE, NORMALS, rot, faceAt, mount };
+})();
+
+// vendor/house/house.js, inlined byte for byte (export removed)
+const HOUSE = (() => {
+// house.js — the kit's motion: what makes a house page feel alive without saying anything untrue.
+//   reveal(root)          sections rise into place as they are reached
+//   light(root)           a soft light follows the pointer across cards
+//   count(el, text)       a receipt's number runs up to its value when first seen; the value written is exactly `text`
+//   bindScroll(crystal)   the crystal's light answers the scroll: brightest at the top, quieter as the page is read
+// Each is safe to call with nothing to act on, and does nothing where motion is not wanted.
+const still = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function reveal(root) {
+  const els = root && root.querySelectorAll ? [...root.querySelectorAll('.reveal')] : [];
+  if (typeof IntersectionObserver !== 'function' || still()) return;                 // nothing is hidden, so nothing needs showing
+  if (root.documentElement && root.documentElement.classList) root.documentElement.classList.add('js');   // only now may .reveal start hidden
+  const io = new IntersectionObserver((es) => { for (const e of es) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }, { threshold: 0.14 });
+  for (const el of els) io.observe(el);
+}
+
+function light(root) {
+  if (!root || !root.addEventListener || still()) return;
+  root.addEventListener('pointermove', (e) => {
+    const card = e.target && e.target.closest ? e.target.closest('.act') : null;
+    if (!card) return;
+    const b = card.getBoundingClientRect();
+    card.style.setProperty('--mx', `${e.clientX - b.left}px`); card.style.setProperty('--my', `${e.clientY - b.top}px`);
+  });
+}
+
+// count(el, text): text is the final, true text of the number (for example "31.6%"). Only its digits move, and only
+// on the way in: when it stops, the element holds exactly `text`.
+function count(el, text) {
+  const final = String(text), m = final.match(/^(\D*)(\d+(?:\.\d+)?)(.*)$/);
+  if (!el || !m || still() || typeof requestAnimationFrame !== 'function' || typeof IntersectionObserver !== 'function') { if (el) el.textContent = final; return; }
+  const to = Number(m[2]), places = (m[2].split('.')[1] || '').length;
+  el.textContent = final;
+  const io = new IntersectionObserver((es) => {
+    if (!es.some((e) => e.isIntersecting)) return;
+    io.disconnect();
+    const t0 = performance.now(), run = (now) => { const k = Math.min(1, (now - t0) / 900), ease = 1 - (1 - k) ** 3; el.textContent = k < 1 ? `${m[1]}${(to * ease).toFixed(places)}${m[3]}` : final; if (k < 1) requestAnimationFrame(run); };
+    requestAnimationFrame(run);
+  }, { threshold: 0.4 });
+  io.observe(el);
+}
+
+function bindScroll(crystal, base) {
+  if (!crystal || typeof addEventListener !== 'function') return;
+  const top = base ?? 1, set = () => crystal.setEnergy(top * Math.max(0.35, 1 - (globalThis.scrollY || 0) / ((globalThis.innerHeight || 800) * 1.2)));
+  addEventListener('scroll', set, { passive: true }); set();
+}
+return { reveal, light, count, bindScroll };
+})();
+
+const FACE_DATA = {"faces":[3,1,1,1,1,1,1,1,1,3,3,1,2],"labels":["H1 · missed, kept · The tiny model (0.5B) with tools gets more right than the big model alone.","H2 · met · The small model (1B) with tools gets more right than the big model alone.","I1 · met · With the memory, it calls a tool at least 20 times in 30.","I2 · met · With the memory, it gets more right than the big model alone.","I3 · met · With the memory, it gets at least 8 more right than it does without.","R1 · met · Taking turns gets at least as many right as one big model.","R2 · met · Taking turns makes fewer big-model calls.","R3 · met · Dropping a model that keeps failing does no harm.","R4 · met · Taking turns lets no more wrong answers through than one big model.","U1 · missed, kept · Smallest first gets as many right as one big model, with a quarter of its big-model calls.","U2 · missed, kept · From an empty memory, the tiny model improves by 15 points in the second half, and the total stays within 3 of the big model.","U3 · met · Making two models agree lets through no more wrong answers than smallest first.","B0 · sealing now · The bigger model (14B), alone, gets fewer right on the round 3 questions than the small model (1B) in the system."],"facet":"9 of 12 pass marks met · 3 missed and kept · 1 still sealing · point at the crystal to read each face"};
+const MEASURED = {"tasks":96,"bigBefore":96,"bigAfter":18,"smallAfter":192,"rightBefore":96,"rightAfter":95,"unanswered":1,"wrongAfter":0};
+// the page's own script: the glass (it runs the gated code above), the sum, and the house layer.
+const $ = (id) => document.getElementById(id);
+const safe = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const commas = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+const EXAMPLES = [
+  ['What is 17 times 23?', 'TOOL: multiply(17, 23)'],
+  ['How many r in "strawberry"?', 'TOOL: letter_count("r", "strawberry")'],
+  ['Which is larger, 9.11 or 9.9?', 'TOOL: larger(9.11, 9.9)'],
+  ['Is 1009 a prime number?', 'TOOL: is_prime(1009)'],
+  ['What is the last digit of 7 to the power 2026?', 'TOOL: power_last_digit(7, 2026)'],
+  ['What day of the week was 2000-01-01?', 'TOOL: weekday(2000-01-01)'],
+  ['What is the fingerprint of the text "abc"?', 'TOOL: sha256_8("abc")'],
+  ['A plain guess, with no tool', 'ANSWER: 391'],
+];
+const box = (title, body, note) => `<div class="box"><h4>${title}</h4>${body}${note ? `<p>${note}</p>` : ''}</div>`;
+
+function run() {
+  const res = resolve($('call').value);            // the gated code: a question a tool can check forbids a plain answer
+  const out = [];
+  if (res.ok && res.via === 'tool') {
+    out.push(box('The model pointed at', `<pre>${safe(res.tool)}(${res.args.map(safe).join(', ')})</pre>`, 'It picked a tool and filled in the values. It did not try to answer.'));
+    out.push(box('The tool ran. This answer is kept', `<div class="big">${safe(res.answer)}</div>`, 'Worked out by code, here in your browser. Run it again and it is the same.'));
+  } else if (!res.ok && res.via === 'direct') {
+    out.push(box('Turned away', `<pre class="no">${safe(res.why)}</pre>`, 'A plain answer is a guess. On a question a tool can check, a guess is not kept.'));
+    out.push(box('Nothing is kept', '<div class="big no">no answer</div>', 'The next model would be asked. If none can call a tool, a person is.'));
+  } else if (!res.ok && res.via === 'tool') {
+    out.push(box('The call did not fit the tool', `<pre class="no">${safe(res.why)}</pre>`, 'A clean no. A bad value never crashes it.'));
+    out.push(box('Nothing is kept', '<div class="big no">no answer</div>', 'Fix the values and run it again.'));
+  } else {
+    out.push(box('Not a tool call', `<pre class="no">${safe(res.why)}</pre>`, 'Press a question above, or write TOOL: name(values).'));
+    out.push(box('Nothing is kept', '<div class="big no">no answer</div>', ''));
+  }
+  $('out').innerHTML = out.join('');
+}
+
+function sum() {
+  const r = SAVING.saving($('sq').value, $('sc').value, MEASURED);
+  $('sout').textContent = !r.ok ? 'Cannot work that out: ' + r.why + '.'
+    : `${commas(r.bigBefore)} big-model calls become ${commas(r.bigAfter)}. Cost of big-model calls: ${commas(r.costBefore)} becomes ${commas(r.costAfter)}, so ${commas(r.saved)} less. It adds ${commas(r.small)} small-model calls on your own machine.`;
+}
+
+const exBox = $('examples');
+for (const [q, call] of EXAMPLES) {
+  const b = document.createElement('button');
+  b.type = 'button'; b.textContent = q;
+  b.onclick = () => { $('q').value = q; $('call').value = call; run(); };
+  exBox.appendChild(b);
+}
+$('menuhint').textContent = 'Tools it can call: ' + menu().map((m) => m.split(' — ')[0]).join(' · ');
+$('run').onclick = run;
+$('call').addEventListener('keydown', (e) => { if (e.key === 'Enter') run(); });
+$('sgo').onclick = sum;
+for (const id of ['sq', 'sc']) $(id).addEventListener('keydown', (e) => { if (e.key === 'Enter') sum(); });
 run();
+if (MEASURED) sum();
+
+// the house layer: the crystal lit by the pass marks worked out at build time, and links that open their fold
+const crystal = CRYSTAL.mount($('crystal'), { energy: 0.9 });
+if (crystal) {
+  crystal.setFaces(Array.from({ length: CRYSTAL.FACES }, (_, i) => FACE_DATA.faces[i % FACE_DATA.faces.length]));
+  crystal.onHover((i) => { const l = i == null || i < 0 ? '' : FACE_DATA.labels[i % FACE_DATA.labels.length]; $('facet').textContent = l || FACE_DATA.facet; });
+  HOUSE.bindScroll(crystal, 0.9);
+}
+const openTo = (id) => { const t = document.getElementById(id); if (!t) return false; for (let e = t; e; e = e.parentElement) if (e.tagName === 'DETAILS') e.open = true; t.scrollIntoView({ block: 'start' }); return true; };
+document.addEventListener('click', (e) => { const a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a) return; const id = decodeURIComponent(a.getAttribute('href').slice(1)); if (id && openTo(id)) { e.preventDefault(); history.replaceState(null, '', '#' + id); } });
+if (location.hash) openTo(decodeURIComponent(location.hash.slice(1)));
+HOUSE.reveal(document);
+HOUSE.light(document);
 </script>
 </body>
 </html>

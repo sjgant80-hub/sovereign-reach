@@ -18,8 +18,8 @@ export const callKey = (model, system, prompt) => createHash('sha256').update(mo
 // ROOM: this machine has about 7 GB free for models. A big model and the small ones do not fit together, and
 // when they are all resident every call swaps and crawls (the 7B took 66 s for 5 tokens). So before a call, any of
 // OUR models that cannot share the room with the one being called is unloaded. Other people's models are left alone.
-const OURS = (process.env.REACH_MODELS || 'qwen2.5:0.5b,llama3.2:1b,qwen2.5:7b,gemma3:12b').split(',');
-const BIGS = new Set((process.env.REACH_BIG || 'qwen2.5:7b,gemma3:12b').split(','));
+const OURS = (process.env.REACH_MODELS || 'qwen2.5:0.5b,llama3.2:1b,qwen2.5:7b,gemma3:12b,qwen2.5:14b').split(',');
+const BIGS = new Set((process.env.REACH_BIG || 'qwen2.5:7b,gemma3:12b,qwen2.5:14b').split(','));
 async function makeRoom(model) {
   try {
     const ps = await (await fetch(OLLAMA + '/api/ps')).json();

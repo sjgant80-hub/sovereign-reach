@@ -16,6 +16,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { tonight } from './tasks.mjs';
 import { resolve, mark, menu } from './kernel.mjs';
+import { recall } from './chambers.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const OLLAMA = 'http://localhost:11434';
@@ -35,15 +36,8 @@ const BASE = [
 ].join('\n');
 const BIG_SYSTEM = 'Answer the question. Reply with only the answer — the number, the word, or yes/no — and nothing else.';
 
-const words = (s) => new Set(String(s).toLowerCase().match(/[a-z]+/g) || []);
-export function recall(memory, q, k) {
-  const w = words(q);
-  return memory
-    .filter((m) => m.q !== q)
-    .map((m, i) => ({ m, i, score: [...words(m.q)].filter((x) => w.has(x)).length }))
-    .sort((a, b) => b.score - a.score || a.i - b.i)
-    .slice(0, k).map((x) => x.m);
-}
+// the memory look-up is one of the tested rules in chambers.mjs
+export { recall };
 
 async function ask(model, system, prompt) {
   const r = await fetch(OLLAMA + '/api/generate', { method: 'POST', headers: { 'content-type': 'application/json' },

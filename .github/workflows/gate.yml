@@ -19,9 +19,10 @@ jobs:
           node /tmp/witness/witness.mjs mutate kernel.mjs --cap 500 --test "node kernel.test.mjs"
           node /tmp/witness/witness.mjs mutate tasks.mjs --cap 400 --test "node tasks.test.mjs"
           node /tmp/witness/witness.mjs mutate chambers.mjs --cap 400 --test "node --test chambers.test.mjs"
-      - name: the live page carries the gated kernel verbatim, and its proof section is written from runs/
+          node /tmp/witness/witness.mjs mutate saving.mjs --cap 400 --test "node --test saving.test.mjs"
+      - name: proof-of-play — the buyer's sum
+        run: node --test saving.test.mjs
+      - name: the live page is built from runs/ and the gated code, and holds to the house standard
         run: |
-          cp index.html /tmp/shipped.html
-          node make-page.mjs
-          node make-proof.mjs
-          diff -q /tmp/shipped.html index.html || { echo "::error::index.html drifted from kernel.mjs or from runs/ — run make-page.mjs and make-proof.mjs"; exit 1; }
+          node build-house.mjs --check
+          node --test house.test.mjs

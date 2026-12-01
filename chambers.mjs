@@ -38,3 +38,17 @@ export function remember(q, res) {
   if (typeof q !== 'string' || !q || !res || res.ok !== true || res.via !== 'tool' || !Array.isArray(res.args)) return null;
   return { q, call: `TOOL: ${res.tool}(${res.args.join(', ')})` };
 }
+
+// the memory look-up: the k remembered calls whose questions share the most words with q. Code picks them, not a
+// model. A memory of the very same question is never used. Ties keep the order the memory was written in (the sort
+// is stable). Anything in the memory that is not a remembered call is skipped, and nothing here throws.
+const wordsOf = (s) => new Set(String(s).toLowerCase().match(/[a-z]+/g));
+export function recall(memory, q, k) {
+  const list = Array.isArray(memory) ? memory.filter((m) => m && typeof m.q === 'string') : [];
+  const w = wordsOf(q);
+  return list
+    .filter((m) => m.q !== q)
+    .map((m) => ({ m, score: [...wordsOf(m.q)].filter((x) => w.has(x)).length }))
+    .sort((a, b) => b.score - a.score)
+    .slice(0, k).map((x) => x.m);
+}

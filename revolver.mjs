@@ -20,8 +20,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { tonight } from './tasks.mjs';
 import { resolve, mark, menu } from './kernel.mjs';
-import { recall } from './inherit.mjs';
-import { SEAT_MIN, order } from './chambers.mjs';
+import { SEAT_MIN, order, recall } from './chambers.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const OLLAMA = 'http://localhost:11434';

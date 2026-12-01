@@ -62,3 +62,43 @@ test('remember writes the call back only for a real, passed tool shot', () => {
   assert.equal(remember('q', T('add', 3, { via: 'direct' })), null);
   assert.equal(remember('q', T('add', 3, { args: 'x' })), null);
 });
+
+import { recall } from './chambers.mjs';
+const mem = (q, call = 'TOOL: x()') => ({ q, call });
+
+test('recall picks the remembered calls that share the most words with the question, best first', () => {
+  const m = [mem('what day was it'), mem('what is nine times seven'), mem('is nine a prime'), mem('what is six times seven')];
+  assert.deepEqual(recall(m, 'what is two times seven', 2).map((x) => x.q), ['what is nine times seven', 'what is six times seven']);
+  assert.deepEqual(recall(m, 'what is two times seven', 4).map((x) => x.q), ['what is nine times seven', 'what is six times seven', 'what day was it', 'is nine a prime']);
+  assert.deepEqual(recall([mem('a b'), mem('a b c'), mem('a')], 'a b c d', 3).map((x) => x.q), ['a b c', 'a b', 'a'], 'three different scores, out of order in the memory');
+  assert.equal(recall(m, 'what is two times seven', 2)[0], m[1], 'the remembered call itself is handed back, not a copy');
+});
+
+test('recall keeps the memory\'s own order between equal scores, and stops at k', () => {
+  const m = [mem('add one'), mem('add two'), mem('add three')];
+  assert.deepEqual(recall(m, 'add nine', 2).map((x) => x.q), ['add one', 'add two']);
+  assert.deepEqual(recall(m, 'add nine', 0), []);
+  assert.equal(recall(m, 'add nine', 1).length, 1);
+  assert.equal(recall(m, 'add nine').length, 3, 'with no k, all of it');
+});
+
+test('recall never uses a memory of the very same question', () => {
+  const m = [mem('what is two times seven'), mem('what is six times seven')];
+  assert.deepEqual(recall(m, 'what is two times seven', 4).map((x) => x.q), ['what is six times seven']);
+});
+
+test('recall counts words whatever their case, and ignores digits and marks', () => {
+  const m = [mem('zebra 17 23 ?!'), mem('IS 1009 PRIME')];
+  assert.deepEqual(recall(m, 'is 17 prime?', 1).map((x) => x.q), ['IS 1009 PRIME'], 'shared words win; shared digits count for nothing');
+  assert.deepEqual(recall([mem('nothing shared'), mem('Prime')], 'PRIME', 1).map((x) => x.q), ['Prime']);
+  assert.deepEqual(recall([mem('cat cat cat dog'), mem('cat bird fish')], 'cat bird', 1).map((x) => x.q), ['cat bird fish'], 'a word said three times counts once');
+});
+
+test('recall skips what is not a remembered call, and never throws', () => {
+  const good = mem('add two');
+  assert.deepEqual(recall([null, undefined, 7, 'add', {}, { q: 5 }, { q: null }, good], 'add nine', 9), [good]);
+  for (const bad of [null, undefined, 7, 'memory', {}, { length: 2 }]) assert.deepEqual(recall(bad, 'add nine', 3), []);
+  assert.deepEqual(recall([good], null, 3), [good]);
+  assert.deepEqual(recall([good], 1234, 3), [good], 'a question with no word in it still gets the memory, in order');
+  assert.deepEqual(recall([], 'add', 3), []);
+});
