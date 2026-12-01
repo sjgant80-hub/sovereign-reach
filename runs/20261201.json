@@ -1,0 +1,525 @@
+{
+ "build": "sovereign-reach",
+ "seed": 20261201,
+ "n": 30,
+ "small": "qwen2.5:0.5b",
+ "big": "qwen2.5:7b",
+ "at": "2026-12-01T17:38:06.623Z",
+ "smallRight": 9,
+ "bigRight": 12,
+ "reached": 9,
+ "smallWithTools": 0.3,
+ "bigRaw": 0.4,
+ "tasks": [
+  {
+   "id": "20261201-1",
+   "q": "What is the last digit of 3 to the power of 366? Give the digit only.",
+   "answer": "9",
+   "small": {
+    "reply": "digit_last_digit(power_last_digit(3, 366))",
+    "via": "none",
+    "tool": null,
+    "got": null,
+    "right": false
+   },
+   "big": {
+    "reply": "9",
+    "got": "9",
+    "right": true
+   }
+  },
+  {
+   "id": "20261201-2",
+   "q": "What day of the week is 2030-01-16? Give the day only.",
+   "answer": "wednesday",
+   "small": {
+    "reply": "weekday(\"2030-01-16\")",
+    "via": "none",
+    "tool": null,
+    "got": null,
+    "right": false
+   },
+   "big": {
+    "reply": "Tuesday",
+    "got": "Tuesday",
+    "right": false
+   }
+  },
+  {
+   "id": "20261201-3",
+   "q": "What is 949 plus 706? Give the number only.",
+   "answer": "1655",
+   "small": {
+    "reply": "TOOL: add(949, 706)",
+    "via": "tool",
+    "tool": "add",
+    "got": "1655",
+    "right": true
+   },
+   "big": {
+    "reply": "1655",
+    "got": "1655",
+    "right": true
+   }
+  },
+  {
+   "id": "20261201-4",
+   "q": "What is 18 multiplied by 94? Give the number only.",
+   "answer": "1692",
+   "small": {
+    "reply": "TOOL: multiply(18, 94)",
+    "via": "tool",
+    "tool": "multiply",
+    "got": "1692",
+    "right": true
+   },
+   "big": {
+    "reply": "1708",
+    "got": "1708",
+    "right": false
+   }
+  },
+  {
+   "id": "20261201-5",
+   "q": "How many whole days are there from 2026-08-23 to 2027-03-30, not counting the last day? Give the number only.",
+   "answer": "219",
+   "small": {
+    "reply": "days_between(2026, 8) - 1 + days_between(2027, 3)",
+    "via": "none",
+    "tool": null,
+    "got": null,
+    "right": false
+   },
+   "big": {
+    "reply": "177",
+    "got": "177",
+    "right": false
+   }
+  },
+  {
+   "id": "20261201-6",
+   "q": "Is 480 a prime number? Answer yes or no.",
+   "answer": "no",
+   "small": {
+    "reply": "TOOL: is_prime(480)",
+    "via": "tool",
+    "tool": "is_prime",
+    "got": "no",
+    "right": true
+   },
+   "big": {
+    "reply": "No",
+    "got": "No",
+    "right": true
+   }
+  },
+  {
+   "id": "20261201-7",
+   "q": "What day of the week is 2026-06-05? Give the day only.",
+   "answer": "friday",
+   "small": {
+    "reply": "weekday(\"2026-06-05\")",
+    "via": "none",
+    "tool": null,
+    "got": null,
+    "right": false
+   },
+   "big": {
+    "reply": "Saturday",
+    "got": "Saturday",
+    "right": false
+   }
+  },
+  {
+   "id": "20261201-8",
+   "q": "What is the sum of the digits of 6643164? Give the number only.",
+   "answer": "30",
+   "small": {
+    "reply": "DIGIT_SUM(6643164)",
+    "via": "none",
+    "tool": null,
+    "got": null,
+    "right": false
+   },
+   "big": {
+    "reply": "28",
+    "got": "28",
+    "right": false
+   }
+  },
+  {
+   "id": "20261201-9",
+   "q": "How many times does the letter d appear in the word aardvark? Give the number only.",
+   "answer": "1",
+   "small": {
+    "reply": "digit_sum(10)",
+    "via": "none",
+    "tool": null,
+    "got": null,
+    "right": false
+   },
+   "big": {
+    "reply": "1",
+    "got": "1",
+    "right": true
+   }
+  },
+  {
+   "id": "20261201-10",
+   "q": "What is 101 plus 174? Give the number only.",
+   "answer": "275",
+   "small": {
+    "reply": "TOOL: add(101, 174)",
+    "via": "tool",
+    "tool": "add",
+    "got": "275",
+    "right": true
+   },
+   "big": {
+    "reply": "275",
+    "got": "275",
+    "right": true
+   }
+  },
+  {
+   "id": "20261201-11",
+   "q": "What is the remainder when 45340195 is divided by 11? Give the number only.",
+   "answer": "10",
+   "small": {
+    "reply": "remainder(45340195, 11)",
+    "via": "none",
+    "tool": null,
+    "got": null,
+    "right": false
+   },
+   "big": {
+    "reply": "6",
+    "got": "6",
+    "right": false
+   }
+  },
+  {
+   "id": "20261201-12",
+   "q": "What day of the week is 2030-04-22? Give the day only.",
+   "answer": "monday",
+   "small": {
+    "reply": "weekday(\"2030-04-22\")",
+    "via": "none",
+    "tool": null,
+    "got": null,
+    "right": false
+   },
+   "big": {
+    "reply": "Sunday",
+    "got": "Sunday",
+    "right": false
+   }
+  },
+  {
+   "id": "20261201-13",
+   "q": "What is the last digit of 8 to the power of 815? Give the digit only.",
+   "answer": "2",
+   "small": {
+    "reply": "digit_last_digit(power_last_digit(8, 815))",
+    "via": "none",
+    "tool": null,
+    "got": null,
+    "right": false
+   },
+   "big": {
+    "reply": "2",
+    "got": "2",
+    "right": true
+   }
+  },
+  {
+   "id": "20261201-14",
+   "q": "What are the first 8 hexadecimal characters of the SHA-256 hash of the text \"nexus\"? Give the 8 characters only.",
+   "answer": "f5cfcb57",
+   "small": {
+    "reply": "SHA-256 of \"nexus\" is 90b9c9a10a1e9a1e9a1e9a1e9a1e9a1e9a1e9a1e9a1e9a1e",
+    "via": "none",
+    "tool": null,
+    "got": null,
+    "right": false
+   },
+   "big": {
+    "reply": "e3b0",
+    "got": "e3b0",
+    "right": false
+   }
+  },
+  {
+   "id": "20261201-15",
+   "q": "What is the sum of the digits of 635753? Give the number only.",
+   "answer": "29",
+   "small": {
+    "reply": "DIGIT_SUM(635753)",
+    "via": "none",
+    "tool": null,
+    "got": null,
+    "right": false
+   },
+   "big": {
+    "reply": "28",
+    "got": "28",
+    "right": false
+   }
+  },
+  {
+   "id": "20261201-16",
+   "q": "What is the remainder when 89027195 is divided by 11? Give the number only.",
+   "answer": "4",
+   "small": {
+    "reply": "remainder(89027195, 11)",
+    "via": "none",
+    "tool": null,
+    "got": null,
+    "right": false
+   },
+   "big": {
+    "reply": "0",
+    "got": "0",
+    "right": false
+   }
+  },
+  {
+   "id": "20261201-17",
+   "q": "Is 1347 a prime number? Answer yes or no.",
+   "answer": "no",
+   "small": {
+    "reply": "TOOL: is_prime(1347)",
+    "via": "tool",
+    "tool": "is_prime",
+    "got": "no",
+    "right": true
+   },
+   "big": {
+    "reply": "No",
+    "got": "No",
+    "right": true
+   }
+  },
+  {
+   "id": "20261201-18",
+   "q": "What is the sum of the digits of 8457406? Give the number only.",
+   "answer": "34",
+   "small": {
+    "reply": "DIGIT_SUM(8457406)",
+    "via": "none",
+    "tool": null,
+    "got": null,
+    "right": false
+   },
+   "big": {
+    "reply": "37",
+    "got": "37",
+    "right": false
+   }
+  },
+  {
+   "id": "20261201-19",
+   "q": "Is 2006 a prime number? Answer yes or no.",
+   "answer": "no",
+   "small": {
+    "reply": "TOOL: is_prime(2006)",
+    "via": "tool",
+    "tool": "is_prime",
+    "got": "no",
+    "right": true
+   },
+   "big": {
+    "reply": "No",
+    "got": "No",
+    "right": true
+   }
+  },
+  {
+   "id": "20261201-20",
+   "q": "What is 349 plus 807? Give the number only.",
+   "answer": "1156",
+   "small": {
+    "reply": "TOOL: add(349, 807)",
+    "via": "tool",
+    "tool": "add",
+    "got": "1156",
+    "right": true
+   },
+   "big": {
+    "reply": "1156",
+    "got": "1156",
+    "right": true
+   }
+  },
+  {
+   "id": "20261201-21",
+   "q": "Is 765 a prime number? Answer yes or no.",
+   "answer": "no",
+   "small": {
+    "reply": "TOOL: is_prime(765)",
+    "via": "tool",
+    "tool": "is_prime",
+    "got": "no",
+    "right": true
+   },
+   "big": {
+    "reply": "No",
+    "got": "No",
+    "right": true
+   }
+  },
+  {
+   "id": "20261201-22",
+   "q": "What is the last digit of 3 to the power of 251? Give the digit only.",
+   "answer": "7",
+   "small": {
+    "reply": "digit_last_digit(power_last_digit(3, 251))",
+    "via": "none",
+    "tool": null,
+    "got": null,
+    "right": false
+   },
+   "big": {
+    "reply": "3",
+    "got": "3",
+    "right": false
+   }
+  },
+  {
+   "id": "20261201-23",
+   "q": "What are the first 8 hexadecimal characters of the SHA-256 hash of the text \"kar\"? Give the 8 characters only.",
+   "answer": "f429d420",
+   "small": {
+    "reply": "SHA-256 of \"kar\" is 3b0e9a1a9a1a9a1a9a1a9a1a9a1a9a1a9a1a9a1a9a1a9a1a9",
+    "via": "none",
+    "tool": null,
+    "got": null,
+    "right": false
+   },
+   "big": {
+    "reply": "e3b0",
+    "got": "e3b0",
+    "right": false
+   }
+  },
+  {
+   "id": "20261201-24",
+   "q": "What is 64 multiplied by 90? Give the number only.",
+   "answer": "5760",
+   "small": {
+    "reply": "TOOL: multiply(64, 90)",
+    "via": "tool",
+    "tool": "multiply",
+    "got": "5760",
+    "right": true
+   },
+   "big": {
+    "reply": "5760",
+    "got": "5760",
+    "right": true
+   }
+  },
+  {
+   "id": "20261201-25",
+   "q": "How many whole days are there from 2026-01-16 to 2026-03-26, not counting the last day? Give the number only.",
+   "answer": "69",
+   "small": {
+    "reply": "days_between(2026-01-16, 2026-03-26)",
+    "via": "none",
+    "tool": null,
+    "got": null,
+    "right": false
+   },
+   "big": {
+    "reply": "59",
+    "got": "59",
+    "right": false
+   }
+  },
+  {
+   "id": "20261201-26",
+   "q": "How many whole days are there from 2026-07-21 to 2027-07-28, not counting the last day? Give the number only.",
+   "answer": "372",
+   "small": {
+    "reply": "days_between(2026, 7, 28)",
+    "via": "none",
+    "tool": null,
+    "got": null,
+    "right": false
+   },
+   "big": {
+    "reply": "364",
+    "got": "364",
+    "right": false
+   }
+  },
+  {
+   "id": "20261201-27",
+   "q": "What is the sum of the digits of 3759080? Give the number only.",
+   "answer": "32",
+   "small": {
+    "reply": "DIGIT_SUM(3759080)",
+    "via": "none",
+    "tool": null,
+    "got": null,
+    "right": false
+   },
+   "big": {
+    "reply": "35",
+    "got": "35",
+    "right": false
+   }
+  },
+  {
+   "id": "20261201-28",
+   "q": "What is the sum of the digits of 1296993? Give the number only.",
+   "answer": "39",
+   "small": {
+    "reply": "DIGIT_SUM(1296993)",
+    "via": "none",
+    "tool": null,
+    "got": null,
+    "right": false
+   },
+   "big": {
+    "reply": "39",
+    "got": "39",
+    "right": true
+   }
+  },
+  {
+   "id": "20261201-29",
+   "q": "How many times does the letter k appear in the word aardvark? Give the number only.",
+   "answer": "1",
+   "small": {
+    "reply": "digit_sum(12345)",
+    "via": "none",
+    "tool": null,
+    "got": null,
+    "right": false
+   },
+   "big": {
+    "reply": "0",
+    "got": "0",
+    "right": false
+   }
+  },
+  {
+   "id": "20261201-30",
+   "q": "What day of the week is 2026-01-03? Give the day only.",
+   "answer": "saturday",
+   "small": {
+    "reply": "weekday(\"2026-01-03\")",
+    "via": "none",
+    "tool": null,
+    "got": null,
+    "right": false
+   },
+   "big": {
+    "reply": "Tuesday",
+    "got": "Tuesday",
+    "right": false
+   }
+  }
+ ]
+}

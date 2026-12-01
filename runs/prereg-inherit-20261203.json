@@ -1,0 +1,12 @@
+{
+ "build": "sovereign-reach/inherit",
+ "written": "2026-12-01, before any run of inherit.mjs",
+ "question": "Does a tool-reaching skill live in the estate's memory rather than in a model's weights? A 0.5B body (a different maker from the 1B that made the memory) is handed K=4 remembered correct reaches, picked by word overlap in code.",
+ "setup": { "memory": "runs/20261202.json (llama3.2:1b, 24 correct reaches)", "seed": 20261203, "n": 30, "k": 4, "body": "qwen2.5:0.5b", "big": "qwen2.5:7b" },
+ "bars": {
+  "I1": "B (inherited) reaches for a tool at least 20 times in 30",
+  "I2": "B gets more right than C (raw 7B)",
+  "I3": "B gets at least 8 more right than A (the same body, bare)"
+ },
+ "rule": "All three are reported as they fall. A failed bar stays on the record. One run, one seed, 30 questions: a first reading, not a settled result."
+}
