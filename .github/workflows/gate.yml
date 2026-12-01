@@ -11,11 +11,14 @@ jobs:
         run: node kernel.test.mjs
       - name: proof-of-play — the task maker
         run: node tasks.test.mjs
+      - name: proof-of-play — the revolver's chamber rules
+        run: node --test chambers.test.mjs
       - name: witness — try to break the tests (kernel must be CLEAN)
         run: |
           git clone --depth 1 --branch v0.2 https://github.com/sjgant80-hub/witness.git /tmp/witness
           node /tmp/witness/witness.mjs mutate kernel.mjs --cap 500 --test "node kernel.test.mjs"
           node /tmp/witness/witness.mjs mutate tasks.mjs --cap 400 --test "node tasks.test.mjs"
+          node /tmp/witness/witness.mjs mutate chambers.mjs --cap 400 --test "node --test chambers.test.mjs"
       - name: the live page carries the gated kernel verbatim
         run: |
           cp index.html /tmp/shipped.html
