@@ -32,3 +32,33 @@ test('garbage never throws', () => {
   assert.deepEqual(order(-1, ['a', 'b'], null, true), ['b', 'a']);   // -1 wraps to the last chamber
   assert.deepEqual(order(1.5, ['a', 'b'], null, false), ['a', 'b']);
 });
+
+import { ladder, sameCall, remember } from './chambers.mjs';
+const T = (tool, answer, extra = {}) => ({ ok: true, via: 'tool', tool, answer, args: [1, 2], ...extra });
+
+test('the ladder always starts at the first chamber and skips unloaded ones only with seats on', () => {
+  const c = ['s', 'm', 'l'], recs = { s: { shots: 6, misfires: 5 } };
+  assert.deepEqual(ladder(c, {}, false), ['s', 'm', 'l']);
+  assert.deepEqual(ladder(c, recs, true), ['m', 'l']);
+  assert.deepEqual(ladder(c, recs, false), ['s', 'm', 'l']);
+});
+test('sameCall: same tool and same answer agree; anything else does not', () => {
+  assert.equal(sameCall(T('add', 5), T('add', '5')), true);
+  assert.equal(sameCall(T('add', 5), T('add', 6)), false);
+  assert.equal(sameCall(T('add', 5), T('multiply', 5)), false);
+  assert.equal(sameCall(T('add', 5), { ok: false, via: 'tool', tool: 'add', answer: 5 }), false);
+  assert.equal(sameCall({ ok: false, via: 'tool', tool: 'add', answer: 5 }, T('add', 5)), false);
+  assert.equal(sameCall(T('add', 5), { ok: true, via: 'direct', tool: 'add', answer: 5 }), false);
+  assert.equal(sameCall({ ok: true, via: 'direct', tool: 'add', answer: 5 }, T('add', 5)), false);
+  assert.equal(sameCall(null, T('add', 5)), false);
+  assert.equal(sameCall(T('add', 5), null), false);
+});
+test('remember writes the call back only for a real, passed tool shot', () => {
+  assert.deepEqual(remember('What is 1 plus 2?', T('add', 3)), { q: 'What is 1 plus 2?', call: 'TOOL: add(1, 2)' });
+  assert.equal(remember('', T('add', 3)), null);
+  assert.equal(remember(7, T('add', 3)), null);
+  assert.equal(remember('q', null), null);
+  assert.equal(remember('q', T('add', 3, { ok: false })), null);
+  assert.equal(remember('q', T('add', 3, { via: 'direct' })), null);
+  assert.equal(remember('q', T('add', 3, { args: 'x' })), null);
+});

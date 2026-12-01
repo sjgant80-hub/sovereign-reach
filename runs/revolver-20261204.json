@@ -1,0 +1,1192 @@
+{
+ "build": "sovereign-reach/revolver",
+ "seed": 20261204,
+ "n": 32,
+ "k": 4,
+ "fixed": "qwen2.5:7b",
+ "chambers": [
+  "qwen2.5:0.5b",
+  "llama3.2:1b",
+  "qwen2.5:7b",
+  "gemma3:12b"
+ ],
+ "big": [
+  "qwen2.5:7b",
+  "gemma3:12b"
+ ],
+ "seatMin": 4,
+ "at": "2026-12-01T18:27:33.136Z",
+ "arms": [
+  {
+   "name": "1 FIXED   ",
+   "chambers": [
+    "qwen2.5:7b"
+   ],
+   "seats": false,
+   "totals": {
+    "right": 32,
+    "passed": 32,
+    "wrongPassed": 0,
+    "unfinished": 0,
+    "shots": 32,
+    "bigShots": 32
+   },
+   "records": {
+    "qwen2.5:7b": {
+     "shots": 32,
+     "misfires": 0
+    }
+   },
+   "tasks": [
+    {
+     "id": "20261204-1",
+     "fired": [
+      {
+       "chamber": "qwen2.5:7b",
+       "passed": true
+      }
+     ],
+     "by": "qwen2.5:7b",
+     "right": true
+    },
+    {
+     "id": "20261204-2",
+     "fired": [
+      {
+       "chamber": "qwen2.5:7b",
+       "passed": true
+      }
+     ],
+     "by": "qwen2.5:7b",
+     "right": true
+    },
+    {
+     "id": "20261204-3",
+     "fired": [
+      {
+       "chamber": "qwen2.5:7b",
+       "passed": true
+      }
+     ],
+     "by": "qwen2.5:7b",
+     "right": true
+    },
+    {
+     "id": "20261204-4",
+     "fired": [
+      {
+       "chamber": "qwen2.5:7b",
+       "passed": true
+      }
+     ],
+     "by": "qwen2.5:7b",
+     "right": true
+    },
+    {
+     "id": "20261204-5",
+     "fired": [
+      {
+       "chamber": "qwen2.5:7b",
+       "passed": true
+      }
+     ],
+     "by": "qwen2.5:7b",
+     "right": true
+    },
+    {
+     "id": "20261204-6",
+     "fired": [
+      {
+       "chamber": "qwen2.5:7b",
+       "passed": true
+      }
+     ],
+     "by": "qwen2.5:7b",
+     "right": true
+    },
+    {
+     "id": "20261204-7",
+     "fired": [
+      {
+       "chamber": "qwen2.5:7b",
+       "passed": true
+      }
+     ],
+     "by": "qwen2.5:7b",
+     "right": true
+    },
+    {
+     "id": "20261204-8",
+     "fired": [
+      {
+       "chamber": "qwen2.5:7b",
+       "passed": true
+      }
+     ],
+     "by": "qwen2.5:7b",
+     "right": true
+    },
+    {
+     "id": "20261204-9",
+     "fired": [
+      {
+       "chamber": "qwen2.5:7b",
+       "passed": true
+      }
+     ],
+     "by": "qwen2.5:7b",
+     "right": true
+    },
+    {
+     "id": "20261204-10",
+     "fired": [
+      {
+       "chamber": "qwen2.5:7b",
+       "passed": true
+      }
+     ],
+     "by": "qwen2.5:7b",
+     "right": true
+    },
+    {
+     "id": "20261204-11",
+     "fired": [
+      {
+       "chamber": "qwen2.5:7b",
+       "passed": true
+      }
+     ],
+     "by": "qwen2.5:7b",
+     "right": true
+    },
+    {
+     "id": "20261204-12",
+     "fired": [
+      {
+       "chamber": "qwen2.5:7b",
+       "passed": true
+      }
+     ],
+     "by": "qwen2.5:7b",
+     "right": true
+    },
+    {
+     "id": "20261204-13",
+     "fired": [
+      {
+       "chamber": "qwen2.5:7b",
+       "passed": true
+      }
+     ],
+     "by": "qwen2.5:7b",
+     "right": true
+    },
+    {
+     "id": "20261204-14",
+     "fired": [
+      {
+       "chamber": "qwen2.5:7b",
+       "passed": true
+      }
+     ],
+     "by": "qwen2.5:7b",
+     "right": true
+    },
+    {
+     "id": "20261204-15",
+     "fired": [
+      {
+       "chamber": "qwen2.5:7b",
+       "passed": true
+      }
+     ],
+     "by": "qwen2.5:7b",
+     "right": true
+    },
+    {
+     "id": "20261204-16",
+     "fired": [
+      {
+       "chamber": "qwen2.5:7b",
+       "passed": true
+      }
+     ],
+     "by": "qwen2.5:7b",
+     "right": true
+    },
+    {
+     "id": "20261204-17",
+     "fired": [
+      {
+       "chamber": "qwen2.5:7b",
+       "passed": true
+      }
+     ],
+     "by": "qwen2.5:7b",
+     "right": true
+    },
+    {
+     "id": "20261204-18",
+     "fired": [
+      {
+       "chamber": "qwen2.5:7b",
+       "passed": true
+      }
+     ],
+     "by": "qwen2.5:7b",
+     "right": true
+    },
+    {
+     "id": "20261204-19",
+     "fired": [
+      {
+       "chamber": "qwen2.5:7b",
+       "passed": true
+      }
+     ],
+     "by": "qwen2.5:7b",
+     "right": true
+    },
+    {
+     "id": "20261204-20",
+     "fired": [
+      {
+       "chamber": "qwen2.5:7b",
+       "passed": true
+      }
+     ],
+     "by": "qwen2.5:7b",
+     "right": true
+    },
+    {
+     "id": "20261204-21",
+     "fired": [
+      {
+       "chamber": "qwen2.5:7b",
+       "passed": true
+      }
+     ],
+     "by": "qwen2.5:7b",
+     "right": true
+    },
+    {
+     "id": "20261204-22",
+     "fired": [
+      {
+       "chamber": "qwen2.5:7b",
+       "passed": true
+      }
+     ],
+     "by": "qwen2.5:7b",
+     "right": true
+    },
+    {
+     "id": "20261204-23",
+     "fired": [
+      {
+       "chamber": "qwen2.5:7b",
+       "passed": true
+      }
+     ],
+     "by": "qwen2.5:7b",
+     "right": true
+    },
+    {
+     "id": "20261204-24",
+     "fired": [
+      {
+       "chamber": "qwen2.5:7b",
+       "passed": true
+      }
+     ],
+     "by": "qwen2.5:7b",
+     "right": true
+    },
+    {
+     "id": "20261204-25",
+     "fired": [
+      {
+       "chamber": "qwen2.5:7b",
+       "passed": true
+      }
+     ],
+     "by": "qwen2.5:7b",
+     "right": true
+    },
+    {
+     "id": "20261204-26",
+     "fired": [
+      {
+       "chamber": "qwen2.5:7b",
+       "passed": true
+      }
+     ],
+     "by": "qwen2.5:7b",
+     "right": true
+    },
+    {
+     "id": "20261204-27",
+     "fired": [
+      {
+       "chamber": "qwen2.5:7b",
+       "passed": true
+      }
+     ],
+     "by": "qwen2.5:7b",
+     "right": true
+    },
+    {
+     "id": "20261204-28",
+     "fired": [
+      {
+       "chamber": "qwen2.5:7b",
+       "passed": true
+      }
+     ],
+     "by": "qwen2.5:7b",
+     "right": true
+    },
+    {
+     "id": "20261204-29",
+     "fired": [
+      {
+       "chamber": "qwen2.5:7b",
+       "passed": true
+      }
+     ],
+     "by": "qwen2.5:7b",
+     "right": true
+    },
+    {
+     "id": "20261204-30",
+     "fired": [
+      {
+       "chamber": "qwen2.5:7b",
+       "passed": true
+      }
+     ],
+     "by": "qwen2.5:7b",
+     "right": true
+    },
+    {
+     "id": "20261204-31",
+     "fired": [
+      {
+       "chamber": "qwen2.5:7b",
+       "passed": true
+      }
+     ],
+     "by": "qwen2.5:7b",
+     "right": true
+    },
+    {
+     "id": "20261204-32",
+     "fired": [
+      {
+       "chamber": "qwen2.5:7b",
+       "passed": true
+      }
+     ],
+     "by": "qwen2.5:7b",
+     "right": true
+    }
+   ]
+  },
+  {
+   "name": "2 REVOLVER",
+   "chambers": [
+    "qwen2.5:0.5b",
+    "llama3.2:1b",
+    "qwen2.5:7b",
+    "gemma3:12b"
+   ],
+   "seats": false,
+   "totals": {
+    "right": 32,
+    "passed": 32,
+    "wrongPassed": 0,
+    "unfinished": 0,
+    "shots": 34,
+    "bigShots": 16
+   },
+   "records": {
+    "qwen2.5:0.5b": {
+     "shots": 8,
+     "misfires": 2
+    },
+    "llama3.2:1b": {
+     "shots": 10,
+     "misfires": 0
+    },
+    "qwen2.5:7b": {
+     "shots": 8,
+     "misfires": 0
+    },
+    "gemma3:12b": {
+     "shots": 8,
+     "misfires": 0
+    }
+   },
+   "tasks": [
+    {
+     "id": "20261204-1",
+     "fired": [
+      {
+       "chamber": "qwen2.5:0.5b",
+       "passed": true
+      }
+     ],
+     "by": "qwen2.5:0.5b",
+     "right": true
+    },
+    {
+     "id": "20261204-2",
+     "fired": [
+      {
+       "chamber": "llama3.2:1b",
+       "passed": true
+      }
+     ],
+     "by": "llama3.2:1b",
+     "right": true
+    },
+    {
+     "id": "20261204-3",
+     "fired": [
+      {
+       "chamber": "qwen2.5:7b",
+       "passed": true
+      }
+     ],
+     "by": "qwen2.5:7b",
+     "right": true
+    },
+    {
+     "id": "20261204-4",
+     "fired": [
+      {
+       "chamber": "gemma3:12b",
+       "passed": true
+      }
+     ],
+     "by": "gemma3:12b",
+     "right": true
+    },
+    {
+     "id": "20261204-5",
+     "fired": [
+      {
+       "chamber": "qwen2.5:0.5b",
+       "passed": true
+      }
+     ],
+     "by": "qwen2.5:0.5b",
+     "right": true
+    },
+    {
+     "id": "20261204-6",
+     "fired": [
+      {
+       "chamber": "llama3.2:1b",
+       "passed": true
+      }
+     ],
+     "by": "llama3.2:1b",
+     "right": true
+    },
+    {
+     "id": "20261204-7",
+     "fired": [
+      {
+       "chamber": "qwen2.5:7b",
+       "passed": true
+      }
+     ],
+     "by": "qwen2.5:7b",
+     "right": true
+    },
+    {
+     "id": "20261204-8",
+     "fired": [
+      {
+       "chamber": "gemma3:12b",
+       "passed": true
+      }
+     ],
+     "by": "gemma3:12b",
+     "right": true
+    },
+    {
+     "id": "20261204-9",
+     "fired": [
+      {
+       "chamber": "qwen2.5:0.5b",
+       "passed": true
+      }
+     ],
+     "by": "qwen2.5:0.5b",
+     "right": true
+    },
+    {
+     "id": "20261204-10",
+     "fired": [
+      {
+       "chamber": "llama3.2:1b",
+       "passed": true
+      }
+     ],
+     "by": "llama3.2:1b",
+     "right": true
+    },
+    {
+     "id": "20261204-11",
+     "fired": [
+      {
+       "chamber": "qwen2.5:7b",
+       "passed": true
+      }
+     ],
+     "by": "qwen2.5:7b",
+     "right": true
+    },
+    {
+     "id": "20261204-12",
+     "fired": [
+      {
+       "chamber": "gemma3:12b",
+       "passed": true
+      }
+     ],
+     "by": "gemma3:12b",
+     "right": true
+    },
+    {
+     "id": "20261204-13",
+     "fired": [
+      {
+       "chamber": "qwen2.5:0.5b",
+       "passed": true
+      }
+     ],
+     "by": "qwen2.5:0.5b",
+     "right": true
+    },
+    {
+     "id": "20261204-14",
+     "fired": [
+      {
+       "chamber": "llama3.2:1b",
+       "passed": true
+      }
+     ],
+     "by": "llama3.2:1b",
+     "right": true
+    },
+    {
+     "id": "20261204-15",
+     "fired": [
+      {
+       "chamber": "qwen2.5:7b",
+       "passed": true
+      }
+     ],
+     "by": "qwen2.5:7b",
+     "right": true
+    },
+    {
+     "id": "20261204-16",
+     "fired": [
+      {
+       "chamber": "gemma3:12b",
+       "passed": true
+      }
+     ],
+     "by": "gemma3:12b",
+     "right": true
+    },
+    {
+     "id": "20261204-17",
+     "fired": [
+      {
+       "chamber": "qwen2.5:0.5b",
+       "passed": true
+      }
+     ],
+     "by": "qwen2.5:0.5b",
+     "right": true
+    },
+    {
+     "id": "20261204-18",
+     "fired": [
+      {
+       "chamber": "llama3.2:1b",
+       "passed": true
+      }
+     ],
+     "by": "llama3.2:1b",
+     "right": true
+    },
+    {
+     "id": "20261204-19",
+     "fired": [
+      {
+       "chamber": "qwen2.5:7b",
+       "passed": true
+      }
+     ],
+     "by": "qwen2.5:7b",
+     "right": true
+    },
+    {
+     "id": "20261204-20",
+     "fired": [
+      {
+       "chamber": "gemma3:12b",
+       "passed": true
+      }
+     ],
+     "by": "gemma3:12b",
+     "right": true
+    },
+    {
+     "id": "20261204-21",
+     "fired": [
+      {
+       "chamber": "qwen2.5:0.5b",
+       "passed": false
+      },
+      {
+       "chamber": "llama3.2:1b",
+       "passed": true
+      }
+     ],
+     "by": "llama3.2:1b",
+     "right": true
+    },
+    {
+     "id": "20261204-22",
+     "fired": [
+      {
+       "chamber": "llama3.2:1b",
+       "passed": true
+      }
+     ],
+     "by": "llama3.2:1b",
+     "right": true
+    },
+    {
+     "id": "20261204-23",
+     "fired": [
+      {
+       "chamber": "qwen2.5:7b",
+       "passed": true
+      }
+     ],
+     "by": "qwen2.5:7b",
+     "right": true
+    },
+    {
+     "id": "20261204-24",
+     "fired": [
+      {
+       "chamber": "gemma3:12b",
+       "passed": true
+      }
+     ],
+     "by": "gemma3:12b",
+     "right": true
+    },
+    {
+     "id": "20261204-25",
+     "fired": [
+      {
+       "chamber": "qwen2.5:0.5b",
+       "passed": true
+      }
+     ],
+     "by": "qwen2.5:0.5b",
+     "right": true
+    },
+    {
+     "id": "20261204-26",
+     "fired": [
+      {
+       "chamber": "llama3.2:1b",
+       "passed": true
+      }
+     ],
+     "by": "llama3.2:1b",
+     "right": true
+    },
+    {
+     "id": "20261204-27",
+     "fired": [
+      {
+       "chamber": "qwen2.5:7b",
+       "passed": true
+      }
+     ],
+     "by": "qwen2.5:7b",
+     "right": true
+    },
+    {
+     "id": "20261204-28",
+     "fired": [
+      {
+       "chamber": "gemma3:12b",
+       "passed": true
+      }
+     ],
+     "by": "gemma3:12b",
+     "right": true
+    },
+    {
+     "id": "20261204-29",
+     "fired": [
+      {
+       "chamber": "qwen2.5:0.5b",
+       "passed": false
+      },
+      {
+       "chamber": "llama3.2:1b",
+       "passed": true
+      }
+     ],
+     "by": "llama3.2:1b",
+     "right": true
+    },
+    {
+     "id": "20261204-30",
+     "fired": [
+      {
+       "chamber": "llama3.2:1b",
+       "passed": true
+      }
+     ],
+     "by": "llama3.2:1b",
+     "right": true
+    },
+    {
+     "id": "20261204-31",
+     "fired": [
+      {
+       "chamber": "qwen2.5:7b",
+       "passed": true
+      }
+     ],
+     "by": "qwen2.5:7b",
+     "right": true
+    },
+    {
+     "id": "20261204-32",
+     "fired": [
+      {
+       "chamber": "gemma3:12b",
+       "passed": true
+      }
+     ],
+     "by": "gemma3:12b",
+     "right": true
+    }
+   ]
+  },
+  {
+   "name": "3 SEATS   ",
+   "chambers": [
+    "qwen2.5:0.5b",
+    "llama3.2:1b",
+    "qwen2.5:7b",
+    "gemma3:12b"
+   ],
+   "seats": true,
+   "totals": {
+    "right": 32,
+    "passed": 32,
+    "wrongPassed": 0,
+    "unfinished": 0,
+    "shots": 34,
+    "bigShots": 16
+   },
+   "records": {
+    "qwen2.5:0.5b": {
+     "shots": 8,
+     "misfires": 2
+    },
+    "llama3.2:1b": {
+     "shots": 10,
+     "misfires": 0
+    },
+    "qwen2.5:7b": {
+     "shots": 8,
+     "misfires": 0
+    },
+    "gemma3:12b": {
+     "shots": 8,
+     "misfires": 0
+    }
+   },
+   "tasks": [
+    {
+     "id": "20261204-1",
+     "fired": [
+      {
+       "chamber": "qwen2.5:0.5b",
+       "passed": true
+      }
+     ],
+     "by": "qwen2.5:0.5b",
+     "right": true
+    },
+    {
+     "id": "20261204-2",
+     "fired": [
+      {
+       "chamber": "llama3.2:1b",
+       "passed": true
+      }
+     ],
+     "by": "llama3.2:1b",
+     "right": true
+    },
+    {
+     "id": "20261204-3",
+     "fired": [
+      {
+       "chamber": "qwen2.5:7b",
+       "passed": true
+      }
+     ],
+     "by": "qwen2.5:7b",
+     "right": true
+    },
+    {
+     "id": "20261204-4",
+     "fired": [
+      {
+       "chamber": "gemma3:12b",
+       "passed": true
+      }
+     ],
+     "by": "gemma3:12b",
+     "right": true
+    },
+    {
+     "id": "20261204-5",
+     "fired": [
+      {
+       "chamber": "qwen2.5:0.5b",
+       "passed": true
+      }
+     ],
+     "by": "qwen2.5:0.5b",
+     "right": true
+    },
+    {
+     "id": "20261204-6",
+     "fired": [
+      {
+       "chamber": "llama3.2:1b",
+       "passed": true
+      }
+     ],
+     "by": "llama3.2:1b",
+     "right": true
+    },
+    {
+     "id": "20261204-7",
+     "fired": [
+      {
+       "chamber": "qwen2.5:7b",
+       "passed": true
+      }
+     ],
+     "by": "qwen2.5:7b",
+     "right": true
+    },
+    {
+     "id": "20261204-8",
+     "fired": [
+      {
+       "chamber": "gemma3:12b",
+       "passed": true
+      }
+     ],
+     "by": "gemma3:12b",
+     "right": true
+    },
+    {
+     "id": "20261204-9",
+     "fired": [
+      {
+       "chamber": "qwen2.5:0.5b",
+       "passed": true
+      }
+     ],
+     "by": "qwen2.5:0.5b",
+     "right": true
+    },
+    {
+     "id": "20261204-10",
+     "fired": [
+      {
+       "chamber": "llama3.2:1b",
+       "passed": true
+      }
+     ],
+     "by": "llama3.2:1b",
+     "right": true
+    },
+    {
+     "id": "20261204-11",
+     "fired": [
+      {
+       "chamber": "qwen2.5:7b",
+       "passed": true
+      }
+     ],
+     "by": "qwen2.5:7b",
+     "right": true
+    },
+    {
+     "id": "20261204-12",
+     "fired": [
+      {
+       "chamber": "gemma3:12b",
+       "passed": true
+      }
+     ],
+     "by": "gemma3:12b",
+     "right": true
+    },
+    {
+     "id": "20261204-13",
+     "fired": [
+      {
+       "chamber": "qwen2.5:0.5b",
+       "passed": true
+      }
+     ],
+     "by": "qwen2.5:0.5b",
+     "right": true
+    },
+    {
+     "id": "20261204-14",
+     "fired": [
+      {
+       "chamber": "llama3.2:1b",
+       "passed": true
+      }
+     ],
+     "by": "llama3.2:1b",
+     "right": true
+    },
+    {
+     "id": "20261204-15",
+     "fired": [
+      {
+       "chamber": "qwen2.5:7b",
+       "passed": true
+      }
+     ],
+     "by": "qwen2.5:7b",
+     "right": true
+    },
+    {
+     "id": "20261204-16",
+     "fired": [
+      {
+       "chamber": "gemma3:12b",
+       "passed": true
+      }
+     ],
+     "by": "gemma3:12b",
+     "right": true
+    },
+    {
+     "id": "20261204-17",
+     "fired": [
+      {
+       "chamber": "qwen2.5:0.5b",
+       "passed": true
+      }
+     ],
+     "by": "qwen2.5:0.5b",
+     "right": true
+    },
+    {
+     "id": "20261204-18",
+     "fired": [
+      {
+       "chamber": "llama3.2:1b",
+       "passed": true
+      }
+     ],
+     "by": "llama3.2:1b",
+     "right": true
+    },
+    {
+     "id": "20261204-19",
+     "fired": [
+      {
+       "chamber": "qwen2.5:7b",
+       "passed": true
+      }
+     ],
+     "by": "qwen2.5:7b",
+     "right": true
+    },
+    {
+     "id": "20261204-20",
+     "fired": [
+      {
+       "chamber": "gemma3:12b",
+       "passed": true
+      }
+     ],
+     "by": "gemma3:12b",
+     "right": true
+    },
+    {
+     "id": "20261204-21",
+     "fired": [
+      {
+       "chamber": "qwen2.5:0.5b",
+       "passed": false
+      },
+      {
+       "chamber": "llama3.2:1b",
+       "passed": true
+      }
+     ],
+     "by": "llama3.2:1b",
+     "right": true
+    },
+    {
+     "id": "20261204-22",
+     "fired": [
+      {
+       "chamber": "llama3.2:1b",
+       "passed": true
+      }
+     ],
+     "by": "llama3.2:1b",
+     "right": true
+    },
+    {
+     "id": "20261204-23",
+     "fired": [
+      {
+       "chamber": "qwen2.5:7b",
+       "passed": true
+      }
+     ],
+     "by": "qwen2.5:7b",
+     "right": true
+    },
+    {
+     "id": "20261204-24",
+     "fired": [
+      {
+       "chamber": "gemma3:12b",
+       "passed": true
+      }
+     ],
+     "by": "gemma3:12b",
+     "right": true
+    },
+    {
+     "id": "20261204-25",
+     "fired": [
+      {
+       "chamber": "qwen2.5:0.5b",
+       "passed": true
+      }
+     ],
+     "by": "qwen2.5:0.5b",
+     "right": true
+    },
+    {
+     "id": "20261204-26",
+     "fired": [
+      {
+       "chamber": "llama3.2:1b",
+       "passed": true
+      }
+     ],
+     "by": "llama3.2:1b",
+     "right": true
+    },
+    {
+     "id": "20261204-27",
+     "fired": [
+      {
+       "chamber": "qwen2.5:7b",
+       "passed": true
+      }
+     ],
+     "by": "qwen2.5:7b",
+     "right": true
+    },
+    {
+     "id": "20261204-28",
+     "fired": [
+      {
+       "chamber": "gemma3:12b",
+       "passed": true
+      }
+     ],
+     "by": "gemma3:12b",
+     "right": true
+    },
+    {
+     "id": "20261204-29",
+     "fired": [
+      {
+       "chamber": "qwen2.5:0.5b",
+       "passed": false
+      },
+      {
+       "chamber": "llama3.2:1b",
+       "passed": true
+      }
+     ],
+     "by": "llama3.2:1b",
+     "right": true
+    },
+    {
+     "id": "20261204-30",
+     "fired": [
+      {
+       "chamber": "llama3.2:1b",
+       "passed": true
+      }
+     ],
+     "by": "llama3.2:1b",
+     "right": true
+    },
+    {
+     "id": "20261204-31",
+     "fired": [
+      {
+       "chamber": "qwen2.5:7b",
+       "passed": true
+      }
+     ],
+     "by": "qwen2.5:7b",
+     "right": true
+    },
+    {
+     "id": "20261204-32",
+     "fired": [
+      {
+       "chamber": "gemma3:12b",
+       "passed": true
+      }
+     ],
+     "by": "gemma3:12b",
+     "right": true
+    }
+   ]
+  }
+ ]
+}

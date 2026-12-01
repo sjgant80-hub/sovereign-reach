@@ -20,3 +20,21 @@ export function order(i, chambers, records, seats) {
   }
   return out;
 }
+
+// the ladder: chambers fire smallest-first on every task (cheap shots by default), skipping unloaded ones with seats on.
+export function ladder(chambers, records, seats) {
+  return order(0, chambers, records, seats);
+}
+
+// two shots AGREE when both really ran a tool and landed on the same tool and the same answer.
+export function sameCall(a, b) {
+  if (!a || !b || a.ok !== true || b.ok !== true) return false;
+  if (a.via !== 'tool' || b.via !== 'tool') return false;
+  return a.tool === b.tool && String(a.answer) === String(b.answer);
+}
+
+// the memory line a passed shot leaves behind for the next chamber to inherit.
+export function remember(q, res) {
+  if (typeof q !== 'string' || !q || !res || res.ok !== true || res.via !== 'tool' || !Array.isArray(res.args)) return null;
+  return { q, call: `TOOL: ${res.tool}(${res.args.join(', ')})` };
+}
