@@ -4,7 +4,8 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 
 const kernel = readFileSync(new URL('./kernel.mjs', import.meta.url), 'utf8')
-  .replace(/^import .*$/gm, '')          // the page has crypto via SubtleCrypto-free fallback below; strip the import
+  .replace(/^import .*$/gm, '')               // the page provides createHash below; strip the import
+  .replace(/^export default[\s\S]*?;\s*$/m, '')  // the page uses the functions in-scope, not as a default export
   .replace(/^export /gm, '')
   .replace(/\r\n/g, '\n').trim();
 

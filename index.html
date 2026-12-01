@@ -289,8 +289,6 @@ function mark(resolved, expected) {
 function menu() {
   return Object.entries(TOOLS).map(([name, t]) => `${name}(${t.args.join(', ')}) — ${t.help}`);
 }
-
-default { TOOLS, read, resolve, mark, menu };
 // ⟦KERNEL-END⟧
 
 const $=id=>document.getElementById(id);
