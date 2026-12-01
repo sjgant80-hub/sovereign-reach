@@ -1,0 +1,16 @@
+{
+ "build": "sovereign-reach/revolver",
+ "written": "2026-12-01, before any run of revolver.mjs",
+ "question": "Can a build be fired by rotating models (chambers) with nothing carried in any model's head, and match one fixed big model for fewer big-model calls?",
+ "setup": { "memory": "runs/20261202.json (24 correct reaches by llama3.2:1b)", "seed": 20261204, "n": 32, "k": 4,
+  "fixed": "qwen2.5:7b", "chambers": ["qwen2.5:0.5b", "llama3.2:1b", "qwen2.5:7b", "gemma3:12b"], "big": ["qwen2.5:7b", "gemma3:12b"], "seatMin": 4 },
+ "gate": "a shot counts only if it is a valid call to a tool on the rail; a misfire passes the task to the next chamber",
+ "bars": {
+  "R1": "REVOLVER gets at least as many right as FIXED",
+  "R2": "REVOLVER fires fewer big-model shots than FIXED",
+  "R3": "SEATS gets at least as many right as REVOLVER, with no more shots",
+  "R4": "REVOLVER lets no more wrong answers through the gate than FIXED"
+ },
+ "known limit": "the gate proves a tool was called, not that it was the right tool; wrong-but-passed is counted and reported for every arm",
+ "rule": "All four are reported as they fall. One run, one seed, 32 tasks: a first reading."
+}
