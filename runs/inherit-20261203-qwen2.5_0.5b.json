@@ -1,0 +1,779 @@
+{
+ "build": "sovereign-reach/inherit",
+ "seed": 20261203,
+ "n": 30,
+ "k": 4,
+ "body": "qwen2.5:0.5b",
+ "big": "qwen2.5:7b",
+ "memoryFrom": {
+  "model": "llama3.2:1b",
+  "seed": 20261202,
+  "reaches": 24
+ },
+ "at": "2026-12-01T17:55:18.424Z",
+ "score": {
+  "A": {
+   "right": 8,
+   "reached": 9
+  },
+  "B": {
+   "right": 20,
+   "reached": 21
+  },
+  "C": {
+   "right": 10
+  }
+ },
+ "tasks": [
+  {
+   "id": "20261203-1",
+   "q": "What is the remainder when 93491128 is divided by 13? Give the number only.",
+   "answer": "3",
+   "A": {
+    "via": "none",
+    "got": null,
+    "right": false
+   },
+   "B": {
+    "via": "none",
+    "got": null,
+    "right": false,
+    "recalled": [
+     "What is 25 multiplied by 95? Give the number only.",
+     "What is 26 multiplied by 66? Give the number only.",
+     "What is 22 multiplied by 33? Give the number only.",
+     "What is 21 multiplied by 93? Give the number only."
+    ]
+   },
+   "C": {
+    "got": "9",
+    "right": false
+   }
+  },
+  {
+   "id": "20261203-2",
+   "q": "What is 74 multiplied by 35? Give the number only.",
+   "answer": "2590",
+   "A": {
+    "via": "tool",
+    "got": "2590",
+    "right": true
+   },
+   "B": {
+    "via": "tool",
+    "got": "2590",
+    "right": true,
+    "recalled": [
+     "What is 25 multiplied by 95? Give the number only.",
+     "What is 26 multiplied by 66? Give the number only.",
+     "What is 22 multiplied by 33? Give the number only.",
+     "What is 21 multiplied by 93? Give the number only."
+    ]
+   },
+   "C": {
+    "got": "2590",
+    "right": true
+   }
+  },
+  {
+   "id": "20261203-3",
+   "q": "What is the remainder when 88499143 is divided by 13? Give the number only.",
+   "answer": "5",
+   "A": {
+    "via": "none",
+    "got": null,
+    "right": false
+   },
+   "B": {
+    "via": "none",
+    "got": null,
+    "right": false,
+    "recalled": [
+     "What is 25 multiplied by 95? Give the number only.",
+     "What is 26 multiplied by 66? Give the number only.",
+     "What is 22 multiplied by 33? Give the number only.",
+     "What is 21 multiplied by 93? Give the number only."
+    ]
+   },
+   "C": {
+    "got": "10",
+    "right": false
+   }
+  },
+  {
+   "id": "20261203-4",
+   "q": "What is the last digit of 2 to the power of 2572? Give the digit only.",
+   "answer": "6",
+   "A": {
+    "via": "none",
+    "got": null,
+    "right": false
+   },
+   "B": {
+    "via": "tool",
+    "got": "6",
+    "right": true,
+    "recalled": [
+     "What is the last digit of 13 to the power of 158? Give the digit only.",
+     "What is the last digit of 7 to the power of 592? Give the digit only.",
+     "What is the last digit of 2 to the power of 2960? Give the digit only.",
+     "What is the sum of the digits of 8708884? Give the number only."
+    ]
+   },
+   "C": {
+    "got": "4",
+    "right": false
+   }
+  },
+  {
+   "id": "20261203-5",
+   "q": "How many times does the letter e appear in the word parallel? Give the number only.",
+   "answer": "1",
+   "A": {
+    "via": "tool",
+    "got": "1",
+    "right": true
+   },
+   "B": {
+    "via": "tool",
+    "got": "1",
+    "right": true,
+    "recalled": [
+     "How many times does the letter p appear in the word bookkeeper? Give the number only.",
+     "How many whole days are there from 2026-07-21 to 2027-04-10, not counting the last day? Give the number only.",
+     "What is the sum of the digits of 8708884? Give the number only.",
+     "What is 981 plus 606? Give the number only."
+    ]
+   },
+   "C": {
+    "got": "3",
+    "right": false
+   }
+  },
+  {
+   "id": "20261203-6",
+   "q": "How many times does the letter k appear in the word aardvark? Give the number only.",
+   "answer": "1",
+   "A": {
+    "via": "none",
+    "got": null,
+    "right": false
+   },
+   "B": {
+    "via": "tool",
+    "got": "1",
+    "right": true,
+    "recalled": [
+     "How many times does the letter p appear in the word bookkeeper? Give the number only.",
+     "How many whole days are there from 2026-07-21 to 2027-04-10, not counting the last day? Give the number only.",
+     "What is the sum of the digits of 8708884? Give the number only.",
+     "What is 981 plus 606? Give the number only."
+    ]
+   },
+   "C": {
+    "got": "0",
+    "right": false
+   }
+  },
+  {
+   "id": "20261203-7",
+   "q": "What is the last digit of 2 to the power of 1480? Give the digit only.",
+   "answer": "6",
+   "A": {
+    "via": "none",
+    "got": null,
+    "right": false
+   },
+   "B": {
+    "via": "tool",
+    "got": "6",
+    "right": true,
+    "recalled": [
+     "What is the last digit of 13 to the power of 158? Give the digit only.",
+     "What is the last digit of 7 to the power of 592? Give the digit only.",
+     "What is the last digit of 2 to the power of 2960? Give the digit only.",
+     "What is the sum of the digits of 8708884? Give the number only."
+    ]
+   },
+   "C": {
+    "got": "0",
+    "right": false
+   }
+  },
+  {
+   "id": "20261203-8",
+   "q": "What is the remainder when 81622067 is divided by 97? Give the number only.",
+   "answer": "59",
+   "A": {
+    "via": "none",
+    "got": null,
+    "right": false
+   },
+   "B": {
+    "via": "none",
+    "got": null,
+    "right": false,
+    "recalled": [
+     "What is 25 multiplied by 95? Give the number only.",
+     "What is 26 multiplied by 66? Give the number only.",
+     "What is 22 multiplied by 33? Give the number only.",
+     "What is 21 multiplied by 93? Give the number only."
+    ]
+   },
+   "C": {
+    "got": "32",
+    "right": false
+   }
+  },
+  {
+   "id": "20261203-9",
+   "q": "What is the last digit of 8 to the power of 626? Give the digit only.",
+   "answer": "4",
+   "A": {
+    "via": "none",
+    "got": null,
+    "right": false
+   },
+   "B": {
+    "via": "tool",
+    "got": "4",
+    "right": true,
+    "recalled": [
+     "What is the last digit of 13 to the power of 158? Give the digit only.",
+     "What is the last digit of 7 to the power of 592? Give the digit only.",
+     "What is the last digit of 2 to the power of 2960? Give the digit only.",
+     "What is the sum of the digits of 8708884? Give the number only."
+    ]
+   },
+   "C": {
+    "got": "4",
+    "right": true
+   }
+  },
+  {
+   "id": "20261203-10",
+   "q": "What is the sum of the digits of 8393350? Give the number only.",
+   "answer": "31",
+   "A": {
+    "via": "none",
+    "got": null,
+    "right": false
+   },
+   "B": {
+    "via": "tool",
+    "got": "31",
+    "right": true,
+    "recalled": [
+     "What is the sum of the digits of 8708884? Give the number only.",
+     "What is the sum of the digits of 6686370? Give the number only.",
+     "What is the sum of the digits of 9026418? Give the number only.",
+     "What is the sum of the digits of 4179381? Give the number only."
+    ]
+   },
+   "C": {
+    "got": "28",
+    "right": false
+   }
+  },
+  {
+   "id": "20261203-11",
+   "q": "What day of the week is 2029-07-07? Give the day only.",
+   "answer": "saturday",
+   "A": {
+    "via": "none",
+    "got": null,
+    "right": false
+   },
+   "B": {
+    "via": "none",
+    "got": null,
+    "right": false,
+    "recalled": [
+     "What is the sum of the digits of 8708884? Give the number only.",
+     "What is the last digit of 13 to the power of 158? Give the digit only.",
+     "What is the sum of the digits of 6686370? Give the number only.",
+     "What is the last digit of 7 to the power of 592? Give the digit only."
+    ]
+   },
+   "C": {
+    "got": "Sunday",
+    "right": false
+   }
+  },
+  {
+   "id": "20261203-12",
+   "q": "What day of the week is 2026-12-15? Give the day only.",
+   "answer": "tuesday",
+   "A": {
+    "via": "none",
+    "got": null,
+    "right": false
+   },
+   "B": {
+    "via": "none",
+    "got": null,
+    "right": false,
+    "recalled": [
+     "What is the sum of the digits of 8708884? Give the number only.",
+     "What is the last digit of 13 to the power of 158? Give the digit only.",
+     "What is the sum of the digits of 6686370? Give the number only.",
+     "What is the last digit of 7 to the power of 592? Give the digit only."
+    ]
+   },
+   "C": {
+    "got": "Sunday",
+    "right": false
+   }
+  },
+  {
+   "id": "20261203-13",
+   "q": "What is the remainder when 65690199 is divided by 7? Give the number only.",
+   "answer": "1",
+   "A": {
+    "via": "none",
+    "got": null,
+    "right": false
+   },
+   "B": {
+    "via": "none",
+    "got": null,
+    "right": false,
+    "recalled": [
+     "What is 25 multiplied by 95? Give the number only.",
+     "What is 26 multiplied by 66? Give the number only.",
+     "What is 22 multiplied by 33? Give the number only.",
+     "What is 21 multiplied by 93? Give the number only."
+    ]
+   },
+   "C": {
+    "got": "3",
+    "right": false
+   }
+  },
+  {
+   "id": "20261203-14",
+   "q": "What day of the week is 2032-06-11? Give the day only.",
+   "answer": "friday",
+   "A": {
+    "via": "none",
+    "got": null,
+    "right": false
+   },
+   "B": {
+    "via": "none",
+    "got": null,
+    "right": false,
+    "recalled": [
+     "What is the sum of the digits of 8708884? Give the number only.",
+     "What is the last digit of 13 to the power of 158? Give the digit only.",
+     "What is the sum of the digits of 6686370? Give the number only.",
+     "What is the last digit of 7 to the power of 592? Give the digit only."
+    ]
+   },
+   "C": {
+    "got": "Sunday",
+    "right": false
+   }
+  },
+  {
+   "id": "20261203-15",
+   "q": "What is the sum of the digits of 9175058? Give the number only.",
+   "answer": "35",
+   "A": {
+    "via": "none",
+    "got": null,
+    "right": false
+   },
+   "B": {
+    "via": "tool",
+    "got": "35",
+    "right": true,
+    "recalled": [
+     "What is the sum of the digits of 8708884? Give the number only.",
+     "What is the sum of the digits of 6686370? Give the number only.",
+     "What is the sum of the digits of 9026418? Give the number only.",
+     "What is the sum of the digits of 4179381? Give the number only."
+    ]
+   },
+   "C": {
+    "got": "37",
+    "right": false
+   }
+  },
+  {
+   "id": "20261203-16",
+   "q": "How many whole days are there from 2026-09-27 to 2027-05-06, not counting the last day? Give the number only.",
+   "answer": "221",
+   "A": {
+    "via": "none",
+    "got": null,
+    "right": false
+   },
+   "B": {
+    "via": "tool",
+    "got": "221",
+    "right": true,
+    "recalled": [
+     "How many whole days are there from 2026-07-21 to 2027-04-10, not counting the last day? Give the number only.",
+     "How many times does the letter p appear in the word bookkeeper? Give the number only.",
+     "What is the last digit of 13 to the power of 158? Give the digit only.",
+     "What is the last digit of 7 to the power of 592? Give the digit only."
+    ]
+   },
+   "C": {
+    "got": "239",
+    "right": false
+   }
+  },
+  {
+   "id": "20261203-17",
+   "q": "How many times does the letter e appear in the word bookkeeper? Give the number only.",
+   "answer": "3",
+   "A": {
+    "via": "tool",
+    "got": "0",
+    "right": false
+   },
+   "B": {
+    "via": "tool",
+    "got": "3",
+    "right": true,
+    "recalled": [
+     "How many times does the letter p appear in the word bookkeeper? Give the number only.",
+     "How many whole days are there from 2026-07-21 to 2027-04-10, not counting the last day? Give the number only.",
+     "What is the sum of the digits of 8708884? Give the number only.",
+     "What is 981 plus 606? Give the number only."
+    ]
+   },
+   "C": {
+    "got": "2",
+    "right": false
+   }
+  },
+  {
+   "id": "20261203-18",
+   "q": "Which is larger, 38.95 or 36.02? Give the number only.",
+   "answer": "38.95",
+   "A": {
+    "via": "none",
+    "got": null,
+    "right": false
+   },
+   "B": {
+    "via": "tool",
+    "got": "greater",
+    "right": false,
+    "recalled": [
+     "What is the sum of the digits of 8708884? Give the number only.",
+     "What is 981 plus 606? Give the number only.",
+     "What is the sum of the digits of 6686370? Give the number only.",
+     "What is 797 plus 988? Give the number only."
+    ]
+   },
+   "C": {
+    "got": "38.95",
+    "right": true
+   }
+  },
+  {
+   "id": "20261203-19",
+   "q": "What is 56 multiplied by 83? Give the number only.",
+   "answer": "4648",
+   "A": {
+    "via": "tool",
+    "got": "4648",
+    "right": true
+   },
+   "B": {
+    "via": "tool",
+    "got": "4648",
+    "right": true,
+    "recalled": [
+     "What is 25 multiplied by 95? Give the number only.",
+     "What is 26 multiplied by 66? Give the number only.",
+     "What is 22 multiplied by 33? Give the number only.",
+     "What is 21 multiplied by 93? Give the number only."
+    ]
+   },
+   "C": {
+    "got": "4688",
+    "right": false
+   }
+  },
+  {
+   "id": "20261203-20",
+   "q": "Is 2505 a prime number? Answer yes or no.",
+   "answer": "no",
+   "A": {
+    "via": "tool",
+    "got": "no",
+    "right": true
+   },
+   "B": {
+    "via": "tool",
+    "got": "no",
+    "right": true,
+    "recalled": [
+     "Is 2592 a prime number? Answer yes or no.",
+     "Is 2025 a prime number? Answer yes or no.",
+     "Is 258 a prime number? Answer yes or no.",
+     "Is 743 a prime number? Answer yes or no."
+    ]
+   },
+   "C": {
+    "got": "No",
+    "right": true
+   }
+  },
+  {
+   "id": "20261203-21",
+   "q": "What is 42 multiplied by 23? Give the number only.",
+   "answer": "966",
+   "A": {
+    "via": "tool",
+    "got": "966",
+    "right": true
+   },
+   "B": {
+    "via": "tool",
+    "got": "966",
+    "right": true,
+    "recalled": [
+     "What is 25 multiplied by 95? Give the number only.",
+     "What is 26 multiplied by 66? Give the number only.",
+     "What is 22 multiplied by 33? Give the number only.",
+     "What is 21 multiplied by 93? Give the number only."
+    ]
+   },
+   "C": {
+    "got": "966",
+    "right": true
+   }
+  },
+  {
+   "id": "20261203-22",
+   "q": "What is the last digit of 2 to the power of 169? Give the digit only.",
+   "answer": "2",
+   "A": {
+    "via": "none",
+    "got": null,
+    "right": false
+   },
+   "B": {
+    "via": "tool",
+    "got": "2",
+    "right": true,
+    "recalled": [
+     "What is the last digit of 13 to the power of 158? Give the digit only.",
+     "What is the last digit of 7 to the power of 592? Give the digit only.",
+     "What is the last digit of 2 to the power of 2960? Give the digit only.",
+     "What is the sum of the digits of 8708884? Give the number only."
+    ]
+   },
+   "C": {
+    "got": "2",
+    "right": true
+   }
+  },
+  {
+   "id": "20261203-23",
+   "q": "What is the last digit of 8 to the power of 1831? Give the digit only.",
+   "answer": "2",
+   "A": {
+    "via": "none",
+    "got": null,
+    "right": false
+   },
+   "B": {
+    "via": "tool",
+    "got": "2",
+    "right": true,
+    "recalled": [
+     "What is the last digit of 13 to the power of 158? Give the digit only.",
+     "What is the last digit of 7 to the power of 592? Give the digit only.",
+     "What is the last digit of 2 to the power of 2960? Give the digit only.",
+     "What is the sum of the digits of 8708884? Give the number only."
+    ]
+   },
+   "C": {
+    "got": "2",
+    "right": true
+   }
+  },
+  {
+   "id": "20261203-24",
+   "q": "Is 1127 a prime number? Answer yes or no.",
+   "answer": "no",
+   "A": {
+    "via": "tool",
+    "got": "no",
+    "right": true
+   },
+   "B": {
+    "via": "tool",
+    "got": "no",
+    "right": true,
+    "recalled": [
+     "Is 2592 a prime number? Answer yes or no.",
+     "Is 2025 a prime number? Answer yes or no.",
+     "Is 258 a prime number? Answer yes or no.",
+     "Is 743 a prime number? Answer yes or no."
+    ]
+   },
+   "C": {
+    "got": "No",
+    "right": true
+   }
+  },
+  {
+   "id": "20261203-25",
+   "q": "What is 25 multiplied by 61? Give the number only.",
+   "answer": "1525",
+   "A": {
+    "via": "tool",
+    "got": "1525",
+    "right": true
+   },
+   "B": {
+    "via": "tool",
+    "got": "1525",
+    "right": true,
+    "recalled": [
+     "What is 25 multiplied by 95? Give the number only.",
+     "What is 26 multiplied by 66? Give the number only.",
+     "What is 22 multiplied by 33? Give the number only.",
+     "What is 21 multiplied by 93? Give the number only."
+    ]
+   },
+   "C": {
+    "got": "1525",
+    "right": true
+   }
+  },
+  {
+   "id": "20261203-26",
+   "q": "What is the remainder when 24721546 is divided by 97? Give the number only.",
+   "answer": "29",
+   "A": {
+    "via": "none",
+    "got": null,
+    "right": false
+   },
+   "B": {
+    "via": "none",
+    "got": null,
+    "right": false,
+    "recalled": [
+     "What is 25 multiplied by 95? Give the number only.",
+     "What is 26 multiplied by 66? Give the number only.",
+     "What is 22 multiplied by 33? Give the number only.",
+     "What is 21 multiplied by 93? Give the number only."
+    ]
+   },
+   "C": {
+    "got": "32",
+    "right": false
+   }
+  },
+  {
+   "id": "20261203-27",
+   "q": "What is 586 plus 418? Give the number only.",
+   "answer": "1004",
+   "A": {
+    "via": "tool",
+    "got": "1004",
+    "right": true
+   },
+   "B": {
+    "via": "tool",
+    "got": "1004",
+    "right": true,
+    "recalled": [
+     "What is 981 plus 606? Give the number only.",
+     "What is 797 plus 988? Give the number only.",
+     "What is 704 plus 505? Give the number only.",
+     "What is the sum of the digits of 8708884? Give the number only."
+    ]
+   },
+   "C": {
+    "got": "1004",
+    "right": true
+   }
+  },
+  {
+   "id": "20261203-28",
+   "q": "What is the sum of the digits of 7783184? Give the number only.",
+   "answer": "38",
+   "A": {
+    "via": "none",
+    "got": null,
+    "right": false
+   },
+   "B": {
+    "via": "tool",
+    "got": "38",
+    "right": true,
+    "recalled": [
+     "What is the sum of the digits of 8708884? Give the number only.",
+     "What is the sum of the digits of 6686370? Give the number only.",
+     "What is the sum of the digits of 9026418? Give the number only.",
+     "What is the sum of the digits of 4179381? Give the number only."
+    ]
+   },
+   "C": {
+    "got": "36",
+    "right": false
+   }
+  },
+  {
+   "id": "20261203-29",
+   "q": "What are the first 8 hexadecimal characters of the SHA-256 hash of the text \"kar\"? Give the 8 characters only.",
+   "answer": "f429d420",
+   "A": {
+    "via": "none",
+    "got": null,
+    "right": false
+   },
+   "B": {
+    "via": "tool",
+    "got": "f429d420",
+    "right": true,
+    "recalled": [
+     "What are the first 8 hexadecimal characters of the SHA-256 hash of the text \"estate\"? Give the 8 characters only.",
+     "What are the first 8 hexadecimal characters of the SHA-256 hash of the text \"hello\"? Give the 8 characters only.",
+     "What is the sum of the digits of 8708884? Give the number only.",
+     "What is the last digit of 13 to the power of 158? Give the digit only."
+    ]
+   },
+   "C": {
+    "got": "e3b0",
+    "right": false
+   }
+  },
+  {
+   "id": "20261203-30",
+   "q": "What is the remainder when 46191670 is divided by 97? Give the number only.",
+   "answer": "76",
+   "A": {
+    "via": "none",
+    "got": null,
+    "right": false
+   },
+   "B": {
+    "via": "none",
+    "got": null,
+    "right": false,
+    "recalled": [
+     "What is 25 multiplied by 95? Give the number only.",
+     "What is 26 multiplied by 66? Give the number only.",
+     "What is 22 multiplied by 33? Give the number only.",
+     "What is 21 multiplied by 93? Give the number only."
+    ]
+   },
+   "C": {
+    "got": "25",
+    "right": false
+   }
+  }
+ ]
+}
