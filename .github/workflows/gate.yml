@@ -19,8 +19,9 @@ jobs:
           node /tmp/witness/witness.mjs mutate kernel.mjs --cap 500 --test "node kernel.test.mjs"
           node /tmp/witness/witness.mjs mutate tasks.mjs --cap 400 --test "node tasks.test.mjs"
           node /tmp/witness/witness.mjs mutate chambers.mjs --cap 400 --test "node --test chambers.test.mjs"
-      - name: the live page carries the gated kernel verbatim
+      - name: the live page carries the gated kernel verbatim, and its proof section is written from runs/
         run: |
           cp index.html /tmp/shipped.html
           node make-page.mjs
-          diff -q /tmp/shipped.html index.html || { echo "::error::index.html drifted from kernel.mjs — run make-page.mjs"; exit 1; }
+          node make-proof.mjs
+          diff -q /tmp/shipped.html index.html || { echo "::error::index.html drifted from kernel.mjs or from runs/ — run make-page.mjs and make-proof.mjs"; exit 1; }

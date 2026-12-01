@@ -62,6 +62,8 @@
   .diagram{font:.8rem var(--mono);color:var(--dim);white-space:pre;overflow-x:auto;background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:1rem;margin:.8rem 0;line-height:1.5}
   footer{margin-top:3rem;padding-top:1.3rem;border-top:1px solid var(--line);color:var(--muted);font-size:.86rem}
   .note{color:var(--gold)}
+  .dim{color:var(--dim)}
+  h3{margin:1.6rem 0 .4rem;font-size:1.05rem}
 </style>
 </head>
 <body>
@@ -119,13 +121,36 @@
   <li><b>The mark</b> — did the tool's answer match the known answer? Decided by code, the same way the rest of the estate decides: never by a model's opinion.</li>
 </ul>
 
-<h2 id="measure">The proof: small-with-tools vs big-without</h2>
-<p>The claim only counts if it's measured. The measurement pits a <b>small local model with this rail</b> against a <b>bigger local model answering plainly</b>, on the same freshly-generated checkable questions — questions no model has seen, so nothing is memorised. Code marks every answer; no model judges.</p>
-<div class="card" id="measurebox">
-  <span class="pill" id="mpill">measurement pending</span>
-  <p id="mtext" style="margin-top:.6rem">The head-to-head runs on local models on Simon's own machine. This page will show the two scores and the gap as soon as the first run lands. Until then there is no number here — an unmeasured claim is not a result.</p>
-</div>
-<p class="note">Honest limits: the tools cover arithmetic, dates, hashing and text counting — things with one right answer. This organ does not help with judgement, taste, or open questions; for those, the small model is still small. The win, when it comes, is on the checkable half of the world — which is most of what a business actually needs to get exactly right.</p>
+<h2 id="measure">The proof: what was measured</h2>
+<p>A claim only counts if it is measured. Every test below had its pass marks published before it ran. Code marks every answer. No model judges. The failures are shown beside the passes.</p>
+<!-- ⟦PROOF-BEGIN⟧ written from runs/ by make-proof.mjs — do not edit here -->
+<h3>1. A small model with tools against a raw 7B</h3>
+<p>The small model must answer by calling a tool. The 7B answers from its own weights. Each run is 30 fresh questions.</p>
+<div class="scroll"><table><tr><th>Small model</th><th>Right with tools</th><th>Reached for a tool</th><th>Raw 7B right</th></tr><tr><td>the 0.5B</td><td>9 of 30</td><td>9 of 30</td><td>12 of 30</td></tr><tr><td>the 1B</td><td>24 of 30</td><td>25 of 30</td><td>18 of 30</td></tr></table></div>
+<p>The 0.5B lost. It only called a tool 9 times in 30. The 1B won. The two runs used different questions, so they are not a like-for-like pair.</p>
+<h3>2. The inheritance: a skill carried in memory, not in the model</h3>
+<p>The estate kept 24 correct tool calls made by the 1B. The 0.5B, from a different maker, was shown the 4 most similar ones. Code picked them. No model was retrained.</p>
+<div class="scroll"><table><tr><th>Arm</th><th>Right</th><th>Reached for a tool</th></tr><tr><td>the 0.5B, bare</td><td>8 of 30</td><td>9 of 30</td></tr><tr><td>the 0.5B, with the remembered calls</td><td>20 of 30</td><td>21 of 30</td></tr><tr><td>the 7B, raw, no tools</td><td>10 of 30</td><td>n/a</td></tr></table></div>
+<ul><li><span class="pill good">pass</span> <b>I1.</b> With the memory, it reaches for a tool at least 20 times in 30. <span class="dim">21</span></li><li><span class="pill good">pass</span> <b>I2.</b> With the memory, it gets more right than the raw 7B. <span class="dim">20 against 10</span></li><li><span class="pill good">pass</span> <b>I3.</b> With the memory, it gets at least 8 more right than itself bare. <span class="dim">12 more</span></li></ul>
+<p class="dim">One run, one set of 30 questions.</p>
+<h3>3. The revolver: models take turns, the gate checks every shot</h3>
+<p>The memory, the tools and the gate stay fixed. The models rotate like chambers. A shot counts only if a tool really ran. A misfire passes the task to the next chamber.</p>
+<p><b>Pass 1.</b> 32 tasks, four chambers.</p>
+<div class="scroll"><table><tr><th>Arm</th><th>Right</th><th>Wrong but passed</th><th>Shots</th><th>Big-model shots</th></tr><tr><td>FIXED</td><td>32 of 32</td><td>0</td><td>32</td><td>32</td></tr><tr><td>REVOLVER</td><td>32 of 32</td><td>0</td><td>34</td><td>16</td></tr><tr><td>SEATS</td><td>32 of 32</td><td>0</td><td>34</td><td>16</td></tr></table></div>
+<ul><li><span class="pill good">pass</span> <b>R1.</b> The revolver gets at least as many right as one fixed 7B. <span class="dim">32 against 32</span></li><li><span class="pill good">pass</span> <b>R2.</b> The revolver fires fewer big-model shots. <span class="dim">16 against 32</span></li><li><span class="pill good">pass, not tested</span> <b>R3.</b> Unloading a chamber that keeps misfiring does no harm and costs no extra shots. <span class="dim">no chamber misfired enough to be unloaded</span></li><li><span class="pill good">pass</span> <b>R4.</b> The revolver lets no more wrong answers through than the fixed 7B. <span class="dim">0 against 0</span></li></ul>
+<p class="dim">Every arm scored full marks, so this pass shows the saving in cost and nothing about quality.</p>
+<p><b>Pass 2.</b> 96 tasks over 3 question sets, three chambers, smallest first.</p>
+<div class="scroll"><table><tr><th>Arm</th><th>Right</th><th>Wrong but passed</th><th>Shots</th><th>Big-model shots</th></tr><tr><td>One fixed 7B</td><td>96 of 96</td><td>0</td><td>96</td><td>96</td></tr><tr><td>Ladder, smallest first</td><td>91 of 96</td><td>5</td><td>109</td><td>1</td></tr><tr><td>Empty memory, remembers every passed shot</td><td>77 of 96</td><td>19</td><td>106</td><td>1</td></tr><tr><td>Two chambers must agree</td><td>95 of 96</td><td>0</td><td>210</td><td>18</td></tr></table></div>
+<ul><li><span class="pill bad">fail</span> <b>U1.</b> The ladder gets at least as many right as the fixed 7B, with a quarter of its big-model shots or fewer. <span class="dim">91 against 96 right</span></li><li><span class="pill bad">fail</span> <b>U2.</b> From an empty memory, the smallest chamber improves by 15 points in the second half, and the total stays within 3 of the fixed 7B. <span class="dim">87.5% then 93.8%; 77 right</span></li><li><span class="pill good">pass</span> <b>U3.</b> Asking two chambers to agree lets through no more wrong answers than the plain ladder. <span class="dim">0 against 5</span></li></ul>
+<p class="dim">The cheap ladder alone let wrong answers through. Remembering every passed shot made it worse. Two chambers agreeing fixed both.</p>
+<h3>What failed, kept on the record</h3>
+<ul><li><span class="pill bad">fail</span> <b>U1.</b> The ladder gets at least as many right as the fixed 7B, with a quarter of its big-model shots or fewer. <span class="dim">91 against 96 right</span></li><li><span class="pill bad">fail</span> <b>U2.</b> From an empty memory, the smallest chamber improves by 15 points in the second half, and the total stays within 3 of the fixed 7B. <span class="dim">87.5% then 93.8%; 77 right</span></li></ul>
+<p>Also: the 0.5B with tools lost its first head-to-head, 9 against 12.</p>
+<h3>Said in advance, about a bigger model</h3>
+<p>Before a bigger model is measured, the expected result is written down and published. Then it is run. This one is still open.</p>
+<div class="card"><span class="pill">open</span> <p style="margin-top:.6rem">A raw 14B will get fewer right on the pass 3 tasks than the 1B in the estate.</p></div>
+<p class="note">Limits. These are questions a tool can check: arithmetic, digits, dates, hashes, primes and letter counts. Every run was on one 16 GB laptop with local models. The sets are small, 30 to 96 tasks. Every bar was published in <a href="https://github.com/sjgant80-hub/sovereign-reach/tree/main/runs">the runs folder</a> before its run.</p>
+<!-- ⟦PROOF-END⟧ -->
 
 <h2 id="blueprint">The blueprint</h2>
 <p>Everything here is one small file of pure logic (<code>kernel.mjs</code>), a task maker that generates fresh checkable questions from a seed, and a measure script that runs the head-to-head. The logic is held to a mutation gate: the test suite is attacked with hundreds of deliberate code changes, and it has to catch every one (two date-equivalent and one cosmetic change are reviewed and listed, with reasons, in the open). The live page carries the kernel verbatim, checked by the build. Nothing here phones home; the demo runs entirely in your browser.</p>
