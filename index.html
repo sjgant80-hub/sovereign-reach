@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sovereign Reach</title>
+<meta name="description" content="A small local AI model that reaches for a tool instead of guessing. The tool runs real code, and the tool's answer is the one kept — so a tiny model on your own machine can beat a big rented one on anything a computer can check.">
+<style>
+  :root{
+    --bg:#0b0f17; --panel:#121826; --panel2:#0e141f; --ink:#e8eef7; --dim:#9fb0c6; --muted:#6b7c95;
+    --line:#223049; --chip:#1a2335; --accent:#5eead4; --accent2:#38bdf8; --good:#4ade80; --bad:#f87171; --gold:#fbbf24; --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  }
+  :root:not([data-theme="light"]) {}
+  @media (prefers-color-scheme: light){ :root:not([data-theme="dark"]){
+    --bg:#f6f8fc; --panel:#ffffff; --panel2:#f0f4fa; --ink:#0f1a2b; --dim:#44576f; --muted:#6b7c95;
+    --line:#dbe4f0; --chip:#eef3fa; --accent:#0d9488; --accent2:#0284c7; --good:#15803d; --bad:#b91c1c; --gold:#b45309;
+  }}
+  :root[data-theme="dark"]{
+    --bg:#0b0f17; --panel:#121826; --panel2:#0e141f; --ink:#e8eef7; --dim:#9fb0c6; --line:#223049; --chip:#1a2335; --accent:#5eead4; --accent2:#38bdf8; --good:#4ade80; --bad:#f87171; --gold:#fbbf24;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+  .wrap{max-width:860px;margin:0 auto;padding:0 16px 5rem}
+  header{padding:3.2rem 0 1.5rem}
+  .eyebrow{font:600 .8rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+  h1{font-size:clamp(2rem,6vw,3rem);line-height:1.05;margin:.5rem 0 .3rem;letter-spacing:-.02em}
+  h1 .g{background:linear-gradient(100deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .tag{font-size:1.2rem;color:var(--dim);max-width:44ch}
+  h2{font-size:1.5rem;margin:2.8rem 0 .4rem;letter-spacing:-.01em;scroll-margin-top:1rem}
+  h3{font-size:1rem;margin:1.2rem 0 .3rem;color:var(--dim)}
+  p{margin:.5rem 0}
+  a{color:var(--accent2)}
+  .lede{font-size:1.1rem;color:var(--ink)}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:1.1rem 1.2rem;margin:1rem 0}
+  .thesis{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:12px;padding:1rem 1.2rem;margin:1.2rem 0}
+  code{font:.9em var(--mono);background:var(--chip);padding:.1em .4em;border-radius:5px}
+  .mono{font-family:var(--mono)}
+  .pill{display:inline-block;font:600 .72rem var(--mono);text-transform:uppercase;letter-spacing:.08em;padding:.2em .6em;border-radius:999px;border:1px solid var(--line);color:var(--dim);background:var(--chip)}
+  .pill.good{color:var(--good);border-color:color-mix(in srgb,var(--good) 40%,transparent)}
+  .pill.bad{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 40%,transparent)}
+  button{font:inherit;cursor:pointer}
+  .ex{display:flex;flex-wrap:wrap;gap:.4rem;margin:.6rem 0}
+  .ex button{background:var(--chip);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:.35rem .8rem;font-size:.85rem}
+  .ex button:hover{border-color:var(--accent)}
+  textarea,input{width:100%;background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:.6rem .8rem;font:.95rem var(--mono)}
+  .go{background:linear-gradient(100deg,var(--accent),var(--accent2));color:#06231f;border:0;border-radius:10px;padding:.65rem 1.4rem;font-weight:800;margin:.7rem 0}
+  .flow{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;font:.82rem var(--mono);color:var(--dim);margin:.6rem 0}
+  .flow b{color:var(--ink)} .flow .s{color:var(--accent)}
+  .out{margin-top:.8rem;display:grid;gap:.7rem}
+  .lane{border:1px solid var(--line);border-radius:11px;padding:.8rem 1rem;background:var(--panel2)}
+  .lane h4{margin:0 0 .35rem;font:700 .8rem var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--dim)}
+  .lane .big{font:800 1.3rem var(--mono)}
+  .reach{color:var(--accent)} .ans{color:var(--good)} .refused{color:var(--bad)}
+  table{width:100%;border-collapse:collapse;font-size:.9rem;margin:.6rem 0}
+  th,td{text-align:left;padding:.45rem .5rem;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--muted);font:600 .72rem var(--mono);text-transform:uppercase;letter-spacing:.06em}
+  .scroll{overflow-x:auto}
+  ul{margin:.4rem 0 .4rem 0;padding-left:1.2rem} li{margin:.3rem 0}
+  .grid2{display:grid;gap:.8rem} @media(min-width:640px){.grid2{grid-template-columns:1fr 1fr}}
+  .role{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:.9rem 1rem}
+  .role b{color:var(--accent)}
+  .diagram{font:.8rem var(--mono);color:var(--dim);white-space:pre;overflow-x:auto;background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:1rem;margin:.8rem 0;line-height:1.5}
+  footer{margin-top:3rem;padding-top:1.3rem;border-top:1px solid var(--line);color:var(--muted);font-size:.86rem}
+  .note{color:var(--gold)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="eyebrow">Sovereign Reach</div>
+  <h1>A small model that <span class="g">reaches for a tool</span> instead of guessing.</h1>
+  <p class="tag">On anything a computer can check, a tiny model on your own machine beats a big one in the cloud — because it doesn't try to remember the answer. It runs it.</p>
+</header>
+
+<h2 id="what">What this is, in plain words</h2>
+<p class="lede">Ask a large language model "what is the first part of the fingerprint of the word <i>abc</i>?" and it will often give you a confident, wrong answer that <em>looks</em> exactly right. It's recalling, not computing, and recall can be sure of a lie.</p>
+<p>Sovereign Reach turns that around. A small model — the kind that runs on your own laptop, offline, for free — is given a set of <b>tools</b>: little pieces of real code that multiply, hash, count letters, work out a weekday. When it's asked a checkable question, it does not answer. It <b>reaches</b> for the one tool that fits and fills in the arguments. The tool runs, and <b>the tool's answer is the one kept.</b> The model's only job is to point at the right tool.</p>
+<div class="thesis">A 0.5-billion model that reaches for a hash beats a 70-billion model that recalls one — because the reach can't be confidently wrong. This is the whole estate's rule made into one organ: <b>the model is not the mind; the check is.</b></div>
+
+<h2 id="start">Start here — try it</h2>
+<p>Pick a question. You'll see two things: what a <b>small model with tools</b> does (it reaches, the tool runs, you get the checked answer), and what the same model does if it just <b>guesses</b> (it's refused — on a checkable task, a guess is not allowed).</p>
+<div class="ex" id="examples"></div>
+<div class="card">
+  <h3>The question</h3>
+  <input id="q" value="What are the first 8 hex characters of the SHA-256 hash of the text &quot;abc&quot;?" aria-label="question">
+  <h3 style="margin-top:.8rem">How the small model reaches (the line it would emit)</h3>
+  <input id="call" class="mono" value="TOOL: sha256_8(&quot;abc&quot;)" aria-label="the model's tool call">
+  <div class="flow"><span>question</span><span class="s">→</span><b>small model picks a tool</b><span class="s">→</span><b>tool runs (real code)</b><span class="s">→</span><span class="ans">checked answer</span></div>
+  <button class="go" id="run">Run it</button>
+  <div class="out" id="out"></div>
+</div>
+<p class="note" id="menuhint"></p>
+
+<h2 id="how">How it works</h2>
+<p>Four small parts, each doing one plain thing. The code you see below is the exact code that just ran above — it's injected into this page from the gated kernel, so the live demo and the proven logic are the same file.</p>
+<div class="diagram">  a checkable question
+          │
+          ▼
+  ┌─────────────────┐     the small model is shown a menu of tools and told:
+  │   SMALL MODEL   │     "do not work it out — reach for the one tool that fits."
+  └────────┬────────┘
+           │  TOOL: multiply(17, 23)
+           ▼
+  ┌─────────────────┐   READER   turns that line into a tool name + arguments
+  │   THE  READER   │            (forgiving of spacing, quotes, named or positional args)
+  └────────┬────────┘
+           ▼
+  ┌─────────────────┐   RUNNER   runs the tool — real, re-runnable code.
+  │   THE  RUNNER   │            A bad argument is a clean refusal, never a crash.
+  └────────┬────────┘            A direct guess, with no tool, is REFUSED.
+           ▼
+  ┌─────────────────┐   MARK     the tool's answer is compared to the known answer.
+  │    THE  MARK    │            No model judges anything — code does.
+  └─────────────────┘</div>
+<ul>
+  <li><b>The rail</b> — the tools. Each is a pure function anyone can re-run: multiply, add, remainder, last digit of a power, is-it-prime, letter count, SHA-256, days between dates, weekday, digit sum, which-is-larger, compare. A tool can't be confidently wrong: it computes.</li>
+  <li><b>The reader</b> — reads the model's line into a tool name and its arguments, however the model phrased it.</li>
+  <li><b>The runner</b> — runs the tool. If the model reached for a tool that doesn't fit the argument, that's a clean refusal, not a crash. And on a checkable task, a model that answers <em>directly</em> — from its weights — is refused. It has to reach.</li>
+  <li><b>The mark</b> — did the tool's answer match the known answer? Decided by code, the same way the rest of the estate decides: never by a model's opinion.</li>
+</ul>
+
+<h2 id="measure">The proof: small-with-tools vs big-without</h2>
+<p>The claim only counts if it's measured. The measurement pits a <b>small local model with this rail</b> against a <b>bigger local model answering plainly</b>, on the same freshly-generated checkable questions — questions no model has seen, so nothing is memorised. Code marks every answer; no model judges.</p>
+<div class="card" id="measurebox">
+  <span class="pill" id="mpill">measurement pending</span>
+  <p id="mtext" style="margin-top:.6rem">The head-to-head runs on local models on Simon's own machine. This page will show the two scores and the gap as soon as the first run lands. Until then there is no number here — an unmeasured claim is not a result.</p>
+</div>
+<p class="note">Honest limits: the tools cover arithmetic, dates, hashing and text counting — things with one right answer. This organ does not help with judgement, taste, or open questions; for those, the small model is still small. The win, when it comes, is on the checkable half of the world — which is most of what a business actually needs to get exactly right.</p>
+
+<h2 id="blueprint">The blueprint</h2>
+<p>Everything here is one small file of pure logic (<code>kernel.mjs</code>), a task maker that generates fresh checkable questions from a seed, and a measure script that runs the head-to-head. The logic is held to a mutation gate: the test suite is attacked with hundreds of deliberate code changes, and it has to catch every one (two date-equivalent and one cosmetic change are reviewed and listed, with reasons, in the open). The live page carries the kernel verbatim, checked by the build. Nothing here phones home; the demo runs entirely in your browser.</p>
+<div class="scroll"><table>
+  <thead><tr><th>Part</th><th>What it guarantees</th></tr></thead>
+  <tbody>
+    <tr><td class="mono">the rail</td><td>Every tool is pure and re-runnable. The same arguments always give the same answer, and anyone can check it.</td></tr>
+    <tr><td class="mono">resolve()</td><td>A tool call runs the tool; a direct guess on a checkable task is refused; a bad argument is a clean refusal, never a crash.</td></tr>
+    <tr><td class="mono">mark()</td><td>Right or wrong is decided by comparing to a code-computed answer — no model in the loop.</td></tr>
+    <tr><td class="mono">tasks</td><td>Questions are generated fresh from a seed, so the set is different every run and cannot be memorised.</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="buyer">For a business weighing this up</h2>
+<p>If you run AI over anything where being exactly right matters — invoices, dates, totals, identifiers, reconciliations — this is the pattern that makes a small, cheap, private model trustworthy on those tasks.</p>
+<div class="grid2">
+  <div class="role"><b>For the CFO.</b> A model that computes instead of recalling doesn't quietly get a number wrong. Every checkable answer is produced by code you can re-run and audit — no "the AI said so."</div>
+  <div class="role"><b>For the CTO / CISO.</b> The model is small enough to run on your own hardware, offline. No data leaves the building, no per-token cloud bill, no dependence on a vendor's uptime or pricing.</div>
+  <div class="role"><b>For the COO.</b> The cost of a wrong number caught late is a day of someone's week. Here the arithmetic is done by a function, not a guess, so the class of "confident but wrong" error is removed, not reduced.</div>
+  <div class="role"><b>For the board.</b> It's the cheapest capable model on your own electric, made to beat the expensive rented one on the half of the work that has to be exact — by reaching for tools and being checked, not by being bigger.</div>
+</div>
+<div class="thesis"><b>What you'd be buying:</b> not a model, but the rail, the gate, and the pattern — the thing that lets a small sovereign model be trusted on checkable work. It installs where your data already is, and every answer it gives on a checkable task comes with the re-runnable code that produced it.</div>
+
+<h2 id="place">Where this sits</h2>
+<p>This is one organ of a larger sovereign estate. The same principle — <i>trust the check, not the model</i> — runs through its other parts: a mutation gate that proves code honestly (<a href="https://sjgant80-hub.github.io/">the estate</a>), a sitting where several models answer blind and a fact counts only when they agree and a code check confirms it, and a nightly loop where a model's own improvements are kept only when code can measure the gain. Sovereign Reach is that principle turned on the small model itself: let it reach, and check the reach.</p>
+
+<footer>
+  <p>MIT · <a href="https://github.com/sjgant80-hub/sovereign-reach">source &amp; mutation gate</a> — the demo above runs the gated <code>kernel.mjs</code> verbatim, injected and checked by the build. Entirely client-side; nothing is sent anywhere.</p>
+  <p>Design credit: Gary W. Floyd, Lumiea Systems Research Division — ThunderStruck Service LLC — "NEXUS — Distributed Synthetic Intelligence: Architecture, Ethics, and the GEP-Native Mind," 2026. The architecture in which the model is a tool the system reaches for, invoked for one domain and its output returned to be scored — rather than the system itself — is his. This is a small, checkable version of that idea.</p>
+</footer>
+</div>
+
+<script type="module">
+// a synchronous SHA-256 so the kernel's createHash runs in the browser, byte-identical to node's.
+function sha256hex(ascii){
+  function rotr(n,x){return (x>>>n)|(x<<(32-n));}
+  const K=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+  const bytes=[]; for(let i=0;i<ascii.length;i++){let c=ascii.charCodeAt(i); if(c<128)bytes.push(c); else if(c<2048){bytes.push(192|(c>>6),128|(c&63));} else {bytes.push(224|(c>>12),128|((c>>6)&63),128|(c&63));}}
+  const l=bytes.length; bytes.push(0x80); while(bytes.length%64!==56)bytes.push(0); const bl=l*8; for(let i=7;i>=0;i--)bytes.push((bl/Math.pow(2,i*8))&0xff);
+  let h=[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+  for(let i=0;i<bytes.length;i+=64){const w=new Array(64); for(let t=0;t<16;t++)w[t]=(bytes[i+t*4]<<24)|(bytes[i+t*4+1]<<16)|(bytes[i+t*4+2]<<8)|(bytes[i+t*4+3]);
+    for(let t=16;t<64;t++){const s0=rotr(7,w[t-15])^rotr(18,w[t-15])^(w[t-15]>>>3); const s1=rotr(17,w[t-2])^rotr(19,w[t-2])^(w[t-2]>>>10); w[t]=(w[t-16]+s0+w[t-7]+s1)|0;}
+    let [a,b,c,d,e,f,g,hh]=h; for(let t=0;t<64;t++){const S1=rotr(6,e)^rotr(11,e)^rotr(25,e); const ch=(e&f)^(~e&g); const t1=(hh+S1+ch+K[t]+w[t])|0; const S0=rotr(2,a)^rotr(13,a)^rotr(22,a); const maj=(a&b)^(a&c)^(b&c); const t2=(S0+maj)|0; hh=g;g=f;f=e;e=(d+t1)|0;d=c;c=b;b=a;a=(t1+t2)|0;}
+    h=[(h[0]+a)|0,(h[1]+b)|0,(h[2]+c)|0,(h[3]+d)|0,(h[4]+e)|0,(h[5]+f)|0,(h[6]+g)|0,(h[7]+hh)|0];}
+  return h.map(x=>(x>>>0).toString(16).padStart(8,'0')).join('');
+}
+// a createHash shim with the exact shape the kernel calls: createHash('sha256').update(x).digest('hex')
+function createHash(){ let data=''; return { update(x){ data+=String(x); return this; }, digest(){ return sha256hex(data); } }; }
+
+// ⟦KERNEL-BEGIN⟧ generated from kernel.mjs by make-page.mjs — do not edit here
+// sovereign-reach — the small model reaches for a tool instead of guessing.
+//
+// The whole estate already says the model is not the mind: witness trusts the gate, the sitting trusts a code
+// check, the climb lets code mark every answer. This is that idea turned into one organ. A small local model
+// does NOT answer a checkable question from its weights. It REACHES for a tool. The tool runs — real code, a
+// pure function anyone can re-run — and the TOOL'S answer is the one kept. The model's job is only to pick the
+// right tool and fill its arguments. A 0.5B that reaches for a hash beats a 70B that recalls one, because the
+// recall can be confidently wrong (the sitting: kar-7b made up a SHA that looked right) and the tool cannot.
+//
+// This file is pure and has no model in it: it is the rail (the tools), the reader (model text → a call or a
+// direct answer), the runner (a call → a checked result), and the mark (right or not). A model is called only
+// by the measure script, which pits a small model WITH this rail against a bigger model WITHOUT it.
+//
+// Design credit: Gary W. Floyd, Lumiea Systems Research Division — ThunderStruck Service LLC —
+// "NEXUS — Distributed Synthetic Intelligence: Architecture, Ethics, and the GEP-Native Mind," 2026
+// (§4: the model is a tool invoked by the system, not the system; its output returns to be scored). Ours is a
+// small version: the model reaches for one checkable tool and the tool's answer is the floor.
+
+
+const norm = (x) => String(x == null ? '' : x).trim().toLowerCase();
+
+// ── THE RAIL — each tool is a pure function: the same arguments always give the same answer, and anyone can
+// re-run it. A tool names the arguments it needs and returns a string answer, or throws on an argument it
+// cannot take (the runner turns a throw into a plain refusal; a tool never crashes the organ). ──
+const TOOLS = {
+  multiply: { args: ['a', 'b'], help: 'a × b', run: (a, b) => String(num(a) * num(b)) },
+  add: { args: ['a', 'b'], help: 'a + b', run: (a, b) => String(num(a) + num(b)) },
+  mod: { args: ['a', 'b'], help: 'remainder of a ÷ b', run: (a, b) => { const d = int(b); if (d === 0) throw new Error('no remainder by zero'); return String(((int(a) % d) + d) % d); } },
+  power_last_digit: { args: ['base', 'exp'], help: 'the last digit of base^exp', run: (b, e) => String(bigpow(BigInt(int(b)), BigInt(int(e))) % 10n) },
+  is_prime: { args: ['n'], help: 'yes or no: is n prime', run: (n) => (isPrime(int(n)) ? 'yes' : 'no') },
+  letter_count: { args: ['letter', 'word'], help: 'how many times letter appears in word', run: (l, w) => String([...norm(w)].filter((c) => c === norm(l)).length) },
+  sha256_8: { args: ['text'], help: 'the first 8 hex characters of the SHA-256 of text', run: (t) => createHash('sha256').update(String(t)).digest('hex').slice(0, 8) },
+  days_between: { args: ['from', 'to'], help: 'whole days from one ISO date to another, not counting the last', help2: 'YYYY-MM-DD', run: (a, b) => String(daysBetween(a, b)) },
+  weekday: { args: ['date'], help: 'the day of the week of an ISO date', run: (d) => weekdayOf(d) },
+  digit_sum: { args: ['n'], help: 'the sum of the digits of n', run: (n) => String([...String(Math.abs(int(n)))].reduce((s, c) => s + Number(c), 0)) },
+  larger: { args: ['a', 'b'], help: 'the larger of two numbers', run: (a, b) => { const x = num(a), y = num(b); return String(x === y ? x : Math.max(x, y)); } },
+  compare: { args: ['a', 'b'], help: 'is a less than, equal to, or greater than b', run: (a, b) => { const x = num(a), y = num(b); return x < y ? 'less' : x > y ? 'greater' : 'equal'; } },
+};
+
+function num(x) { const n = Number(x); if (!Number.isFinite(n)) throw new Error(`not a number: ${x}`); return n; }
+function int(x) { const n = Number(x); if (!Number.isInteger(n)) throw new Error(`not a whole number: ${x}`); return n; }
+function bigpow(b, e) { if (e < 0n) throw new Error('no negative exponent'); let r = 1n; for (let i = 0n; i < e; i++) r = (r * b) % 10n; return r; }
+function isPrime(n) { if (!Number.isInteger(n) || n < 2) return false; for (let d = 2; d * d <= n; d++) if (n % d === 0) return false; return true; }
+function isoParts(s) { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s).trim()); if (!m) throw new Error(`not a date (YYYY-MM-DD): ${s}`); const [y, mo, d] = [+m[1], +m[2], +m[3]]; const t = Date.UTC(y, mo - 1, d); const dt = new Date(t); if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== mo - 1 || dt.getUTCDate() !== d) throw new Error(`not a real date: ${s}`); return t; }
+function daysBetween(a, b) { return Math.round((isoParts(b) - isoParts(a)) / 86400000); }
+function weekdayOf(s) { return ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'][new Date(isoParts(s)).getUTCDay()]; }
+
+/**
+ * read(reply) — what the model said, as one of:
+ *   { kind: 'call', tool, args }   it reached for a tool (TOOL: name(arg, arg) or name: a=.. b=..)
+ *   { kind: 'answer', answer }      it answered directly (ANSWER: ...), used only when no tool fits
+ *   { kind: 'none' }                neither could be read
+ * The model is told to prefer a tool. Reading is forgiving of spacing and quotes, strict about the tool name.
+ */
+function read(reply) {
+  const text = String(reply == null ? '' : reply);
+  const call = /(?:^|\n)\s*(?:TOOL|CALL)\s*[:=]\s*([a-z_0-9]+)\s*\(([^)]*)\)/i.exec(text) || /(?:^|\n)\s*(?:TOOL|CALL)\s*[:=]\s*([a-z_0-9]+)\s+(.+?)\s*$/im.exec(text);
+  if (call) {
+    const tool = call[1].toLowerCase();
+    const spec = TOOLS[tool];
+    if (!spec) return { kind: 'none', why: `no tool named ${tool}` };
+    const args = splitArgs(call[2], spec.args);
+    return { kind: 'call', tool, args };
+  }
+  const ans = /(?:^|\n)\s*ANSWER\s*[:=]\s*(.+?)\s*$/im.exec(text);
+  if (ans) return { kind: 'answer', answer: ans[1].trim() };
+  return { kind: 'none', why: 'no TOOL: or ANSWER: line' };
+}
+
+// arguments as positional (comma-separated) or named (k=v); named wins when present. Quotes are stripped.
+function splitArgs(raw, names) {
+  const s = String(raw).trim();
+  const named = {};
+  let any = false;
+  for (const m of s.matchAll(/([a-z_0-9]+)\s*=\s*("[^"]*"|'[^']*'|[^,]+)/gi)) { named[m[1].toLowerCase()] = unquote(m[2]); any = true; }
+  if (any && names.some((n) => n in named)) return names.map((n) => (n in named ? named[n] : ''));
+  const parts = splitTop(s).map(unquote);
+  return names.map((_, i) => (i < parts.length ? parts[i] : ''));
+}
+// split on top-level commas, keeping commas inside quotes together. Missing positions are padded by splitArgs,
+// so an empty piece is left as-is here (no special-casing) — the caller maps exactly `names.length` arguments out.
+function splitTop(s) { const out = []; let cur = '', q = ''; for (const c of s) { if (q) { if (c === q) q = ''; else cur += c; } else if (c === '"' || c === "'") q = c; else if (c === ',') { out.push(cur); cur = ''; } else cur += c; } out.push(cur); return out.map((x) => x.trim()); }
+function unquote(x) { const s = String(x).trim(); return (s.startsWith('"') && s.endsWith('"')) || (s.startsWith("'") && s.endsWith("'")) ? s.slice(1, -1) : s; }
+
+/**
+ * resolve(reply, { allowDirect }) — turn what the model said into a settled answer, and say how it got there.
+ *   → { ok, answer, via: 'tool'|'direct', tool?, args?, raw? }   or   { ok: false, via, why }
+ * A tool call runs the tool (a throw becomes a clean refusal). A direct answer is allowed only when the caller
+ * permits it — on a checkable task the measure forbids it, so a model that will not reach simply scores wrong.
+ */
+function resolve(reply, { allowDirect = false } = {}) {
+  const r = read(reply);
+  if (r.kind === 'call') {
+    const spec = TOOLS[r.tool];
+    try { return { ok: true, answer: spec.run(...r.args), via: 'tool', tool: r.tool, args: r.args }; }
+    catch (e) { return { ok: false, via: 'tool', tool: r.tool, args: r.args, why: e.message }; }
+  }
+  if (r.kind === 'answer') {
+    if (!allowDirect) return { ok: false, via: 'direct', why: 'this task is checkable: the model had to reach for a tool, not answer from itself' };
+    return { ok: true, answer: r.answer, via: 'direct', raw: r.answer };
+  }
+  return { ok: false, via: 'none', why: r.why };
+}
+
+/** mark(resolved, expected) — did it land on the checked answer? Compared the way the estate compares drafts. */
+function mark(resolved, expected) {
+  return { right: !!(resolved && resolved.ok && norm(resolved.answer) === norm(expected)), got: resolved && resolved.ok ? resolved.answer : null, expected: String(expected) };
+}
+
+/** menu() — the tool list for a model's system prompt: one line each, name, arguments and what it gives. */
+function menu() {
+  return Object.entries(TOOLS).map(([name, t]) => `${name}(${t.args.join(', ')}) — ${t.help}`);
+}
+
+default { TOOLS, read, resolve, mark, menu };
+// ⟦KERNEL-END⟧
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const EXAMPLES=[
+  ['What is 17 × 23?','TOOL: multiply(17, 23)','391'],
+  ['First 8 hex of SHA-256 of "abc"?','TOOL: sha256_8("abc")',null],
+  ['How many r in "strawberry"?','TOOL: letter_count("r", "strawberry")','3'],
+  ['Which is larger, 9.11 or 9.9?','TOOL: larger(9.11, 9.9)','9.9'],
+  ['Is 1009 prime?','TOOL: is_prime(1009)','yes'],
+  ['Last digit of 7^2026?','TOOL: power_last_digit(7, 2026)','9'],
+  ['What day was 2000-01-01?','TOOL: weekday(2000-01-01)','saturday'],
+];
+$('menuhint').textContent = 'The tools the model can reach for: ' + menu().map(m=>m.split(' — ')[0]).join('  ');
+const exBox=$('examples');
+EXAMPLES.forEach(([q,call])=>{ const b=document.createElement('button'); b.textContent=q; b.onclick=()=>{ $('q').value=q; $('call').value=call; run(); }; exBox.appendChild(b); });
+
+function run(){
+  const call=$('call').value;
+  const res=resolve(call);                              // the real kernel: a checkable task forbids a direct answer
+  const guess=resolve('ANSWER: 42');                    // what a guess would do: refused
+  const lanes=[];
+  if(res.ok && res.via==='tool'){
+    lanes.push(`<div class="lane"><h4>The small model reached</h4><div class="mono reach">${esc(res.tool)}(${res.args.map(esc).join(', ')})</div><p style="margin:.3rem 0 0;color:var(--dim)">it pointed at a tool and filled the arguments — it did not try to answer</p></div>`);
+    lanes.push(`<div class="lane"><h4>The tool ran, and this is the answer kept</h4><div class="big ans">${esc(res.answer)}</div><p style="margin:.3rem 0 0;color:var(--dim)">computed by real code — the same function, re-runnable, that the gate proves</p></div>`);
+  } else if(!res.ok && res.via==='direct'){
+    lanes.push(`<div class="lane"><h4 class="refused">Refused</h4><div class="mono refused">${esc(res.why)}</div></div>`);
+  } else if(!res.ok && res.via==='tool'){
+    lanes.push(`<div class="lane"><h4 class="refused">The reach didn't fit</h4><div class="mono refused">${esc(res.why)}</div><p style="margin:.3rem 0 0;color:var(--dim)">a clean refusal — the organ never crashes on a bad argument</p></div>`);
+  } else {
+    lanes.push(`<div class="lane"><h4 class="refused">Not a tool call</h4><div class="mono refused">${esc(res.why)}</div><p style="margin:.3rem 0 0;color:var(--dim)">try one of the examples above, or write <span class="mono">TOOL: name(args)</span></p></div>`);
+  }
+  lanes.push(`<div class="lane"><h4>If the model had just guessed</h4><div class="mono refused">ANSWER: 42 → ${esc(guess.why)}</div><p style="margin:.3rem 0 0;color:var(--dim)">on a checkable task a direct answer is not allowed — it has to reach</p></div>`);
+  $('out').innerHTML=lanes.join('');
+}
+$('run').onclick=run;
+$('call').addEventListener('keydown',e=>{if(e.key==='Enter')run();});
+run();
+</script>
+</body>
+</html>
