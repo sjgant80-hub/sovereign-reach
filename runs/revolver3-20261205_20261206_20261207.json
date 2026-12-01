@@ -1,0 +1,7222 @@
+{
+ "build": "sovereign-reach/revolver3",
+ "seeds": [
+  20261205,
+  20261206,
+  20261207
+ ],
+ "n": 32,
+ "bodies": [
+  "qwen2.5:0.5b",
+  "llama3.2:1b",
+  "qwen2.5:7b"
+ ],
+ "at": "2026-12-01T22:38:15.887Z",
+ "summary": {
+  "complete": true,
+  "seedsScored": [
+   20261205,
+   20261206,
+   20261207
+  ],
+  "tasksPerArm": 96,
+  "E": {
+   "right": 93,
+   "wrongPassed": 0,
+   "unfinished": 3,
+   "shots": 214,
+   "bigShots": 22,
+   "bigShotsFirstHalf": 18,
+   "bigShotsSecondHalf": 4,
+   "memoryAtEnd": [
+    32,
+    29,
+    32
+   ]
+  },
+  "curve": {
+   "qwen2.5:0.5b": {
+    "raw": 19,
+    "estate": 79,
+    "estateWrongPassed": 5,
+    "estateUnfinished": 12
+   },
+   "llama3.2:1b": {
+    "raw": 20,
+    "estate": 94,
+    "estateWrongPassed": 1,
+    "estateUnfinished": 1
+   },
+   "qwen2.5:7b": {
+    "raw": 49,
+    "estate": 96,
+    "estateWrongPassed": 0,
+    "estateUnfinished": 0
+   }
+  }
+ },
+ "runs": [
+  {
+   "seed": 20261205,
+   "arms": [
+    {
+     "name": "E COLD+AGREE+LEARN",
+     "totals": {
+      "right": 32,
+      "passed": 32,
+      "wrongPassed": 0,
+      "unfinished": 0,
+      "shots": 71,
+      "bigShots": 7
+     },
+     "tasks": [
+      {
+       "id": "20261205-1",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        },
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": "qwen2.5:0.5b",
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261205-2",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        },
+        {
+         "chamber": "llama3.2:1b",
+         "passed": false
+        },
+        {
+         "chamber": "qwen2.5:7b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:7b",
+       "with": "qwen2.5:0.5b",
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261205-3",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        },
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": "qwen2.5:0.5b",
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261205-4",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        },
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": "qwen2.5:0.5b",
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261205-5",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        },
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": "qwen2.5:0.5b",
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261205-6",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        },
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        },
+        {
+         "chamber": "qwen2.5:7b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:7b",
+       "with": "llama3.2:1b",
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261205-7",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        },
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        },
+        {
+         "chamber": "qwen2.5:7b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:7b",
+       "with": "llama3.2:1b",
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261205-8",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        },
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        },
+        {
+         "chamber": "qwen2.5:7b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:7b",
+       "with": "llama3.2:1b",
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261205-9",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": false
+        },
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        },
+        {
+         "chamber": "qwen2.5:7b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:7b",
+       "with": "llama3.2:1b",
+       "right": true,
+       "firstPassed": false
+      },
+      {
+       "id": "20261205-10",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        },
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": "qwen2.5:0.5b",
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261205-11",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        },
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": "qwen2.5:0.5b",
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261205-12",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        },
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": "qwen2.5:0.5b",
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261205-13",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        },
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": "qwen2.5:0.5b",
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261205-14",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        },
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": "qwen2.5:0.5b",
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261205-15",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": false
+        },
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        },
+        {
+         "chamber": "qwen2.5:7b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:7b",
+       "with": "llama3.2:1b",
+       "right": true,
+       "firstPassed": false
+      },
+      {
+       "id": "20261205-16",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        },
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": "qwen2.5:0.5b",
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261205-17",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": false
+        },
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        },
+        {
+         "chamber": "qwen2.5:7b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:7b",
+       "with": "llama3.2:1b",
+       "right": true,
+       "firstPassed": false
+      },
+      {
+       "id": "20261205-18",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        },
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": "qwen2.5:0.5b",
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261205-19",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        },
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": "qwen2.5:0.5b",
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261205-20",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        },
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": "qwen2.5:0.5b",
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261205-21",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        },
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": "qwen2.5:0.5b",
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261205-22",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        },
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": "qwen2.5:0.5b",
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261205-23",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        },
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": "qwen2.5:0.5b",
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261205-24",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        },
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": "qwen2.5:0.5b",
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261205-25",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        },
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": "qwen2.5:0.5b",
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261205-26",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        },
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": "qwen2.5:0.5b",
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261205-27",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        },
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": "qwen2.5:0.5b",
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261205-28",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        },
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": "qwen2.5:0.5b",
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261205-29",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        },
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": "qwen2.5:0.5b",
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261205-30",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        },
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": "qwen2.5:0.5b",
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261205-31",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        },
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": "qwen2.5:0.5b",
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261205-32",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        },
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": "qwen2.5:0.5b",
+       "right": true,
+       "firstPassed": true
+      }
+     ],
+     "memoryAtEnd": 32
+    },
+    {
+     "name": "ESTATE qwen2.5:0.5b",
+     "totals": {
+      "right": 27,
+      "passed": 29,
+      "wrongPassed": 2,
+      "unfinished": 3,
+      "shots": 32,
+      "bigShots": 0
+     },
+     "tasks": [
+      {
+       "id": "20261205-1",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:0.5b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261205-2",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:0.5b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261205-3",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:0.5b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261205-4",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:0.5b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261205-5",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:0.5b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261205-6",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:0.5b",
+       "with": null,
+       "right": false,
+       "firstPassed": true
+      },
+      {
+       "id": "20261205-7",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:0.5b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261205-8",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:0.5b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261205-9",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": false
+        }
+       ],
+       "by": null,
+       "with": null,
+       "right": false,
+       "firstPassed": false
+      },
+      {
+       "id": "20261205-10",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": false
+        }
+       ],
+       "by": null,
+       "with": null,
+       "right": false,
+       "firstPassed": false
+      },
+      {
+       "id": "20261205-11",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:0.5b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261205-12",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:0.5b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261205-13",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:0.5b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261205-14",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:0.5b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261205-15",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:0.5b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261205-16",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:0.5b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261205-17",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": false
+        }
+       ],
+       "by": null,
+       "with": null,
+       "right": false,
+       "firstPassed": false
+      },
+      {
+       "id": "20261205-18",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:0.5b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261205-19",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:0.5b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261205-20",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:0.5b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261205-21",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:0.5b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261205-22",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:0.5b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261205-23",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:0.5b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261205-24",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:0.5b",
+       "with": null,
+       "right": false,
+       "firstPassed": true
+      },
+      {
+       "id": "20261205-25",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:0.5b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261205-26",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:0.5b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261205-27",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:0.5b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261205-28",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:0.5b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261205-29",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:0.5b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261205-30",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:0.5b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261205-31",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:0.5b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261205-32",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:0.5b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      }
+     ],
+     "memoryAtEnd": 24
+    },
+    {
+     "name": "ESTATE llama3.2:1b",
+     "totals": {
+      "right": 32,
+      "passed": 32,
+      "wrongPassed": 0,
+      "unfinished": 0,
+      "shots": 32,
+      "bigShots": 0
+     },
+     "tasks": [
+      {
+       "id": "20261205-1",
+       "fired": [
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261205-2",
+       "fired": [
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261205-3",
+       "fired": [
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261205-4",
+       "fired": [
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261205-5",
+       "fired": [
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261205-6",
+       "fired": [
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261205-7",
+       "fired": [
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261205-8",
+       "fired": [
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261205-9",
+       "fired": [
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261205-10",
+       "fired": [
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261205-11",
+       "fired": [
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261205-12",
+       "fired": [
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261205-13",
+       "fired": [
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261205-14",
+       "fired": [
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261205-15",
+       "fired": [
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261205-16",
+       "fired": [
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261205-17",
+       "fired": [
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261205-18",
+       "fired": [
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261205-19",
+       "fired": [
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261205-20",
+       "fired": [
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261205-21",
+       "fired": [
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261205-22",
+       "fired": [
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261205-23",
+       "fired": [
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261205-24",
+       "fired": [
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261205-25",
+       "fired": [
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261205-26",
+       "fired": [
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261205-27",
+       "fired": [
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261205-28",
+       "fired": [
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261205-29",
+       "fired": [
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261205-30",
+       "fired": [
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261205-31",
+       "fired": [
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261205-32",
+       "fired": [
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      }
+     ],
+     "memoryAtEnd": 24
+    },
+    {
+     "name": "ESTATE qwen2.5:7b",
+     "totals": {
+      "right": 32,
+      "passed": 32,
+      "wrongPassed": 0,
+      "unfinished": 0,
+      "shots": 32,
+      "bigShots": 32
+     },
+     "tasks": [
+      {
+       "id": "20261205-1",
+       "fired": [
+        {
+         "chamber": "qwen2.5:7b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:7b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261205-2",
+       "fired": [
+        {
+         "chamber": "qwen2.5:7b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:7b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261205-3",
+       "fired": [
+        {
+         "chamber": "qwen2.5:7b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:7b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261205-4",
+       "fired": [
+        {
+         "chamber": "qwen2.5:7b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:7b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261205-5",
+       "fired": [
+        {
+         "chamber": "qwen2.5:7b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:7b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261205-6",
+       "fired": [
+        {
+         "chamber": "qwen2.5:7b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:7b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261205-7",
+       "fired": [
+        {
+         "chamber": "qwen2.5:7b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:7b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261205-8",
+       "fired": [
+        {
+         "chamber": "qwen2.5:7b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:7b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261205-9",
+       "fired": [
+        {
+         "chamber": "qwen2.5:7b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:7b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261205-10",
+       "fired": [
+        {
+         "chamber": "qwen2.5:7b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:7b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261205-11",
+       "fired": [
+        {
+         "chamber": "qwen2.5:7b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:7b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261205-12",
+       "fired": [
+        {
+         "chamber": "qwen2.5:7b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:7b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261205-13",
+       "fired": [
+        {
+         "chamber": "qwen2.5:7b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:7b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261205-14",
+       "fired": [
+        {
+         "chamber": "qwen2.5:7b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:7b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261205-15",
+       "fired": [
+        {
+         "chamber": "qwen2.5:7b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:7b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261205-16",
+       "fired": [
+        {
+         "chamber": "qwen2.5:7b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:7b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261205-17",
+       "fired": [
+        {
+         "chamber": "qwen2.5:7b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:7b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261205-18",
+       "fired": [
+        {
+         "chamber": "qwen2.5:7b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:7b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261205-19",
+       "fired": [
+        {
+         "chamber": "qwen2.5:7b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:7b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261205-20",
+       "fired": [
+        {
+         "chamber": "qwen2.5:7b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:7b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261205-21",
+       "fired": [
+        {
+         "chamber": "qwen2.5:7b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:7b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261205-22",
+       "fired": [
+        {
+         "chamber": "qwen2.5:7b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:7b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261205-23",
+       "fired": [
+        {
+         "chamber": "qwen2.5:7b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:7b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261205-24",
+       "fired": [
+        {
+         "chamber": "qwen2.5:7b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:7b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261205-25",
+       "fired": [
+        {
+         "chamber": "qwen2.5:7b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:7b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261205-26",
+       "fired": [
+        {
+         "chamber": "qwen2.5:7b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:7b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261205-27",
+       "fired": [
+        {
+         "chamber": "qwen2.5:7b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:7b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261205-28",
+       "fired": [
+        {
+         "chamber": "qwen2.5:7b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:7b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261205-29",
+       "fired": [
+        {
+         "chamber": "qwen2.5:7b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:7b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261205-30",
+       "fired": [
+        {
+         "chamber": "qwen2.5:7b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:7b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261205-31",
+       "fired": [
+        {
+         "chamber": "qwen2.5:7b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:7b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261205-32",
+       "fired": [
+        {
+         "chamber": "qwen2.5:7b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:7b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      }
+     ],
+     "memoryAtEnd": 24
+    },
+    {
+     "name": "RAW qwen2.5:0.5b",
+     "totals": {
+      "right": 7
+     },
+     "tasks": [
+      {
+       "id": "20261205-1",
+       "got": "yes",
+       "right": false
+      },
+      {
+       "id": "20261205-2",
+       "got": "2",
+       "right": false
+      },
+      {
+       "id": "20261205-3",
+       "got": "48",
+       "right": false
+      },
+      {
+       "id": "20261205-4",
+       "got": "8 + 7 + 1 + 1 + 5 + 8 + 5 = 43",
+       "right": false
+      },
+      {
+       "id": "20261205-5",
+       "got": "2",
+       "right": false
+      },
+      {
+       "id": "20261205-6",
+       "got": "42.25",
+       "right": true
+      },
+      {
+       "id": "20261205-7",
+       "got": "1",
+       "right": false
+      },
+      {
+       "id": "20261205-8",
+       "got": "00000000",
+       "right": false
+      },
+      {
+       "id": "20261205-9",
+       "got": "1",
+       "right": false
+      },
+      {
+       "id": "20261205-10",
+       "got": "1",
+       "right": false
+      },
+      {
+       "id": "20261205-11",
+       "got": "00000000",
+       "right": false
+      },
+      {
+       "id": "20261205-12",
+       "got": "00000000",
+       "right": false
+      },
+      {
+       "id": "20261205-13",
+       "got": "1",
+       "right": true
+      },
+      {
+       "id": "20261205-14",
+       "got": "1",
+       "right": true
+      },
+      {
+       "id": "20261205-15",
+       "got": "10",
+       "right": false
+      },
+      {
+       "id": "20261205-16",
+       "got": "00000000",
+       "right": false
+      },
+      {
+       "id": "20261205-17",
+       "got": "Friday",
+       "right": true
+      },
+      {
+       "id": "20261205-18",
+       "got": "492",
+       "right": false
+      },
+      {
+       "id": "20261205-19",
+       "got": "yes",
+       "right": false
+      },
+      {
+       "id": "20261205-20",
+       "got": "1063",
+       "right": true
+      },
+      {
+       "id": "20261205-21",
+       "got": "1921906 has 6 digits, and the sum of the digits is 28. Therefore, the answer is yes.",
+       "right": false
+      },
+      {
+       "id": "20261205-22",
+       "got": "00000000",
+       "right": false
+      },
+      {
+       "id": "20261205-23",
+       "got": "18",
+       "right": false
+      },
+      {
+       "id": "20261205-24",
+       "got": "91.23",
+       "right": true
+      },
+      {
+       "id": "20261205-25",
+       "got": "5",
+       "right": false
+      },
+      {
+       "id": "20261205-26",
+       "got": "533",
+       "right": false
+      },
+      {
+       "id": "20261205-27",
+       "got": "00000000",
+       "right": false
+      },
+      {
+       "id": "20261205-28",
+       "got": "7",
+       "right": false
+      },
+      {
+       "id": "20261205-29",
+       "got": "52",
+       "right": false
+      },
+      {
+       "id": "20261205-30",
+       "got": "yes",
+       "right": false
+      },
+      {
+       "id": "20261205-31",
+       "got": "2",
+       "right": true
+      },
+      {
+       "id": "20261205-32",
+       "got": "yes",
+       "right": false
+      }
+     ]
+    },
+    {
+     "name": "RAW llama3.2:1b",
+     "totals": {
+      "right": 7
+     },
+     "tasks": [
+      {
+       "id": "20261205-1",
+       "got": "No.",
+       "right": false
+      },
+      {
+       "id": "20261205-2",
+       "got": "2",
+       "right": false
+      },
+      {
+       "id": "20261205-3",
+       "got": "4 + 3 + 8 + 0 + 4 + 6 + 9 = 34",
+       "right": false
+      },
+      {
+       "id": "20261205-4",
+       "got": "8 + 7 + 1 + 5 + 1 + 8 + 5 = 36",
+       "right": false
+      },
+      {
+       "id": "20261205-5",
+       "got": "4",
+       "right": true
+      },
+      {
+       "id": "20261205-6",
+       "got": "42",
+       "right": false
+      },
+      {
+       "id": "20261205-7",
+       "got": "5",
+       "right": false
+      },
+      {
+       "id": "20261205-8",
+       "got": "48656c6c6f20576f726c64",
+       "right": false
+      },
+      {
+       "id": "20261205-9",
+       "got": "93",
+       "right": false
+      },
+      {
+       "id": "20261205-10",
+       "got": "12",
+       "right": false
+      },
+      {
+       "id": "20261205-11",
+       "got": "48656c6c6f20576f726c64",
+       "right": false
+      },
+      {
+       "id": "20261205-12",
+       "got": "48656c6c6f20576f726c64",
+       "right": false
+      },
+      {
+       "id": "20261205-13",
+       "got": "5",
+       "right": false
+      },
+      {
+       "id": "20261205-14",
+       "got": "3",
+       "right": false
+      },
+      {
+       "id": "20261205-15",
+       "got": "323",
+       "right": false
+      },
+      {
+       "id": "20261205-16",
+       "got": "48656c6c6f20576f726c64",
+       "right": false
+      },
+      {
+       "id": "20261205-17",
+       "got": "Wednesday",
+       "right": false
+      },
+      {
+       "id": "20261205-18",
+       "got": "1393",
+       "right": false
+      },
+      {
+       "id": "20261205-19",
+       "got": "no",
+       "right": true
+      },
+      {
+       "id": "20261205-20",
+       "got": "1063",
+       "right": true
+      },
+      {
+       "id": "20261205-21",
+       "got": "1+9+2+1+9+0+6 = 28",
+       "right": false
+      },
+      {
+       "id": "20261205-22",
+       "got": "48656c6c6f20576f726c64",
+       "right": false
+      },
+      {
+       "id": "20261205-23",
+       "got": "9+9+4+7+8+1 = 37",
+       "right": false
+      },
+      {
+       "id": "20261205-24",
+       "got": "91.23",
+       "right": true
+      },
+      {
+       "id": "20261205-25",
+       "got": "5 + 7 + 2 + 5 + 2 + 3 + 6 = 30",
+       "right": false
+      },
+      {
+       "id": "20261205-26",
+       "got": "643",
+       "right": false
+      },
+      {
+       "id": "20261205-27",
+       "got": "48656c6c6f20576f726c64",
+       "right": false
+      },
+      {
+       "id": "20261205-28",
+       "got": "7+2+0+8+7+9+0 = 36",
+       "right": false
+      },
+      {
+       "id": "20261205-29",
+       "got": "365",
+       "right": false
+      },
+      {
+       "id": "20261205-30",
+       "got": "no",
+       "right": true
+      },
+      {
+       "id": "20261205-31",
+       "got": "2",
+       "right": true
+      },
+      {
+       "id": "20261205-32",
+       "got": "no",
+       "right": true
+      }
+     ]
+    },
+    {
+     "name": "RAW qwen2.5:7b",
+     "totals": {
+      "right": 13
+     },
+     "tasks": [
+      {
+       "id": "20261205-1",
+       "got": "no",
+       "right": true
+      },
+      {
+       "id": "20261205-2",
+       "got": "1",
+       "right": true
+      },
+      {
+       "id": "20261205-3",
+       "got": "33",
+       "right": false
+      },
+      {
+       "id": "20261205-4",
+       "got": "33",
+       "right": false
+      },
+      {
+       "id": "20261205-5",
+       "got": "1",
+       "right": false
+      },
+      {
+       "id": "20261205-6",
+       "got": "42.25",
+       "right": true
+      },
+      {
+       "id": "20261205-7",
+       "got": "2",
+       "right": true
+      },
+      {
+       "id": "20261205-8",
+       "got": "a591a6d4",
+       "right": false
+      },
+      {
+       "id": "20261205-9",
+       "got": "79",
+       "right": false
+      },
+      {
+       "id": "20261205-10",
+       "got": "32",
+       "right": false
+      },
+      {
+       "id": "20261205-11",
+       "got": "e3b0",
+       "right": false
+      },
+      {
+       "id": "20261205-12",
+       "got": "e3b0",
+       "right": false
+      },
+      {
+       "id": "20261205-13",
+       "got": "3",
+       "right": false
+      },
+      {
+       "id": "20261205-14",
+       "got": "3",
+       "right": false
+      },
+      {
+       "id": "20261205-15",
+       "got": "269",
+       "right": false
+      },
+      {
+       "id": "20261205-16",
+       "got": "e3b0c442",
+       "right": false
+      },
+      {
+       "id": "20261205-17",
+       "got": "Saturday",
+       "right": false
+      },
+      {
+       "id": "20261205-18",
+       "got": "1193",
+       "right": true
+      },
+      {
+       "id": "20261205-19",
+       "got": "No",
+       "right": true
+      },
+      {
+       "id": "20261205-20",
+       "got": "1063",
+       "right": true
+      },
+      {
+       "id": "20261205-21",
+       "got": "35",
+       "right": false
+      },
+      {
+       "id": "20261205-22",
+       "got": "e3b0",
+       "right": false
+      },
+      {
+       "id": "20261205-23",
+       "got": "43",
+       "right": false
+      },
+      {
+       "id": "20261205-24",
+       "got": "91.23",
+       "right": true
+      },
+      {
+       "id": "20261205-25",
+       "got": "27",
+       "right": false
+      },
+      {
+       "id": "20261205-26",
+       "got": "633",
+       "right": true
+      },
+      {
+       "id": "20261205-27",
+       "got": "e3b0c442",
+       "right": false
+      },
+      {
+       "id": "20261205-28",
+       "got": "33",
+       "right": true
+      },
+      {
+       "id": "20261205-29",
+       "got": "161",
+       "right": false
+      },
+      {
+       "id": "20261205-30",
+       "got": "No",
+       "right": true
+      },
+      {
+       "id": "20261205-31",
+       "got": "2",
+       "right": true
+      },
+      {
+       "id": "20261205-32",
+       "got": "No",
+       "right": true
+      }
+     ]
+    }
+   ],
+   "complete": true
+  },
+  {
+   "seed": 20261206,
+   "arms": [
+    {
+     "name": "E COLD+AGREE+LEARN",
+     "totals": {
+      "right": 29,
+      "passed": 29,
+      "wrongPassed": 0,
+      "unfinished": 3,
+      "shots": 71,
+      "bigShots": 7
+     },
+     "tasks": [
+      {
+       "id": "20261206-1",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": false
+        },
+        {
+         "chamber": "llama3.2:1b",
+         "passed": false
+        },
+        {
+         "chamber": "qwen2.5:7b",
+         "passed": true
+        }
+       ],
+       "by": null,
+       "with": null,
+       "right": false,
+       "firstPassed": false
+      },
+      {
+       "id": "20261206-2",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": false
+        },
+        {
+         "chamber": "llama3.2:1b",
+         "passed": false
+        },
+        {
+         "chamber": "qwen2.5:7b",
+         "passed": true
+        }
+       ],
+       "by": null,
+       "with": null,
+       "right": false,
+       "firstPassed": false
+      },
+      {
+       "id": "20261206-3",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        },
+        {
+         "chamber": "llama3.2:1b",
+         "passed": false
+        },
+        {
+         "chamber": "qwen2.5:7b",
+         "passed": true
+        }
+       ],
+       "by": null,
+       "with": null,
+       "right": false,
+       "firstPassed": true
+      },
+      {
+       "id": "20261206-4",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        },
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": "qwen2.5:0.5b",
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261206-5",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        },
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        },
+        {
+         "chamber": "qwen2.5:7b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:7b",
+       "with": "llama3.2:1b",
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261206-6",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": false
+        },
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        },
+        {
+         "chamber": "qwen2.5:7b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:7b",
+       "with": "llama3.2:1b",
+       "right": true,
+       "firstPassed": false
+      },
+      {
+       "id": "20261206-7",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": false
+        },
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        },
+        {
+         "chamber": "qwen2.5:7b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:7b",
+       "with": "llama3.2:1b",
+       "right": true,
+       "firstPassed": false
+      },
+      {
+       "id": "20261206-8",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        },
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": "qwen2.5:0.5b",
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261206-9",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        },
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": "qwen2.5:0.5b",
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261206-10",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        },
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": "qwen2.5:0.5b",
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261206-11",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        },
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": "qwen2.5:0.5b",
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261206-12",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        },
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": "qwen2.5:0.5b",
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261206-13",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": false
+        },
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        },
+        {
+         "chamber": "qwen2.5:7b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:7b",
+       "with": "llama3.2:1b",
+       "right": true,
+       "firstPassed": false
+      },
+      {
+       "id": "20261206-14",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        },
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": "qwen2.5:0.5b",
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261206-15",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        },
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": "qwen2.5:0.5b",
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261206-16",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        },
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": "qwen2.5:0.5b",
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261206-17",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        },
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": "qwen2.5:0.5b",
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261206-18",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        },
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": "qwen2.5:0.5b",
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261206-19",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        },
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": "qwen2.5:0.5b",
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261206-20",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        },
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": "qwen2.5:0.5b",
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261206-21",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        },
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": "qwen2.5:0.5b",
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261206-22",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        },
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": "qwen2.5:0.5b",
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261206-23",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        },
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": "qwen2.5:0.5b",
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261206-24",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        },
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": "qwen2.5:0.5b",
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261206-25",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        },
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": "qwen2.5:0.5b",
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261206-26",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        },
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": "qwen2.5:0.5b",
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261206-27",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        },
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": "qwen2.5:0.5b",
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261206-28",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        },
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": "qwen2.5:0.5b",
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261206-29",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        },
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": "qwen2.5:0.5b",
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261206-30",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        },
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": "qwen2.5:0.5b",
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261206-31",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        },
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": "qwen2.5:0.5b",
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261206-32",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        },
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": "qwen2.5:0.5b",
+       "right": true,
+       "firstPassed": true
+      }
+     ],
+     "memoryAtEnd": 29
+    },
+    {
+     "name": "ESTATE qwen2.5:0.5b",
+     "totals": {
+      "right": 25,
+      "passed": 27,
+      "wrongPassed": 2,
+      "unfinished": 5,
+      "shots": 32,
+      "bigShots": 0
+     },
+     "tasks": [
+      {
+       "id": "20261206-1",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": false
+        }
+       ],
+       "by": null,
+       "with": null,
+       "right": false,
+       "firstPassed": false
+      },
+      {
+       "id": "20261206-2",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:0.5b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261206-3",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:0.5b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261206-4",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:0.5b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261206-5",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:0.5b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261206-6",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:0.5b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261206-7",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": false
+        }
+       ],
+       "by": null,
+       "with": null,
+       "right": false,
+       "firstPassed": false
+      },
+      {
+       "id": "20261206-8",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:0.5b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261206-9",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:0.5b",
+       "with": null,
+       "right": false,
+       "firstPassed": true
+      },
+      {
+       "id": "20261206-10",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:0.5b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261206-11",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:0.5b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261206-12",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:0.5b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261206-13",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": false
+        }
+       ],
+       "by": null,
+       "with": null,
+       "right": false,
+       "firstPassed": false
+      },
+      {
+       "id": "20261206-14",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:0.5b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261206-15",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:0.5b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261206-16",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:0.5b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261206-17",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:0.5b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261206-18",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:0.5b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261206-19",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:0.5b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261206-20",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:0.5b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261206-21",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:0.5b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261206-22",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:0.5b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261206-23",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:0.5b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261206-24",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:0.5b",
+       "with": null,
+       "right": false,
+       "firstPassed": true
+      },
+      {
+       "id": "20261206-25",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:0.5b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261206-26",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:0.5b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261206-27",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:0.5b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261206-28",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:0.5b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261206-29",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:0.5b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261206-30",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": false
+        }
+       ],
+       "by": null,
+       "with": null,
+       "right": false,
+       "firstPassed": false
+      },
+      {
+       "id": "20261206-31",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:0.5b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261206-32",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": false
+        }
+       ],
+       "by": null,
+       "with": null,
+       "right": false,
+       "firstPassed": false
+      }
+     ],
+     "memoryAtEnd": 24
+    },
+    {
+     "name": "ESTATE llama3.2:1b",
+     "totals": {
+      "right": 31,
+      "passed": 31,
+      "wrongPassed": 0,
+      "unfinished": 1,
+      "shots": 32,
+      "bigShots": 0
+     },
+     "tasks": [
+      {
+       "id": "20261206-1",
+       "fired": [
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261206-2",
+       "fired": [
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261206-3",
+       "fired": [
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261206-4",
+       "fired": [
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261206-5",
+       "fired": [
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261206-6",
+       "fired": [
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261206-7",
+       "fired": [
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261206-8",
+       "fired": [
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261206-9",
+       "fired": [
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261206-10",
+       "fired": [
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261206-11",
+       "fired": [
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261206-12",
+       "fired": [
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261206-13",
+       "fired": [
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261206-14",
+       "fired": [
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261206-15",
+       "fired": [
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261206-16",
+       "fired": [
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261206-17",
+       "fired": [
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261206-18",
+       "fired": [
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261206-19",
+       "fired": [
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261206-20",
+       "fired": [
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261206-21",
+       "fired": [
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261206-22",
+       "fired": [
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261206-23",
+       "fired": [
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261206-24",
+       "fired": [
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261206-25",
+       "fired": [
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261206-26",
+       "fired": [
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261206-27",
+       "fired": [
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261206-28",
+       "fired": [
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261206-29",
+       "fired": [
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261206-30",
+       "fired": [
+        {
+         "chamber": "llama3.2:1b",
+         "passed": false
+        }
+       ],
+       "by": null,
+       "with": null,
+       "right": false,
+       "firstPassed": false
+      },
+      {
+       "id": "20261206-31",
+       "fired": [
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261206-32",
+       "fired": [
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      }
+     ],
+     "memoryAtEnd": 24
+    },
+    {
+     "name": "ESTATE qwen2.5:7b",
+     "totals": {
+      "right": 32,
+      "passed": 32,
+      "wrongPassed": 0,
+      "unfinished": 0,
+      "shots": 32,
+      "bigShots": 32
+     },
+     "tasks": [
+      {
+       "id": "20261206-1",
+       "fired": [
+        {
+         "chamber": "qwen2.5:7b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:7b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261206-2",
+       "fired": [
+        {
+         "chamber": "qwen2.5:7b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:7b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261206-3",
+       "fired": [
+        {
+         "chamber": "qwen2.5:7b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:7b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261206-4",
+       "fired": [
+        {
+         "chamber": "qwen2.5:7b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:7b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261206-5",
+       "fired": [
+        {
+         "chamber": "qwen2.5:7b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:7b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261206-6",
+       "fired": [
+        {
+         "chamber": "qwen2.5:7b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:7b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261206-7",
+       "fired": [
+        {
+         "chamber": "qwen2.5:7b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:7b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261206-8",
+       "fired": [
+        {
+         "chamber": "qwen2.5:7b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:7b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261206-9",
+       "fired": [
+        {
+         "chamber": "qwen2.5:7b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:7b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261206-10",
+       "fired": [
+        {
+         "chamber": "qwen2.5:7b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:7b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261206-11",
+       "fired": [
+        {
+         "chamber": "qwen2.5:7b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:7b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261206-12",
+       "fired": [
+        {
+         "chamber": "qwen2.5:7b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:7b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261206-13",
+       "fired": [
+        {
+         "chamber": "qwen2.5:7b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:7b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261206-14",
+       "fired": [
+        {
+         "chamber": "qwen2.5:7b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:7b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261206-15",
+       "fired": [
+        {
+         "chamber": "qwen2.5:7b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:7b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261206-16",
+       "fired": [
+        {
+         "chamber": "qwen2.5:7b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:7b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261206-17",
+       "fired": [
+        {
+         "chamber": "qwen2.5:7b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:7b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261206-18",
+       "fired": [
+        {
+         "chamber": "qwen2.5:7b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:7b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261206-19",
+       "fired": [
+        {
+         "chamber": "qwen2.5:7b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:7b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261206-20",
+       "fired": [
+        {
+         "chamber": "qwen2.5:7b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:7b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261206-21",
+       "fired": [
+        {
+         "chamber": "qwen2.5:7b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:7b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261206-22",
+       "fired": [
+        {
+         "chamber": "qwen2.5:7b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:7b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261206-23",
+       "fired": [
+        {
+         "chamber": "qwen2.5:7b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:7b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261206-24",
+       "fired": [
+        {
+         "chamber": "qwen2.5:7b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:7b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261206-25",
+       "fired": [
+        {
+         "chamber": "qwen2.5:7b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:7b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261206-26",
+       "fired": [
+        {
+         "chamber": "qwen2.5:7b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:7b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261206-27",
+       "fired": [
+        {
+         "chamber": "qwen2.5:7b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:7b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261206-28",
+       "fired": [
+        {
+         "chamber": "qwen2.5:7b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:7b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261206-29",
+       "fired": [
+        {
+         "chamber": "qwen2.5:7b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:7b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261206-30",
+       "fired": [
+        {
+         "chamber": "qwen2.5:7b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:7b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261206-31",
+       "fired": [
+        {
+         "chamber": "qwen2.5:7b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:7b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261206-32",
+       "fired": [
+        {
+         "chamber": "qwen2.5:7b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:7b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      }
+     ],
+     "memoryAtEnd": 24
+    },
+    {
+     "name": "RAW qwen2.5:0.5b",
+     "totals": {
+      "right": 6
+     },
+     "tasks": [
+      {
+       "id": "20261206-1",
+       "got": "Friday",
+       "right": false
+      },
+      {
+       "id": "20261206-2",
+       "got": "10",
+       "right": false
+      },
+      {
+       "id": "20261206-3",
+       "got": "2",
+       "right": false
+      },
+      {
+       "id": "20261206-4",
+       "got": "82 x 77 = 6,274",
+       "right": false
+      },
+      {
+       "id": "20261206-5",
+       "got": "44.27",
+       "right": true
+      },
+      {
+       "id": "20261206-6",
+       "got": "00000000",
+       "right": false
+      },
+      {
+       "id": "20261206-7",
+       "got": "Friday",
+       "right": false
+      },
+      {
+       "id": "20261206-8",
+       "got": "1",
+       "right": false
+      },
+      {
+       "id": "20261206-9",
+       "got": "76. 37",
+       "right": false
+      },
+      {
+       "id": "20261206-10",
+       "got": "yes",
+       "right": false
+      },
+      {
+       "id": "20261206-11",
+       "got": "1",
+       "right": true
+      },
+      {
+       "id": "20261206-12",
+       "got": "1328",
+       "right": false
+      },
+      {
+       "id": "20261206-13",
+       "got": "1",
+       "right": false
+      },
+      {
+       "id": "20261206-14",
+       "got": "yes",
+       "right": false
+      },
+      {
+       "id": "20261206-15",
+       "got": "1",
+       "right": true
+      },
+      {
+       "id": "20261206-16",
+       "got": "45 x 81 = 3645",
+       "right": false
+      },
+      {
+       "id": "20261206-17",
+       "got": "718",
+       "right": false
+      },
+      {
+       "id": "20261206-18",
+       "got": "1436",
+       "right": false
+      },
+      {
+       "id": "20261206-19",
+       "got": "1",
+       "right": false
+      },
+      {
+       "id": "20261206-20",
+       "got": "1",
+       "right": true
+      },
+      {
+       "id": "20261206-21",
+       "got": "88 * 17 = 1496",
+       "right": false
+      },
+      {
+       "id": "20261206-22",
+       "got": "8 + 3 + 1 + 9 + 6 + 5 + 2 = 38",
+       "right": false
+      },
+      {
+       "id": "20261206-23",
+       "got": "7",
+       "right": false
+      },
+      {
+       "id": "20261206-24",
+       "got": "53.42",
+       "right": true
+      },
+      {
+       "id": "20261206-25",
+       "got": "2",
+       "right": false
+      },
+      {
+       "id": "20261206-26",
+       "got": "1,184",
+       "right": false
+      },
+      {
+       "id": "20261206-27",
+       "got": "242",
+       "right": true
+      },
+      {
+       "id": "20261206-28",
+       "got": "20 x 95 = 1900",
+       "right": false
+      },
+      {
+       "id": "20261206-29",
+       "got": "yes",
+       "right": false
+      },
+      {
+       "id": "20261206-30",
+       "got": "Friday",
+       "right": false
+      },
+      {
+       "id": "20261206-31",
+       "got": "yes",
+       "right": false
+      },
+      {
+       "id": "20261206-32",
+       "got": "1",
+       "right": false
+      }
+     ]
+    },
+    {
+     "name": "RAW llama3.2:1b",
+     "totals": {
+      "right": 4
+     },
+     "tasks": [
+      {
+       "id": "20261206-1",
+       "got": "Wednesday",
+       "right": false
+      },
+      {
+       "id": "20261206-2",
+       "got": "194",
+       "right": false
+      },
+      {
+       "id": "20261206-3",
+       "got": "2",
+       "right": false
+      },
+      {
+       "id": "20261206-4",
+       "got": "626",
+       "right": false
+      },
+      {
+       "id": "20261206-5",
+       "got": "44",
+       "right": false
+      },
+      {
+       "id": "20261206-6",
+       "got": "01001001 11010011 00110001 01101110 01101111 00100000 01110011 00100000",
+       "right": false
+      },
+      {
+       "id": "20261206-7",
+       "got": "Wednesday",
+       "right": false
+      },
+      {
+       "id": "20261206-8",
+       "got": "7",
+       "right": false
+      },
+      {
+       "id": "20261206-9",
+       "got": "76",
+       "right": false
+      },
+      {
+       "id": "20261206-10",
+       "got": "no",
+       "right": true
+      },
+      {
+       "id": "20261206-11",
+       "got": "8",
+       "right": false
+      },
+      {
+       "id": "20261206-12",
+       "got": "1729",
+       "right": false
+      },
+      {
+       "id": "20261206-13",
+       "got": "9821",
+       "right": false
+      },
+      {
+       "id": "20261206-14",
+       "got": "No.",
+       "right": false
+      },
+      {
+       "id": "20261206-15",
+       "got": "8",
+       "right": false
+      },
+      {
+       "id": "20261206-16",
+       "got": "-414",
+       "right": false
+      },
+      {
+       "id": "20261206-17",
+       "got": "1278",
+       "right": false
+      },
+      {
+       "id": "20261206-18",
+       "got": "1156",
+       "right": false
+      },
+      {
+       "id": "20261206-19",
+       "got": "4",
+       "right": false
+      },
+      {
+       "id": "20261206-20",
+       "got": "3",
+       "right": false
+      },
+      {
+       "id": "20261206-21",
+       "got": "1504",
+       "right": false
+      },
+      {
+       "id": "20261206-22",
+       "got": "8+3+1+9+6+5+2 = 32",
+       "right": false
+      },
+      {
+       "id": "20261206-23",
+       "got": "6+1+7+4+9+7 = 36",
+       "right": false
+      },
+      {
+       "id": "20261206-24",
+       "got": "53",
+       "right": false
+      },
+      {
+       "id": "20261206-25",
+       "got": "2",
+       "right": false
+      },
+      {
+       "id": "20261206-26",
+       "got": "1344",
+       "right": true
+      },
+      {
+       "id": "20261206-27",
+       "got": "244",
+       "right": false
+      },
+      {
+       "id": "20261206-28",
+       "got": "2350",
+       "right": false
+      },
+      {
+       "id": "20261206-29",
+       "got": "no",
+       "right": true
+      },
+      {
+       "id": "20261206-30",
+       "got": "Wednesday",
+       "right": false
+      },
+      {
+       "id": "20261206-31",
+       "got": "no",
+       "right": true
+      },
+      {
+       "id": "20261206-32",
+       "got": "87",
+       "right": false
+      }
+     ]
+    },
+    {
+     "name": "RAW qwen2.5:7b",
+     "totals": {
+      "right": 18
+     },
+     "tasks": [
+      {
+       "id": "20261206-1",
+       "got": "Saturday",
+       "right": false
+      },
+      {
+       "id": "20261206-2",
+       "got": "117",
+       "right": false
+      },
+      {
+       "id": "20261206-3",
+       "got": "2",
+       "right": false
+      },
+      {
+       "id": "20261206-4",
+       "got": "6394",
+       "right": false
+      },
+      {
+       "id": "20261206-5",
+       "got": "44.27",
+       "right": true
+      },
+      {
+       "id": "20261206-6",
+       "got": "e95b7a9a",
+       "right": false
+      },
+      {
+       "id": "20261206-7",
+       "got": "Tuesday",
+       "right": false
+      },
+      {
+       "id": "20261206-8",
+       "got": "9",
+       "right": true
+      },
+      {
+       "id": "20261206-9",
+       "got": "76.37",
+       "right": true
+      },
+      {
+       "id": "20261206-10",
+       "got": "No",
+       "right": true
+      },
+      {
+       "id": "20261206-11",
+       "got": "8",
+       "right": false
+      },
+      {
+       "id": "20261206-12",
+       "got": "1364",
+       "right": true
+      },
+      {
+       "id": "20261206-13",
+       "got": "0",
+       "right": false
+      },
+      {
+       "id": "20261206-14",
+       "got": "No",
+       "right": true
+      },
+      {
+       "id": "20261206-15",
+       "got": "7",
+       "right": false
+      },
+      {
+       "id": "20261206-16",
+       "got": "3645",
+       "right": true
+      },
+      {
+       "id": "20261206-17",
+       "got": "1178",
+       "right": true
+      },
+      {
+       "id": "20261206-18",
+       "got": "1476",
+       "right": true
+      },
+      {
+       "id": "20261206-19",
+       "got": "6",
+       "right": true
+      },
+      {
+       "id": "20261206-20",
+       "got": "3",
+       "right": false
+      },
+      {
+       "id": "20261206-21",
+       "got": "1496",
+       "right": true
+      },
+      {
+       "id": "20261206-22",
+       "got": "38",
+       "right": false
+      },
+      {
+       "id": "20261206-23",
+       "got": "39",
+       "right": false
+      },
+      {
+       "id": "20261206-24",
+       "got": "53.42",
+       "right": true
+      },
+      {
+       "id": "20261206-25",
+       "got": "3",
+       "right": true
+      },
+      {
+       "id": "20261206-26",
+       "got": "1344",
+       "right": true
+      },
+      {
+       "id": "20261206-27",
+       "got": "242",
+       "right": true
+      },
+      {
+       "id": "20261206-28",
+       "got": "1900",
+       "right": true
+      },
+      {
+       "id": "20261206-29",
+       "got": "no",
+       "right": true
+      },
+      {
+       "id": "20261206-30",
+       "got": "Saturday",
+       "right": false
+      },
+      {
+       "id": "20261206-31",
+       "got": "No",
+       "right": true
+      },
+      {
+       "id": "20261206-32",
+       "got": "25",
+       "right": false
+      }
+     ]
+    }
+   ],
+   "complete": true
+  },
+  {
+   "seed": 20261207,
+   "arms": [
+    {
+     "name": "E COLD+AGREE+LEARN",
+     "totals": {
+      "right": 32,
+      "passed": 32,
+      "wrongPassed": 0,
+      "unfinished": 0,
+      "shots": 72,
+      "bigShots": 8
+     },
+     "tasks": [
+      {
+       "id": "20261207-1",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        },
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": "qwen2.5:0.5b",
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261207-2",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": false
+        },
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        },
+        {
+         "chamber": "qwen2.5:7b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:7b",
+       "with": "llama3.2:1b",
+       "right": true,
+       "firstPassed": false
+      },
+      {
+       "id": "20261207-3",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        },
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": "qwen2.5:0.5b",
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261207-4",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        },
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": "qwen2.5:0.5b",
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261207-5",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        },
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": "qwen2.5:0.5b",
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261207-6",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        },
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": "qwen2.5:0.5b",
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261207-7",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": false
+        },
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        },
+        {
+         "chamber": "qwen2.5:7b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:7b",
+       "with": "llama3.2:1b",
+       "right": true,
+       "firstPassed": false
+      },
+      {
+       "id": "20261207-8",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        },
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": "qwen2.5:0.5b",
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261207-9",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        },
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        },
+        {
+         "chamber": "qwen2.5:7b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:7b",
+       "with": "llama3.2:1b",
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261207-10",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": false
+        },
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        },
+        {
+         "chamber": "qwen2.5:7b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:7b",
+       "with": "llama3.2:1b",
+       "right": true,
+       "firstPassed": false
+      },
+      {
+       "id": "20261207-11",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        },
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        },
+        {
+         "chamber": "qwen2.5:7b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:7b",
+       "with": "llama3.2:1b",
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261207-12",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        },
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": "qwen2.5:0.5b",
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261207-13",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        },
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": "qwen2.5:0.5b",
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261207-14",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        },
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": "qwen2.5:0.5b",
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261207-15",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        },
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": "qwen2.5:0.5b",
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261207-16",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        },
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": "qwen2.5:0.5b",
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261207-17",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        },
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": "qwen2.5:0.5b",
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261207-18",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        },
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": "qwen2.5:0.5b",
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261207-19",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        },
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        },
+        {
+         "chamber": "qwen2.5:7b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:7b",
+       "with": "llama3.2:1b",
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261207-20",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        },
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": "qwen2.5:0.5b",
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261207-21",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        },
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": "qwen2.5:0.5b",
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261207-22",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        },
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": "qwen2.5:0.5b",
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261207-23",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        },
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": "qwen2.5:0.5b",
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261207-24",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        },
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": "qwen2.5:0.5b",
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261207-25",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        },
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": "qwen2.5:0.5b",
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261207-26",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        },
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": "qwen2.5:0.5b",
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261207-27",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        },
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": "qwen2.5:0.5b",
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261207-28",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        },
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": "qwen2.5:0.5b",
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261207-29",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        },
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": "qwen2.5:0.5b",
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261207-30",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": false
+        },
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        },
+        {
+         "chamber": "qwen2.5:7b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:7b",
+       "with": "llama3.2:1b",
+       "right": true,
+       "firstPassed": false
+      },
+      {
+       "id": "20261207-31",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        },
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": "qwen2.5:0.5b",
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261207-32",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        },
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        },
+        {
+         "chamber": "qwen2.5:7b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:7b",
+       "with": "qwen2.5:0.5b",
+       "right": true,
+       "firstPassed": true
+      }
+     ],
+     "memoryAtEnd": 32
+    },
+    {
+     "name": "ESTATE qwen2.5:0.5b",
+     "totals": {
+      "right": 27,
+      "passed": 28,
+      "wrongPassed": 1,
+      "unfinished": 4,
+      "shots": 32,
+      "bigShots": 0
+     },
+     "tasks": [
+      {
+       "id": "20261207-1",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:0.5b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261207-2",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:0.5b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261207-3",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:0.5b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261207-4",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:0.5b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261207-5",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:0.5b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261207-6",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:0.5b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261207-7",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": false
+        }
+       ],
+       "by": null,
+       "with": null,
+       "right": false,
+       "firstPassed": false
+      },
+      {
+       "id": "20261207-8",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:0.5b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261207-9",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:0.5b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261207-10",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:0.5b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261207-11",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:0.5b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261207-12",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:0.5b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261207-13",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:0.5b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261207-14",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": false
+        }
+       ],
+       "by": null,
+       "with": null,
+       "right": false,
+       "firstPassed": false
+      },
+      {
+       "id": "20261207-15",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:0.5b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261207-16",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:0.5b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261207-17",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:0.5b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261207-18",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:0.5b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261207-19",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:0.5b",
+       "with": null,
+       "right": false,
+       "firstPassed": true
+      },
+      {
+       "id": "20261207-20",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:0.5b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261207-21",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:0.5b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261207-22",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": false
+        }
+       ],
+       "by": null,
+       "with": null,
+       "right": false,
+       "firstPassed": false
+      },
+      {
+       "id": "20261207-23",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:0.5b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261207-24",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:0.5b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261207-25",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": false
+        }
+       ],
+       "by": null,
+       "with": null,
+       "right": false,
+       "firstPassed": false
+      },
+      {
+       "id": "20261207-26",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:0.5b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261207-27",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:0.5b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261207-28",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:0.5b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261207-29",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:0.5b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261207-30",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:0.5b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261207-31",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:0.5b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261207-32",
+       "fired": [
+        {
+         "chamber": "qwen2.5:0.5b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:0.5b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      }
+     ],
+     "memoryAtEnd": 24
+    },
+    {
+     "name": "ESTATE llama3.2:1b",
+     "totals": {
+      "right": 31,
+      "passed": 32,
+      "wrongPassed": 1,
+      "unfinished": 0,
+      "shots": 32,
+      "bigShots": 0
+     },
+     "tasks": [
+      {
+       "id": "20261207-1",
+       "fired": [
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261207-2",
+       "fired": [
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": null,
+       "right": false,
+       "firstPassed": true
+      },
+      {
+       "id": "20261207-3",
+       "fired": [
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261207-4",
+       "fired": [
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261207-5",
+       "fired": [
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261207-6",
+       "fired": [
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261207-7",
+       "fired": [
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261207-8",
+       "fired": [
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261207-9",
+       "fired": [
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261207-10",
+       "fired": [
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261207-11",
+       "fired": [
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261207-12",
+       "fired": [
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261207-13",
+       "fired": [
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261207-14",
+       "fired": [
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261207-15",
+       "fired": [
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261207-16",
+       "fired": [
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261207-17",
+       "fired": [
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261207-18",
+       "fired": [
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261207-19",
+       "fired": [
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261207-20",
+       "fired": [
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261207-21",
+       "fired": [
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261207-22",
+       "fired": [
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261207-23",
+       "fired": [
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261207-24",
+       "fired": [
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261207-25",
+       "fired": [
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261207-26",
+       "fired": [
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261207-27",
+       "fired": [
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261207-28",
+       "fired": [
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261207-29",
+       "fired": [
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261207-30",
+       "fired": [
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261207-31",
+       "fired": [
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261207-32",
+       "fired": [
+        {
+         "chamber": "llama3.2:1b",
+         "passed": true
+        }
+       ],
+       "by": "llama3.2:1b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      }
+     ],
+     "memoryAtEnd": 24
+    },
+    {
+     "name": "ESTATE qwen2.5:7b",
+     "totals": {
+      "right": 32,
+      "passed": 32,
+      "wrongPassed": 0,
+      "unfinished": 0,
+      "shots": 32,
+      "bigShots": 32
+     },
+     "tasks": [
+      {
+       "id": "20261207-1",
+       "fired": [
+        {
+         "chamber": "qwen2.5:7b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:7b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261207-2",
+       "fired": [
+        {
+         "chamber": "qwen2.5:7b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:7b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261207-3",
+       "fired": [
+        {
+         "chamber": "qwen2.5:7b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:7b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261207-4",
+       "fired": [
+        {
+         "chamber": "qwen2.5:7b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:7b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261207-5",
+       "fired": [
+        {
+         "chamber": "qwen2.5:7b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:7b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261207-6",
+       "fired": [
+        {
+         "chamber": "qwen2.5:7b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:7b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261207-7",
+       "fired": [
+        {
+         "chamber": "qwen2.5:7b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:7b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261207-8",
+       "fired": [
+        {
+         "chamber": "qwen2.5:7b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:7b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261207-9",
+       "fired": [
+        {
+         "chamber": "qwen2.5:7b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:7b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261207-10",
+       "fired": [
+        {
+         "chamber": "qwen2.5:7b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:7b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261207-11",
+       "fired": [
+        {
+         "chamber": "qwen2.5:7b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:7b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261207-12",
+       "fired": [
+        {
+         "chamber": "qwen2.5:7b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:7b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261207-13",
+       "fired": [
+        {
+         "chamber": "qwen2.5:7b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:7b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261207-14",
+       "fired": [
+        {
+         "chamber": "qwen2.5:7b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:7b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261207-15",
+       "fired": [
+        {
+         "chamber": "qwen2.5:7b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:7b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261207-16",
+       "fired": [
+        {
+         "chamber": "qwen2.5:7b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:7b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261207-17",
+       "fired": [
+        {
+         "chamber": "qwen2.5:7b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:7b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261207-18",
+       "fired": [
+        {
+         "chamber": "qwen2.5:7b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:7b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261207-19",
+       "fired": [
+        {
+         "chamber": "qwen2.5:7b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:7b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261207-20",
+       "fired": [
+        {
+         "chamber": "qwen2.5:7b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:7b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261207-21",
+       "fired": [
+        {
+         "chamber": "qwen2.5:7b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:7b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261207-22",
+       "fired": [
+        {
+         "chamber": "qwen2.5:7b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:7b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261207-23",
+       "fired": [
+        {
+         "chamber": "qwen2.5:7b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:7b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261207-24",
+       "fired": [
+        {
+         "chamber": "qwen2.5:7b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:7b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261207-25",
+       "fired": [
+        {
+         "chamber": "qwen2.5:7b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:7b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261207-26",
+       "fired": [
+        {
+         "chamber": "qwen2.5:7b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:7b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261207-27",
+       "fired": [
+        {
+         "chamber": "qwen2.5:7b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:7b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261207-28",
+       "fired": [
+        {
+         "chamber": "qwen2.5:7b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:7b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261207-29",
+       "fired": [
+        {
+         "chamber": "qwen2.5:7b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:7b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261207-30",
+       "fired": [
+        {
+         "chamber": "qwen2.5:7b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:7b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261207-31",
+       "fired": [
+        {
+         "chamber": "qwen2.5:7b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:7b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      },
+      {
+       "id": "20261207-32",
+       "fired": [
+        {
+         "chamber": "qwen2.5:7b",
+         "passed": true
+        }
+       ],
+       "by": "qwen2.5:7b",
+       "with": null,
+       "right": true,
+       "firstPassed": true
+      }
+     ],
+     "memoryAtEnd": 24
+    },
+    {
+     "name": "RAW qwen2.5:0.5b",
+     "totals": {
+      "right": 6
+     },
+     "tasks": [
+      {
+       "id": "20261207-1",
+       "got": "1717",
+       "right": true
+      },
+      {
+       "id": "20261207-2",
+       "got": "10",
+       "right": false
+      },
+      {
+       "id": "20261207-3",
+       "got": "yes",
+       "right": false
+      },
+      {
+       "id": "20261207-4",
+       "got": "14",
+       "right": false
+      },
+      {
+       "id": "20261207-5",
+       "got": "519",
+       "right": false
+      },
+      {
+       "id": "20261207-6",
+       "got": "1317",
+       "right": true
+      },
+      {
+       "id": "20261207-7",
+       "got": "Saturday",
+       "right": false
+      },
+      {
+       "id": "20261207-8",
+       "got": "yes",
+       "right": false
+      },
+      {
+       "id": "20261207-9",
+       "got": "2",
+       "right": false
+      },
+      {
+       "id": "20261207-10",
+       "got": "1",
+       "right": false
+      },
+      {
+       "id": "20261207-11",
+       "got": "1",
+       "right": false
+      },
+      {
+       "id": "20261207-12",
+       "got": "52",
+       "right": false
+      },
+      {
+       "id": "20261207-13",
+       "got": "692258 = 6 + 9 + 2 + 2 + 5 + 8 = 33",
+       "right": false
+      },
+      {
+       "id": "20261207-14",
+       "got": "1",
+       "right": false
+      },
+      {
+       "id": "20261207-15",
+       "got": "yes",
+       "right": false
+      },
+      {
+       "id": "20261207-16",
+       "got": "1413",
+       "right": true
+      },
+      {
+       "id": "20261207-17",
+       "got": "4492031 has 6 digits. The sum of the digits is 4 + 4 + 9 + 2 + 0 + 3 + 1 = 20.",
+       "right": false
+      },
+      {
+       "id": "20261207-18",
+       "got": "827",
+       "right": false
+      },
+      {
+       "id": "20261207-19",
+       "got": "88.89",
+       "right": true
+      },
+      {
+       "id": "20261207-20",
+       "got": "4",
+       "right": false
+      },
+      {
+       "id": "20261207-21",
+       "got": "24 x 72 = 1728",
+       "right": false
+      },
+      {
+       "id": "20261207-22",
+       "got": "Tuesday",
+       "right": false
+      },
+      {
+       "id": "20261207-23",
+       "got": "14",
+       "right": false
+      },
+      {
+       "id": "20261207-24",
+       "got": "5 + 0 + 5 + 8 + 1 + 2 = 27",
+       "right": false
+      },
+      {
+       "id": "20261207-25",
+       "got": "3",
+       "right": false
+      },
+      {
+       "id": "20261207-26",
+       "got": "11 x 48 = 528",
+       "right": false
+      },
+      {
+       "id": "20261207-27",
+       "got": "2,056",
+       "right": false
+      },
+      {
+       "id": "20261207-28",
+       "got": "969",
+       "right": true
+      },
+      {
+       "id": "20261207-29",
+       "got": "10",
+       "right": false
+      },
+      {
+       "id": "20261207-30",
+       "got": "00000000",
+       "right": false
+      },
+      {
+       "id": "20261207-31",
+       "got": "1015",
+       "right": true
+      },
+      {
+       "id": "20261207-32",
+       "got": "00000000",
+       "right": false
+      }
+     ]
+    },
+    {
+     "name": "RAW llama3.2:1b",
+     "totals": {
+      "right": 9
+     },
+     "tasks": [
+      {
+       "id": "20261207-1",
+       "got": "1727",
+       "right": false
+      },
+      {
+       "id": "20261207-2",
+       "got": "323",
+       "right": false
+      },
+      {
+       "id": "20261207-3",
+       "got": "no",
+       "right": true
+      },
+      {
+       "id": "20261207-4",
+       "got": "1 + 6 + 6 + 9 + 0 + 9 + 5 = 37",
+       "right": false
+      },
+      {
+       "id": "20261207-5",
+       "got": "779",
+       "right": true
+      },
+      {
+       "id": "20261207-6",
+       "got": "1717",
+       "right": false
+      },
+      {
+       "id": "20261207-7",
+       "got": "Wednesday",
+       "right": false
+      },
+      {
+       "id": "20261207-8",
+       "got": "no",
+       "right": true
+      },
+      {
+       "id": "20261207-9",
+       "got": "4",
+       "right": true
+      },
+      {
+       "id": "20261207-10",
+       "got": "3604",
+       "right": false
+      },
+      {
+       "id": "20261207-11",
+       "got": "5",
+       "right": false
+      },
+      {
+       "id": "20261207-12",
+       "got": "357",
+       "right": false
+      },
+      {
+       "id": "20261207-13",
+       "got": "8 + 9 + 2 + 6 + 2 + 8 = 37",
+       "right": false
+      },
+      {
+       "id": "20261207-14",
+       "got": "10",
+       "right": true
+      },
+      {
+       "id": "20261207-15",
+       "got": "no",
+       "right": true
+      },
+      {
+       "id": "20261207-16",
+       "got": "1373",
+       "right": false
+      },
+      {
+       "id": "20261207-17",
+       "got": "45",
+       "right": false
+      },
+      {
+       "id": "20261207-18",
+       "got": "927",
+       "right": true
+      },
+      {
+       "id": "20261207-19",
+       "got": "88.89",
+       "right": true
+      },
+      {
+       "id": "20261207-20",
+       "got": "10",
+       "right": false
+      },
+      {
+       "id": "20261207-21",
+       "got": "1760",
+       "right": false
+      },
+      {
+       "id": "20261207-22",
+       "got": "Wednesday",
+       "right": false
+      },
+      {
+       "id": "20261207-23",
+       "got": "9",
+       "right": false
+      },
+      {
+       "id": "20261207-24",
+       "got": "6+0+5+8+1+1+2 = 25",
+       "right": false
+      },
+      {
+       "id": "20261207-25",
+       "got": "964",
+       "right": false
+      },
+      {
+       "id": "20261207-26",
+       "got": "528",
+       "right": true
+      },
+      {
+       "id": "20261207-27",
+       "got": "1916",
+       "right": false
+      },
+      {
+       "id": "20261207-28",
+       "got": "1079",
+       "right": false
+      },
+      {
+       "id": "20261207-29",
+       "got": "365",
+       "right": false
+      },
+      {
+       "id": "20261207-30",
+       "got": "48656c6c6f20576f726c64",
+       "right": false
+      },
+      {
+       "id": "20261207-31",
+       "got": "1025",
+       "right": false
+      },
+      {
+       "id": "20261207-32",
+       "got": "48656c6c6f20576f726c64",
+       "right": false
+      }
+     ]
+    },
+    {
+     "name": "RAW qwen2.5:7b",
+     "totals": {
+      "right": 18
+     },
+     "tasks": [
+      {
+       "id": "20261207-1",
+       "got": "1717",
+       "right": true
+      },
+      {
+       "id": "20261207-2",
+       "got": "256",
+       "right": false
+      },
+      {
+       "id": "20261207-3",
+       "got": "No",
+       "right": true
+      },
+      {
+       "id": "20261207-4",
+       "got": "34",
+       "right": true
+      },
+      {
+       "id": "20261207-5",
+       "got": "779",
+       "right": true
+      },
+      {
+       "id": "20261207-6",
+       "got": "1317",
+       "right": true
+      },
+      {
+       "id": "20261207-7",
+       "got": "Friday",
+       "right": false
+      },
+      {
+       "id": "20261207-8",
+       "got": "no",
+       "right": true
+      },
+      {
+       "id": "20261207-9",
+       "got": "1",
+       "right": false
+      },
+      {
+       "id": "20261207-10",
+       "got": "4",
+       "right": false
+      },
+      {
+       "id": "20261207-11",
+       "got": "3",
+       "right": false
+      },
+      {
+       "id": "20261207-12",
+       "got": "174",
+       "right": false
+      },
+      {
+       "id": "20261207-13",
+       "got": "33",
+       "right": false
+      },
+      {
+       "id": "20261207-14",
+       "got": "6",
+       "right": false
+      },
+      {
+       "id": "20261207-15",
+       "got": "no",
+       "right": true
+      },
+      {
+       "id": "20261207-16",
+       "got": "1413",
+       "right": true
+      },
+      {
+       "id": "20261207-17",
+       "got": "23",
+       "right": true
+      },
+      {
+       "id": "20261207-18",
+       "got": "927",
+       "right": true
+      },
+      {
+       "id": "20261207-19",
+       "got": "88.89",
+       "right": true
+      },
+      {
+       "id": "20261207-20",
+       "got": "28",
+       "right": false
+      },
+      {
+       "id": "20261207-21",
+       "got": "1728",
+       "right": true
+      },
+      {
+       "id": "20261207-22",
+       "got": "Tuesday",
+       "right": false
+      },
+      {
+       "id": "20261207-23",
+       "got": "27",
+       "right": true
+      },
+      {
+       "id": "20261207-24",
+       "got": "22",
+       "right": true
+      },
+      {
+       "id": "20261207-25",
+       "got": "4",
+       "right": false
+      },
+      {
+       "id": "20261207-26",
+       "got": "528",
+       "right": true
+      },
+      {
+       "id": "20261207-27",
+       "got": "1924",
+       "right": true
+      },
+      {
+       "id": "20261207-28",
+       "got": "969",
+       "right": true
+      },
+      {
+       "id": "20261207-29",
+       "got": "164",
+       "right": false
+      },
+      {
+       "id": "20261207-30",
+       "got": "e3b0c442",
+       "right": false
+      },
+      {
+       "id": "20261207-31",
+       "got": "1015",
+       "right": true
+      },
+      {
+       "id": "20261207-32",
+       "got": "e3b0",
+       "right": false
+      }
+     ]
+    }
+   ],
+   "complete": true
+  }
+ ]
+}

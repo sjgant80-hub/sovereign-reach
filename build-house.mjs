@@ -101,12 +101,12 @@ export function build() {
   const partsHtml = PARTS.map(([nmx, line, file], i) => `<div class="srow" title="${file}"><div class="d">${String(i + 1).padStart(2, '0')}</div><div class="nm"><b>${esc(nmx)}</b><span>${esc(line)}</span><span class="tag cy">tested on every change</span></div></div>`).join('');
 
   const ROLES = [
-    ['The chief executive', 'A small AI on your own machines can be trusted with exact work. The proof is on this page.'],
-    ['Finance', 'Sums are done by code, not by guesswork. Fewer calls go to the big paid model.'],
-    ['Operations', 'A wrong number caught late costs a day. Here the number comes from a tool, and it is checked.'],
+    ['The chief executive', 'A small AI on your own machines, trusted with exact work.'],
+    ['Finance', 'Sums are done by code. Fewer calls go to the big paid model.'],
+    ['Operations', 'The number comes from a tool, and it is checked.'],
     ['Technology and security', 'It runs on your own hardware, offline. No data leaves the building.'],
-    ['The teams', 'Nothing new to learn. They ask a question, and they get an answer with the tool call that made it.'],
-    ['The board', 'You own it. It is open code, with its tests, its failures and its records all public.'],
+    ['The teams', 'They ask, and get an answer with the tool call that made it.'],
+    ['The board', 'You own it: open code, with its tests and its failures public.'],
   ];
   const rolesHtml = ROLES.map(([r, l]) => `<div class="act reveal"><h3>${esc(r)}</h3><p>${esc(l)}</p></div>`).join('');
 
@@ -117,7 +117,7 @@ export function build() {
   const eg = M ? saving(10000, 1, M) : null;
   const headline = holds ? 'The system sets the score. <em>Not the size.</em>' : 'A small AI that reaches for a <em>tool.</em>';
   const sub = holds
-    ? `We ran three AI models alone. Then we ran each one inside one small system: tools, a shared memory and a check. On questions a tool can check, each one scored far higher inside it. The smallest beat the biggest working alone.`
+    ? 'We ran three AI models alone, then inside one small system: tools, a shared memory and a check. On questions a tool can check, each scored far higher inside it. The smallest beat the biggest working alone.'
     : 'A small AI model on your own machine does not guess. It picks a tool, the tool runs, and the tool\'s answer is the one kept. Every run is on this page, the losses too.';
   const facet = `${met} of ${bars.length} pass marks met${missed ? ` · ${missed} missed and kept` : ''}${open ? ` · ${open} still sealing` : ''} · point at the crystal to read each face`;
   const faceStates = bars.map((b) => (b.ok ? 1 : 3)).concat(P.sealed.map((p) => (p.state === 'open' ? 2 : p.state === 'held' ? 1 : 3)));
@@ -144,6 +144,8 @@ export function build() {
 .act h3{font-size:21px}
 details.honest .in ol,details.honest .in ul{margin:0 0 10px;padding-left:1.2em}details.honest .in li{margin:.35em 0}
 details.fold{border:1px solid var(--line2);border-radius:14px;margin:12px 0;background:#040b13}
+#how details.fold{margin-top:44px;max-width:860px}
+details.fold .stack{margin-top:6px}
 details.fold>summary{padding:16px 20px;cursor:pointer;font-weight:600;min-height:48px}
 details.fold>.in{padding:0 20px 20px;color:var(--soft);font-size:14.5px;line-height:1.6;overflow-x:auto}
 details.fold h3{font-family:var(--display);font-weight:500;font-size:21px;color:var(--ink);margin:26px 0 6px}
@@ -251,19 +253,13 @@ ${LOCAL_CSS.trim()}
     <p class="lede reveal">A model that works a sum out in its head can be sure and wrong. So this one is not asked to. It picks a tool, and code does the rest.</p>
     ${flow}
     ${trace}
+    <details class="fold reveal" id="built"><summary>How it is built: eight small parts, one job each</summary><div class="in">
+      <div class="stack">${partsHtml}</div>
+      <p>Each part is tested by breaking it on purpose, on every change. <a href="${REPO}/actions">See the latest test run ↗</a></p></div></details>
   </div>
 </section>
 
-<section class="pad alt" id="built">
-  <div class="wrap">
-    <p class="kline reveal">How it is built</p>
-    <h2 class="claim reveal">Eight small parts. <b>One job each.</b></h2>
-    <div class="stack reveal">${partsHtml}</div>
-    <p class="lede reveal">Each part is tested by breaking it on purpose, on every change. <a href="${REPO}/actions">See the latest test run ↗</a></p>
-  </div>
-</section>
-
-<section class="pad" id="marks">
+<section class="pad alt" id="marks">
   <div class="wrap">
     <p class="kline reveal">Pass marks made public before each run</p>
     <h2 class="claim reveal">${met} of ${bars.length} met. <b>${missed ? `${missed} missed, and kept.` : 'None missed.'}</b></h2>
@@ -271,7 +267,7 @@ ${LOCAL_CSS.trim()}
   </div>
 </section>
 ${P.sealed.length ? `
-<section class="pad alt" id="ahead">
+<section class="pad" id="ahead">
   <div class="wrap">
     <p class="kline reveal">Said in advance</p>
     <h2 class="claim reveal">Bigger models are next. <b>Our guess goes up first.</b></h2>
@@ -280,7 +276,7 @@ ${P.sealed.length ? `
   </div>
 </section>` : ''}
 
-<section class="pad" id="who">
+<section class="pad alt" id="who">
   <div class="wrap">
     <p class="kline reveal">Who it is for</p>
     <h2 class="claim reveal">Work that must be exact. <b>Something for each role.</b></h2>
@@ -288,7 +284,7 @@ ${P.sealed.length ? `
   </div>
 </section>
 
-<section class="pad alt" id="honest">
+<section class="pad" id="honest">
   <div class="wrap">
     <p class="kline reveal">Said straight</p>
     <h2 class="claim reveal">What it cannot do. <b>What can go wrong.</b></h2>
@@ -301,6 +297,7 @@ ${P.sealed.length ? `
     <details class="honest reveal"><summary>What can go wrong</summary><div class="in">
       <p>${P.failed.length ? `${P.failed.length} pass marks were missed: ${P.failed.map((b) => b.id).join(', ')}. Each is in red above, with what happened.` : 'No pass mark was missed so far. One still can be.'}</p>
       ${M ? `<p>When two models had to agree, it got ${M.rightAfter} of ${M.tasks} right and left ${M.unanswered} unanswered. One big model got ${M.rightBefore}. It made ${M.bigAfter + M.smallAfter} calls where the big model made ${M.bigBefore}, most of them small.</p>` : ''}
+      ${curve ? `<p>One small model alone in the system is not safe. In round 3 the tiny model let ${curve['qwen2.5:0.5b'].estateWrongPassed} wrong answers through and left ${curve['qwen2.5:0.5b'].estateUnfinished} unanswered, of ${n3}.</p>` : ''}
       <p>A memory that keeps every answer let through gets worse, not better. Ours keeps only calls that two models agreed on.</p>
       <p>A question with no tool for it cannot be answered this way. Someone has to write the tool first.</p></div></details>
     <details class="honest reveal"><summary>What you pay now, and what changes</summary><div class="in">
@@ -321,7 +318,7 @@ ${P.sealed.length ? `
   </div>
 </section>
 
-<section class="pad" id="full">
+<section class="pad alt" id="full">
   <div class="wrap">
     <p class="kline reveal">Every detail</p>
     <h2 class="claim reveal">The full tables. <b>One click opens each.</b></h2>

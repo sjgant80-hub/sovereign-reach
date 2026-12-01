@@ -1,0 +1,38 @@
+{
+ "build": "sovereign-reach/bigger",
+ "written": "2026-12-01T22:38:42.565Z, after round 3 landed and before any run of bigger.mjs. qwen2.5:14b has never been asked any of these questions by this build.",
+ "body": "qwen2.5:14b",
+ "runner": "bigger.mjs",
+ "tasks": "the same 96 round 3 questions (seeds 20261205, 20261206, 20261207, 32 each)",
+ "round 3 as it fell": {
+  "qwen2.5:0.5b": "raw 19 of 96, in the system 79 of 96",
+  "llama3.2:1b": "raw 20 of 96, in the system 94 of 96",
+  "qwen2.5:7b": "raw 49 of 96, in the system 96 of 96"
+ },
+ "why": "Round 3 says the system around a model sets most of the score on questions a tool can check. If that is true, it should still be true one size up. Each line below can be wrong, and each is judged in code by proof.mjs from the totals bigger.mjs writes.",
+ "predictions": [
+  {
+   "id": "B1",
+   "rule": "RAW 14B right < ESTATE 0.5B right (79)",
+   "plain": "The bigger model (14B), alone, gets fewer right than the tiny model (0.5B) in the system."
+  },
+  {
+   "id": "B2",
+   "rule": "ESTATE 14B right - RAW 14B right >= 30",
+   "plain": "The bigger model gains at least 30 of 96 from the system, as the others did."
+  },
+  {
+   "id": "B3",
+   "rule": "RAW 14B right - RAW 7B right (49) <= 20",
+   "plain": "Alone, the bigger model (14B) gets at most 20 more right than the big model (7B) alone."
+  },
+  {
+   "id": "B4",
+   "rule": "ESTATE 14B right >= 94 and ESTATE 14B wrong-but-passed = 0",
+   "plain": "In the system, the bigger model gets at least 94 of 96 right, and lets no wrong answer through."
+  }
+ ],
+ "already sealed elsewhere": "B0 is in runs/prereg-revolver3.json: RAW 14B gets fewer right than the 1B in the system.",
+ "not claimed": "Nothing here is about a cloud model. None has been measured by this build.",
+ "rule": "Each guess is reported as it falls: held, or broke and kept in red. If the time window closes, the run is incomplete and nothing is judged until it resumes."
+}
