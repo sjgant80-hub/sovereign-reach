@@ -19,9 +19,9 @@ import { tonight } from './tasks.mjs';
 import { resolve, mark, menu } from './kernel.mjs';
 import { recall } from './inherit.mjs';
 import { ladder, sameCall, remember } from './chambers.mjs';
+import { ask } from './ollama.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
-const OLLAMA = 'http://localhost:11434';
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
 const N = Number(arg('--n', 32)), K = Number(arg('--k', 4));
 const SEEDS = arg('--seeds', '20261205,20261206,20261207').split(',').map(Number);
@@ -43,19 +43,7 @@ const sysFor = (memory, q) => {
   return mem.length ? BASE + '\nThings this estate has done before, and got right:\n' + mem.map((m) => `  for "${m.q}" the reply was:  ${m.call}`).join('\n') : BASE;
 };
 
-const cache = new Map();
-async function ask(model, system, prompt) {
-  const key = model + '\u0001' + system + '\u0001' + prompt;
-  if (cache.has(key)) return cache.get(key);
-  const r = await fetch(OLLAMA + '/api/generate', { method: 'POST', headers: { 'content-type': 'application/json' },
-    body: JSON.stringify({ model, system, prompt, stream: false, think: false, keep_alive: '10m', options: { temperature: 0, seed: 7, num_predict: 60 } }) });
-  if (!r.ok) throw new Error(`${model} ${r.status}`);
-  const out = String((await r.json()).response || '').replace(/<think>[\s\S]*?<\/think>/g, '').trim();
-  cache.set(key, out);
-  return out;
-}
-
-async function runArm(name, tasks, seedMemory, chambers, { learn = false, agree = false } = {}) {
+export async function runArm(name, tasks, seedMemory, chambers, { learn = false, agree = false } = {}) {
   const memory = learn ? [] : seedMemory.slice();
   const tot = { right: 0, passed: 0, wrongPassed: 0, unfinished: 0, shots: 0, bigShots: 0 };
   const rows = [];
