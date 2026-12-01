@@ -1,0 +1,16 @@
+{
+ "build": "sovereign-reach/revolver3",
+ "written": "2026-12-01 ~22:00 UTC, after pass 2 landed and before any run of revolver3.mjs",
+ "pass 2 as it fell": { "tasks per arm": 96, "FIXED 7B": "96 right, 96 big shots", "LADDER": "91 right, 5 wrong passed, 1 big shot", "COLD+LEARN": "77 right, 19 wrong passed", "AGREE": "95 right, 0 wrong passed, 1 unfinished, 210 shots, 18 big", "U1": "FAIL", "U2": "FAIL", "U3": "PASS" },
+ "setup": { "seeds": [20261205, 20261206, 20261207], "n": 32, "bodies": ["qwen2.5:0.5b", "llama3.2:1b", "qwen2.5:7b"], "seeded memory": "runs/20261202.json (24 reaches by llama3.2:1b)" },
+ "already seen on these same tasks (from pass 2)": "ESTATE qwen2.5:7b is pass 2's FIXED arm: 96 of 96. The smallest chamber's seeded first shot passed the gate 84 times in 96 (passed, not marked right). No RAW arm and no single-body ESTATE arm for the 0.5B or 1B has been run on these tasks.",
+ "scope": "These are questions a tool can check (arithmetic, digits, dates, hashes, primes, letter counts). The claim is about that kind of question, not about everything a model does.",
+ "bars": {
+  "V1": "E (cold start, agreement gate, only agreed calls remembered) lets through at most 1 wrong answer in 96 and gets at least 90 right",
+  "V2": "E fires fewer big-model shots in the second half of each run (tasks 17-32) than in the first half (tasks 1-16), pooled",
+  "V3": "the 0.5B in the estate gets more right than the RAW 7B, and so does the 1B in the estate",
+  "V4": "for every body, ESTATE is at least 30 right above RAW out of 96"
+ },
+ "sealed prediction for a bigger body, not run tonight": "qwen2.5:14b RAW will get fewer right on these 96 tasks than llama3.2:1b in the estate. To be run when the machine is next free; it stands here first.",
+ "rule": "Every bar is reported as it falls. If the time window closes, the run is incomplete and nothing is scored until it resumes."
+}
