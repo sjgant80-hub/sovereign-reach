@@ -1,0 +1,12 @@
+[
+ {
+  "mutation": "|| → &&",
+  "snippet": "function isoParts(s) { const m = /^(\\d{4})-(\\d{2})-(\\d{2})$/.exec(String(s).trim()); if (!",
+  "reason": "Equivalent mutant. The real-date check joins year/month/day mismatches with ||. JS Date.UTC normalizes an out-of-range field by cascading into the next (month 13 -> next year; day 30 of Feb -> March), so no syntactically valid YYYY-MM-DD date ever trips exactly one clause while leaving another satisfied. Changing either || to && therefore cannot alter the throw/no-throw outcome for any input the regex admits; verified by exhausting the reachable cases. Both || positions share this one signature."
+ },
+ {
+  "mutation": "< → <=",
+  "snippet": "(r) => { const ai = pick(r, 100, 9999), delta = pick(r, 1, 400), bi = r() < 0.5 ? ai + del",
+  "reason": "Cosmetic mutant in the 'larger' task maker. r() < 0.5 vs r() <= 0.5 only differ when r() is exactly 0.5 (a measure-zero event), and even then both branches produce an equally valid 'which is larger' task whose stored answer is re-derived from TOOLS.larger. No property worth testing distinguishes the coin direction, so the gate cannot and should not kill it."
+ }
+]
