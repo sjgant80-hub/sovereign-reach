@@ -26,8 +26,8 @@ const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? proces
 const N = Number(arg('--n', 32)), K = Number(arg('--k', 4));
 const SEEDS = arg('--seeds', '20261205,20261206,20261207').split(',').map(Number);
 const memPath = arg('--memory', 'runs/20261202.json');
-const CHAMBERS = arg('--chambers', 'qwen2.5:0.5b,llama3.2:1b,qwen2.5:7b,gemma3:12b').split(',');
-const BIG = new Set(arg('--bigset', 'qwen2.5:7b,gemma3:12b').split(','));
+const CHAMBERS = arg('--chambers', 'qwen2.5:0.5b,llama3.2:1b,qwen2.5:7b').split(',');
+const BIG = new Set(arg('--bigset', 'qwen2.5:7b').split(','));
 const FIXED = arg('--fixed', 'qwen2.5:7b');
 const say = (m) => console.log(m);
 

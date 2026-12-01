@@ -1,13 +1,46 @@
 {
  "build": "sovereign-reach/revolver2",
  "written": "2026-12-01, after pass 1 landed (32/32 in every arm, a ceiling) and before any run of revolver2.mjs",
- "pass 1 as it fell": { "seed": 20261204, "FIXED": "32/32, 32 big shots", "REVOLVER": "32/32, 34 shots, 16 big", "SEATS": "32/32, identical to REVOLVER: no chamber misfired enough to be unloaded, so R3 passed without being tested", "wrong but passed": 0, "R1": "pass", "R2": "pass", "R3": "pass, untested", "R4": "pass" },
+ "pass 1 as it fell": {
+  "seed": 20261204,
+  "FIXED": "32/32, 32 big shots",
+  "REVOLVER": "32/32, 34 shots, 16 big",
+  "SEATS": "32/32, identical to REVOLVER: no chamber misfired enough to be unloaded, so R3 passed without being tested",
+  "wrong but passed": 0,
+  "R1": "pass",
+  "R2": "pass",
+  "R3": "pass, untested",
+  "R4": "pass"
+ },
  "pass 1 fault found afterwards": "the gate counted a tool call that threw as passed (via 'tool' without ok). It did not occur in the run. Pass 2 requires ok.",
- "setup": { "seeds": [20261205, 20261206, 20261207], "n": 32, "k": 4, "fixed": "qwen2.5:7b", "ladder": ["qwen2.5:0.5b", "llama3.2:1b", "qwen2.5:7b", "gemma3:12b"], "seeded memory": "runs/20261202.json (24 reaches by llama3.2:1b)" },
+ "setup": {
+  "seeds": [
+   20261205,
+   20261206,
+   20261207
+  ],
+  "n": 32,
+  "k": 4,
+  "fixed": "qwen2.5:7b",
+  "ladder": [
+   "qwen2.5:0.5b",
+   "llama3.2:1b",
+   "qwen2.5:7b",
+   "gemma3:12b"
+  ],
+  "seeded memory": "runs/20261202.json (24 reaches by llama3.2:1b)"
+ },
  "bars": {
   "U1": "LADDER gets at least as many right as FIXED (pooled over the seeds) and fires at most a quarter of FIXED's big-model shots",
   "U2": "COLD+LEARN: the smallest chamber passes the gate on its first shot at least 15 points more often in the second half of each run (tasks 17-32) than in the first half (tasks 1-16), pooled; and COLD+LEARN's pooled right is within 3 of FIXED",
   "U3": "AGREE lets through no more wrong answers than LADDER. If LADDER lets none through, U3 is NOT TESTED and is reported so; AGREE's extra shots are reported either way"
  },
- "rule": "Every bar is reported as it falls. Three seeds of 32: still a small reading."
+ "rule": "Every bar is reported as it falls. Three seeds of 32: still a small reading.",
+ "amendment 1 (before any pooled result)": {
+  "at": "2026-12-01T19:10:39.806Z",
+  "what": "The ladder is cut to three chambers: qwen2.5:0.5b, llama3.2:1b, qwen2.5:7b. gemma3:12b is dropped.",
+  "why": "The machine had 0.4 GB of RAM free with the chambers resident; the 12B cannot share the room and every call swapped. Two runs died on timeouts (the first mid seed 2, the second on its first call). The runner now unloads models that cannot share the room, streams, retries and caches calls on disk.",
+  "seen before this amendment": "seed 20261205 only, from the first crashed run, with four chambers: FIXED 32/32 (32 big) · LADDER 30/32, 2 wrong passed, 0 big · COLD+LEARN 21/32, 11 wrong passed · AGREE 32/32, 0 wrong passed, 69 shots, 5 big. Not pooled, not a bar result.",
+  "bars": "unchanged"
+ }
 }
