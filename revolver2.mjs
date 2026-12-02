@@ -18,7 +18,7 @@ import { fileURLToPath } from 'node:url';
 import { tonight } from './tasks.mjs';
 import { resolve, mark, menu } from './kernel.mjs';
 import { ladder, sameCall, remember, recall } from './chambers.mjs';
-import { ask } from './ollama.mjs';
+import { ask as askOllama } from './ollama.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
@@ -30,19 +30,19 @@ const BIG = new Set(arg('--bigset', 'qwen2.5:7b').split(','));
 const FIXED = arg('--fixed', 'qwen2.5:7b');
 const say = (m) => console.log(m);
 
-const BASE = [
+export const BASE = [
   'You answer by REACHING FOR A TOOL. Do not work the answer out yourself. Pick the one tool that answers the question and call it.',
   'Reply with ONE line and nothing else:  TOOL: name(argument, argument)',
   'The tools you have:',
   ...menu().map((l) => '  ' + l),
   'Example — for "What is 6 times 7?" reply exactly:  TOOL: multiply(6, 7)',
 ].join('\n');
-const sysFor = (memory, q) => {
+export const sysFor = (memory, q) => {
   const mem = recall(memory, q, K);
   return mem.length ? BASE + '\nThings this estate has done before, and got right:\n' + mem.map((m) => `  for "${m.q}" the reply was:  ${m.call}`).join('\n') : BASE;
 };
 
-export async function runArm(name, tasks, seedMemory, chambers, { learn = false, agree = false } = {}) {
+export async function runArm(name, tasks, seedMemory, chambers, { learn = false, agree = false, ask = askOllama } = {}) {
   const memory = learn ? [] : seedMemory.slice();
   const tot = { right: 0, passed: 0, wrongPassed: 0, unfinished: 0, shots: 0, bigShots: 0 };
   const rows = [];

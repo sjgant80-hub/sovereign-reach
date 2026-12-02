@@ -79,3 +79,14 @@ test('both credit lines are on the page, in full', () => {
   assert.ok(html.includes('Powered by the Konomi architecture, created by Thomas Frumkin.'));
   assert.ok(html.includes('Gary W. Floyd, Lumiea Systems Research Division — ThunderStruck Service LLC — "NEXUS — Distributed Synthetic Intelligence: Architecture, Ethics, and the GEP-Native Mind," 2026.'));
 });
+
+test('round 3 says how a bare model is marked, and every number can be re-worked from the published replies', () => {
+  // the fair mark leads; the strict numbers are shown too, so a reader is not left to find the difference
+  assert.match(html, /marked the fair way/);
+  assert.match(html, /Marked strictly/);
+  // the published replies and the one command that re-derives every count, with no model
+  assert.ok(html.includes('replies-revolver3-20261205_20261206_20261207.json'), 'the replies record is named on the page');
+  assert.ok(html.includes('node remark.mjs verify'), 'the re-run command is on the page');
+  // the curve leads with the fair (more generous to the bare model) raw, and the system still clears every round-3 bar
+  for (const id of ['V3', 'V4']) assert.equal(P.bars.find((b) => b.id === id).ok, true, id + ' must still hold on the fair raw');
+});

@@ -33,6 +33,7 @@ export function build() {
   const bars = P.bars, met = bars.filter((b) => b.ok).length, missed = P.failed.length;
   const bar = (id) => bars.find((b) => b.id === id);
   const curve = P.p3 ? P.p3.summary.curve : null, n3 = P.p3 ? P.p3.summary.tasksPerArm : 0;
+  const rawOf = (m) => (P.fairRaw && P.fairRaw[m] != null ? P.fairRaw[m] : curve[m].raw); // the fair raw mark (see proof.mjs)
   // the headline is a claim, so it is earned: it is used only when the two pass marks it rests on were both met
   const holds = !!(curve && bar('V3') && bar('V3').ok && bar('V4') && bar('V4').ok);
   const M = P.p2 ? measured(P.p2) : null;
@@ -40,7 +41,7 @@ export function build() {
   // ---- receipts ----------------------------------------------------------------------------------------------------
   const stat = (n, lab, src, what) => `<div class="stat reveal"><div class="n">${n}</div><div class="lab">${lab}</div>${src ? `<a class="src" href="${src}">receipt: ${esc(what)} ↗</a>` : ''}</div>`;
   const receipts = curve
-    ? Object.entries(curve).map(([m, v]) => stat(`<span class="was">${v.raw}</span><span class="arrow">→</span><span class="${v.estate > v.raw ? 'now' : 'bad'}">${v.estate}</span>`, `right answers out of ${n3} for <b>${esc(nm(m))}</b>: alone, then inside the system.`, FILES.p3, 'round 3, every answer')).join('')
+    ? Object.entries(curve).map(([m, v]) => stat(`<span class="was">${rawOf(m)}</span><span class="arrow">→</span><span class="${v.estate > rawOf(m) ? 'now' : 'bad'}">${v.estate}</span>`, `right answers out of ${n3} for <b>${esc(nm(m))}</b>: alone, then inside the system.`, FILES.replies, 'round 3, every reply')).join('')
     : [
       P.inh ? stat(`<span class="was">${P.inh.score.A.right}</span><span class="arrow">→</span><span class="now">${P.inh.score.B.right}</span>`, `right answers out of ${P.inh.n} for <b>${esc(nm(P.inh.body))}</b>: before and after it was shown calls another model got right.`, FILES.inh, 'the memory run') : '',
       M ? stat(`<span class="now">${M.bigAfter}</span><span class="was" style="font-size:.42em"> of ${M.tasks}</span>`, 'questions that needed the big model at all, when two models had to agree.', FILES.p2, 'round 2, every answer') : '',
@@ -58,8 +59,8 @@ export function build() {
   const chart = !curve ? '' : (() => {
     const rows = Object.entries(curve), W = 640, L = 150, R = 60, bw = W - L - R, rh = 58, H = rows.length * rh + 26;
     const x = (v) => Math.round((bw * v) / n3);
-    const g = rows.map(([m, v], i) => { const y = 8 + i * rh; return `<text x="0" y="${y + 20}" class="cl">${esc(SIZE[m] || m)} model</text><rect x="${L}" y="${y}" width="${Math.max(2, x(v.raw))}" height="14" rx="3" class="cr"/><text x="${L + Math.max(2, x(v.raw)) + 8}" y="${y + 12}" class="cn">${v.raw} alone</text><rect x="${L}" y="${y + 20}" width="${Math.max(2, x(v.estate))}" height="14" rx="3" class="ce"/><text x="${L + Math.max(2, x(v.estate)) + 8}" y="${y + 32}" class="cn ce2">${v.estate} in the system</text>`; }).join('');
-    const said = rows.map(([m, v]) => `${SIZE[m] || m} model: ${v.raw} alone, ${v.estate} in the system`).join('; ');
+    const g = rows.map(([m, v], i) => { const y = 8 + i * rh, r = rawOf(m); return `<text x="0" y="${y + 20}" class="cl">${esc(SIZE[m] || m)} model</text><rect x="${L}" y="${y}" width="${Math.max(2, x(r))}" height="14" rx="3" class="cr"/><text x="${L + Math.max(2, x(r)) + 8}" y="${y + 12}" class="cn">${r} alone</text><rect x="${L}" y="${y + 20}" width="${Math.max(2, x(v.estate))}" height="14" rx="3" class="ce"/><text x="${L + Math.max(2, x(v.estate)) + 8}" y="${y + 32}" class="cn ce2">${v.estate} in the system</text>`; }).join('');
+    const said = rows.map(([m, v]) => `${SIZE[m] || m} model: ${rawOf(m)} alone, ${v.estate} in the system`).join('; ');
     return `<div class="chart reveal"><svg viewBox="0 0 ${W + 110} ${H}" role="img" aria-label="Right answers out of ${n3}. ${esc(said)}.">${g}</svg></div>`;
   })();
 

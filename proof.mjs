@@ -5,6 +5,7 @@
 //     sealed  what was said in advance about a bigger model: { id, text, state: 'open' | 'held' | 'broke', got }
 //     detail  the full tables, as HTML, for the fold
 import { readFileSync, existsSync } from 'node:fs';
+import { rawCounts } from './mark-raw.mjs';
 
 const at = (p) => new URL('./' + p, import.meta.url);
 const load = (p) => (existsSync(at(p)) ? JSON.parse(readFileSync(at(p), 'utf8')) : null);
@@ -15,10 +16,12 @@ export const SIZE = { 'qwen2.5:0.5b': '0.5B', 'llama3.2:1b': '1B', 'qwen2.5:7b':
 export const nm = (m) => (NAME[m] ? `${NAME[m]} (${SIZE[m]})` : m);
 const cap = (s) => s[0].toUpperCase() + s.slice(1);
 export const P3 = 'runs/revolver3-20261205_20261206_20261207.json';
-export const FILES = { heads: ['runs/20261201.json', 'runs/20261202.json'], inh: 'runs/inherit-20261203-qwen2.5_0.5b.json', p1: 'runs/revolver-20261204.json', p2: 'runs/revolver2-20261205_20261206_20261207.json', p3: P3, bigger: 'runs/bigger-20261205_20261206_20261207.json' };
+export const REPLIES = 'runs/replies-revolver3-20261205_20261206_20261207.json';
+export const FILES = { heads: ['runs/20261201.json', 'runs/20261202.json'], inh: 'runs/inherit-20261203-qwen2.5_0.5b.json', p1: 'runs/revolver-20261204.json', p2: 'runs/revolver2-20261205_20261206_20261207.json', p3: P3, replies: REPLIES, bigger: 'runs/bigger-20261205_20261206_20261207.json' };
 
 export function readProof() {
   const bars = [], out = [];
+  let fairRaw = null; // round 3: each bare model's score by the fair mark (answer present as a whole token)
   const bar = (group, id, text, ok, got, tested = true) => { const b = { group, id, text, ok: ok === true, got: String(got), tested }; bars.push(b); return b; };
   const row = (cells, tag = 'td') => '<tr>' + cells.map((c) => `<${tag}>${c}</${tag}>`).join('') + '</tr>';
   const table = (head, rows) => `<div class="scroll"><table>${row(head, 'th')}${rows.map((r) => row(r)).join('')}</table></div>`;
@@ -92,14 +95,22 @@ export function readProof() {
     out.push('<p class="dim">Smallest first, alone, let wrong answers through. Keeping every answer made it worse. Two models agreeing fixed both.</p>');
   }
   if (p3 && p3.summary.complete) {
-    const s = p3.summary, n = s.tasksPerArm, c = s.curve, raw7 = c['qwen2.5:7b'].raw;
+    const s = p3.summary, n = s.tasksPerArm, c = s.curve;
+    const rep = load(FILES.replies), rc = rep ? rawCounts(rep) : null;
+    const fair = (m) => (rc ? rc[m].present : c[m].raw);   // the fair raw mark the page leads with
+    const strictOf = (m) => (rc ? rc[m].strict : c[m].raw); // the run file's own strict mark
+    const sign = (x) => (x >= 0 ? '+' : '') + x;
+    const raw7 = fair('qwen2.5:7b'), models = Object.keys(c);
+    fairRaw = Object.fromEntries(models.map((m) => [m, fair(m)]));
     out.push(`<p><b>Round 3.</b> The same ${n} questions. Can it learn safely from nothing? And what sets the score: the model, or the system around it?</p>`);
     out.push(`<p>Empty memory, two models must agree, and only agreed calls are kept: <b>${s.E.right} of ${n}</b> right, ${s.E.wrongPassed} wrong but let through, ${s.E.unfinished} left unanswered, ${s.E.bigShots} big-model calls.</p>`);
-    out.push(table(['Model', 'Alone, from memory', 'In the system, alone', 'Gain', 'Wrong but let through', 'Left unanswered'], Object.entries(c).map(([m, v]) => [esc(nm(m)), `${v.raw} of ${n}`, `${v.estate} of ${n}`, `${v.estate - v.raw >= 0 ? '+' : ''}${v.estate - v.raw}`, v.estateWrongPassed, v.estateUnfinished])));
+    out.push(table(['Model', 'Alone', 'In the system, alone', 'Gain', 'Wrong but let through', 'Left unanswered'], Object.entries(c).map(([m, v]) => [esc(nm(m)), `${fair(m)} of ${n}`, `${v.estate} of ${n}`, sign(v.estate - fair(m)), v.estateWrongPassed, v.estateUnfinished])));
+    out.push(`<p class="dim">A bare model is marked the fair way: its answer counts if it turns up in what it wrote, as a whole number or word. Marked strictly — the first line must be the answer and nothing else — it scores lower still (${models.map((m) => `${SIZE[m]} ${strictOf(m)}`).join(', ')}), which would make the system look better, not worse.</p>`);
+    if (rep) out.push(`<p class="dim">Every reply is in the record. To re-work these numbers yourself, with no model: open <code>${esc(FILES.replies)}</code> and run <code>node remark.mjs verify</code>.</p>`);
     bar('turns3', 'V1', `Learning from nothing lets through at most 1 wrong answer and gets at least 90 right of ${n}.`, s.E.wrongPassed <= 1 && s.E.right >= 90, `${s.E.right} right, ${s.E.wrongPassed} wrong let through`);
     bar('turns3', 'V2', 'It needs the big model less in the second half of each set than in the first.', s.E.bigShotsSecondHalf < s.E.bigShotsFirstHalf, `${s.E.bigShotsFirstHalf} calls, then ${s.E.bigShotsSecondHalf}`);
     bar('turns3', 'V3', 'The tiny model in the system beats the big model alone. So does the small model.', c['qwen2.5:0.5b'].estate > raw7 && c['llama3.2:1b'].estate > raw7, `${c['qwen2.5:0.5b'].estate} and ${c['llama3.2:1b'].estate} against ${raw7}`);
-    bar('turns3', 'V4', `Every model gains at least 30 of ${n} from the system.`, Object.values(c).every((v) => v.estate - v.raw >= 30), Object.values(c).map((v) => `${v.estate - v.raw >= 0 ? '+' : ''}${v.estate - v.raw}`).join(', '));
+    bar('turns3', 'V4', `Every model gains at least 30 of ${n} from the system.`, models.every((m) => c[m].estate - fair(m) >= 30), models.map((m) => sign(c[m].estate - fair(m))).join(', '));
     out.push(marks('turns3'));
   } else if (p3part) {
     out.push(`<p><b>Round 3.</b> Still running: ${p3part.summary.seedsScored.length} of ${p3part.seeds.length} question sets are complete. Nothing is scored until all are in.</p>`);
@@ -125,5 +136,5 @@ export function readProof() {
     out.push('<p>Before a bigger model is measured, the expected result is written down and published. Then it is run.</p>');
     out.push('<ul class="marks">' + sealed.map((p) => `<li><span class="tag ${p.state === 'open' ? 'gd' : p.state === 'held' ? 'cy' : 'rd'}">${p.state === 'open' ? 'sealing now' : p.state === 'held' ? 'held' : 'broke · kept'}</span> <b>${p.id}.</b> ${esc(p.text)} <span class="dim">${esc(p.got)}</span></li>`).join('') + '</ul>');
   }
-  return { heads, inh, p1, p2, p3: p3 && p3.summary.complete ? p3 : null, p3part, bars, failed: bars.filter((b) => !b.ok), sealed, detail: out.join('\n') };
+  return { heads, inh, p1, p2, p3: p3 && p3.summary.complete ? p3 : null, p3part, fairRaw, bars, failed: bars.filter((b) => !b.ok), sealed, detail: out.join('\n') };
 }
