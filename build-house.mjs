@@ -111,6 +111,7 @@ export function build() {
   ];
   const rolesHtml = ROLES.map(([r, l]) => `<div class="act reveal"><h3>${esc(r)}</h3><p>${esc(l)}</p></div>`).join('');
 
+  const bigProv = (() => { try { return JSON.parse(read('runs/bigger-provenance.json')); } catch { return null; } })();
   const walk = (() => { try { return JSON.parse(read('runs/walk-house.json')); } catch { return null; } })();
   const walkHtml = !walk ? '<p>No buyer walk is recorded for this version of the page. Until one is, treat the page as unchecked by a reader.</p>'
     : `<p>An AI model (${esc(walk.model)}${walk.where ? `, ${esc(walk.where)}` : ''}) read this page cold as ${walk.buyers.length} buyers: ${walk.readings} readings${walk.raw ? `, kept in <a href="${esc(walk.raw)}">${esc(walk.raw)}</a>` : ''}. It is a first check, not a customer's view.</p><p>It raised ${walk.points.length} points. ${walk.points.filter((x) => x.outcome === 'fixed').length} were fixed.</p><ul class="marks">${walk.points.map((x) => `<li><b>${x.outcome === 'fixed' ? 'Fixed' : 'Not changed'}.</b> ${esc(x.point)} <span class="dim">${esc(x.why)}</span></li>`).join('')}</ul>`;
@@ -264,7 +265,7 @@ ${LOCAL_CSS.trim()}
   <div class="wrap">
     <p class="kline reveal">Pass marks made public before each run</p>
     <h2 class="claim reveal">${met} of ${bars.length} met. <b>${missed ? `${missed} missed, and kept.` : 'None missed.'}</b></h2>
-    <p class="lede reveal">A pass mark is a number a run had to reach, made public first. Code checks the run against it. Missed and kept: the run fell short, and the mark stays here in red.</p>
+    <p class="lede reveal">A pass mark is a number a run had to reach, made public first. Code checks it. Missed and kept: the run fell short, and stays here in red.</p>
     <div class="stack reveal">${marksHtml}</div>
   </div>
 </section>
@@ -272,8 +273,8 @@ ${P.sealed.length ? `
 <section class="pad" id="ahead">
   <div class="wrap">
     <p class="kline reveal">Said in advance</p>
-    <h2 class="claim reveal">Bigger models are next. <b>Our guess goes up first.</b></h2>
-    <p class="lede reveal">If the system sets the score, a bigger model alone should still lose to a small one inside it. We wrote that down before running it. These guesses are not among the ${bars.length} pass marks.${broke ? ' Where we were wrong, it stays here in red.' : ''}</p>
+    <h2 class="claim reveal">${open ? 'Bigger models are next. <b>Our guess goes up first.</b>' : 'Our guess went up first. <b>Then the bigger model ran.</b>'}</h2>
+    <p class="lede reveal">If the system sets the score, a bigger model alone should still lose to a small one inside it. We wrote that down before running it. They are not among the ${bars.length} pass marks.${broke ? ' Where we were wrong, it stays here in red.' : ''}</p>
     <div class="stack reveal">${sealedHtml}</div>
   </div>
 </section>` : ''}
@@ -314,7 +315,8 @@ ${P.sealed.length ? `
       <p>Your copy is yours to run, change and keep, with or without us.</p>
       <p>It is supplied by ${SUPPLIER}. Support is agreed per deployment, in each deployment's agreement.</p></div></details>
     <details class="honest reveal"><summary>Which models were used</summary><div class="in">
-      <p>The tiny model is qwen2.5:0.5b. The small model is llama3.2:1b. The big model is qwen2.5:7b. Round 1 also used gemma3:12b. All ran locally through Ollama, set to give the same reply each time.</p>
+      <p>The tiny model is qwen2.5:0.5b. The small model is llama3.2:1b. The big model is qwen2.5:7b. Round 1 also used gemma3:12b. ${bigProv ? 'These ran on the laptop' : 'All ran locally'} through Ollama, set to give the same reply each time.</p>
+      ${bigProv ? `<p>The bigger model, qwen2.5:14b, ran on a Kaggle T4 graphics card, not on the laptop, so its times are not the laptop's. It is the laptop's own model file: its fingerprint (${esc(String(bigProv.digest).slice(0, 8))}) was checked before anything was measured. Where and how it ran is in <a href="runs/bigger-provenance.json">runs/bigger-provenance.json</a>.</p>` : ''}
       <p>B stands for billion: a rough count of how much a model holds. Bigger models cost more to run.</p></div></details>
     <details class="honest reveal"><summary>What a buyer walk found</summary><div class="in">
       ${walkHtml}</div></details>

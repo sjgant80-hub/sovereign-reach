@@ -30,6 +30,10 @@ const RAW_SYSTEM = 'Answer the question. Reply with only the answer — the numb
 export const CACHE = 'runs/calls-cache.json';
 export const REPLIES = 'runs/replies-revolver3-20261205_20261206_20261207.json';
 export const RUNFILE = 'runs/revolver3-20261205_20261206_20261207.json';
+// the bigger model (14B), run later on the same questions: its own replies record, re-checked the same way
+const BIG = 'qwen2.5:14b';
+export const BIGFILE = 'runs/bigger-20261205_20261206_20261207.json';
+export const BIGREPLIES = 'runs/replies-bigger-20261205_20261206_20261207.json';
 
 // the seeded memory, built exactly as round 3 built it (from the morning head run)
 function seedMemory() {
@@ -63,6 +67,27 @@ async function extract() {
   console.log(`extracted: ${Object.keys(record.expected).length} questions, replies for ${BODIES.length} bodies × (raw, estate) + E → ${REPLIES}`);
 }
 
+// EXTRACT-BIGGER — the 14B's replies (raw + estate) from the cache into their own public record. A separate mode,
+// so extracting it never rewrites round 3's committed record.
+async function extractBigger() {
+  const cache = JSON.parse(readFileSync(at(CACHE), 'utf8'));
+  const askCache = (model, system, prompt) => {
+    const r = cache[callKey(model, system, prompt)];
+    if (typeof r !== 'string') throw new Error(`cache miss: ${model} · ${prompt.slice(0, 50)}`);
+    return r;
+  };
+  const mem = seedMemory();
+  const rec = { build: 'sovereign-reach/remark', note: `the kept replies from ${BIGFILE}, extracted offline (no model asked)`, body: BIG, seeds: SEEDS, n: N, expected: {}, raw: { [BIG]: {} }, estate: {} };
+  for (const seed of SEEDS) {
+    const tasks = tonight(seed, N), id = idMap(tasks);
+    for (const t of tasks) { rec.expected[t.id] = t.answer; rec.raw[BIG][t.id] = askCache(BIG, RAW_SYSTEM, t.q); }
+    const askTag = (m, s, p) => { const r = askCache(m, s, p); rec.estate[id.get(p)] = r; return r; };
+    await runArm('ESTATE ' + BIG, tasks, mem, [BIG], { ask: askTag });
+  }
+  writeFileSync(at(BIGREPLIES), JSON.stringify(rec, null, 1) + '\n');
+  console.log(`extracted: ${Object.keys(rec.expected).length} questions, ${BIG} raw + estate → ${BIGREPLIES}`);
+}
+
 // VERIFY — re-derive every count from the public record ALONE (no cache, no model) and check the run file.
 async function verify() {
   const record = JSON.parse(readFileSync(at(REPLIES), 'utf8'));
@@ -88,13 +113,26 @@ async function verify() {
   for (const [name, got, exp] of checks) { const good = got === exp; ok = ok && good; console.log(`  ${good ? 'OK ' : 'XX '} ${name}: ${got} (run file says ${exp})`); }
   console.log('raw, two ways (strict is the run file; present is the fair mark the page leads with):');
   for (const b of BODIES) console.log(`  ${b}: strict ${raw[b].strict}, present ${raw[b].present}, estate ${want.curve[b].estate} → fair gain +${want.curve[b].estate - raw[b].present}`);
+  if (existsSync(at(BIGREPLIES)) && existsSync(at(BIGFILE))) {
+    const rec = JSON.parse(readFileSync(at(BIGREPLIES), 'utf8')), big = JSON.parse(readFileSync(at(BIGFILE), 'utf8')).summary;
+    let est = 0, wrong = 0;
+    for (const seed of SEEDS) {
+      const tasks = tonight(seed, N), id = idMap(tasks);
+      const askRec = (m, s, p) => { const r = rec.estate[id.get(p)]; if (typeof r !== 'string') throw new Error(`no reply in record: ESTATE ${BIG} ${id.get(p)}`); return r; };
+      const t = (await runArm('ESTATE ' + BIG, tasks, mem, [BIG], { ask: askRec })).totals; est += t.right; wrong += t.wrongPassed;
+    }
+    const r = rawCounts(rec)[BIG];
+    console.log('the bigger model (14B), from its own published replies:');
+    for (const [name, got, exp] of [['raw strict', r.strict, big.raw], ['estate', est, big.estate], ['wrong let through', wrong, big.estateWrongPassed]]) { const good = got === exp; ok = ok && good; console.log(`  ${good ? 'OK ' : 'XX '} ${BIG} ${name}: ${got} (run file says ${exp})`); }
+    console.log(`  ${BIG}: strict ${r.strict}, present ${r.present}`);
+  }
   if (!ok) { console.error('\nDRIFT: the published replies do not re-derive the committed counts.'); process.exit(1); }
   console.log('\nall counts re-derived from the record match the run file.');
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const mode = process.argv[2] || 'extract';
-  (mode === 'verify' ? verify() : extract()).catch((e) => { console.error(e.message); process.exit(1); });
+  (mode === 'verify' ? verify() : mode === 'extract-bigger' ? extractBigger() : extract()).catch((e) => { console.error(e.message); process.exit(1); });
 }
 
 export default { CACHE, REPLIES, RUNFILE };

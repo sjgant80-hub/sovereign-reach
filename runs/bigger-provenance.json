@@ -1,0 +1,18 @@
+{
+ "started": "2026-12-02T16:16:19.315355Z",
+ "where": "Kaggle notebook, private",
+ "repo": "https://github.com/sjgant80-hub/sovereign-reach",
+ "commit": "e26c3d0",
+ "model": "qwen2.5:14b",
+ "gpu": "Tesla T4, 15360 MiB\nTesla T4, 15360 MiB",
+ "node": "v20.18.1",
+ "ollama": "0.40.17",
+ "digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6",
+ "quant": "Q4_K_M",
+ "sameModelAsLaptop": true,
+ "commitChecked": "e26c3d0dc3b71e9d65df316574e0fb5bf0202716",
+ "runSeconds": 215,
+ "finished": "2026-12-02T16:23:32.009693Z",
+ "kaggleKernel": "simongant/kar-14b-guesses (private), version 1",
+ "note": "Run on a Kaggle T4 GPU, not the laptop, so its times are not the laptop's. The model file is the laptop's own: Ollama pulled qwen2.5:14b and its digest matched the laptop's before anything was measured."
+}

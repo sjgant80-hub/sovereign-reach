@@ -90,3 +90,12 @@ test('round 3 says how a bare model is marked, and every number can be re-worked
   // the curve leads with the fair (more generous to the bare model) raw, and the system still clears every round-3 bar
   for (const id of ['V3', 'V4']) assert.equal(P.bars.find((b) => b.id === id).ok, true, id + ' must still hold on the fair raw');
 });
+
+test('the bigger model says where it ran: a Kaggle T4, not the laptop, with the model fingerprint checked first', () => {
+  const prov = JSON.parse(lf('runs/bigger-provenance.json'));
+  assert.equal(prov.sameModelAsLaptop, true, 'the run only counts if it measured the laptop\'s own model file');
+  assert.match(view, /ran on a Kaggle T4 graphics card, not on the laptop, so its times are not the laptop's/);
+  assert.ok(view.includes(String(prov.digest).slice(0, 8)), 'the fingerprint is on the page');
+  assert.doesNotMatch(view, /All ran locally/, 'the page no longer says every model ran locally');
+  for (const p of P.sealed) assert.notEqual(p.state, 'open', `${p.id} is judged now that the bigger model has run`);
+});
