@@ -1,0 +1,25 @@
+{
+ "date": "2026-12-02",
+ "model": "openai/gpt-oss-120b",
+ "where": "on Groq's free tier, through our own router, because this page is public",
+ "raw": "runs/walk-2026-12-02.json",
+ "walkedPageSha256": "5d1a5f9a8d74",
+ "note": "Each buyer read the whole page in one call, 65 seconds apart. Two earlier tries are kept as run files: one where every provider refused (Gemini busy, SambaNova wanting payment), one where Groq's per-minute limit sent three buyers to another model that did not finish its lists. Kar checked every point against the page before marking it.",
+ "buyers": ["the CFO of a 400-person firm", "the CTO who also owns security", "the COO who runs the teams that would use it", "the owner-manager of a 12-person business with no technical staff"],
+ "readings": 4,
+ "points": [
+  { "point": "The term pass mark is never explained, nor what missed and kept means.", "outcome": "fixed", "why": "A plain definition now sits under the pass marks." },
+  { "point": "The count is unclear: 16 pass marks, but more items are listed.", "outcome": "fixed", "why": "The guesses about a bigger model are now said not to be among the pass marks." },
+  { "point": "The code is called open, but no link to it is given.", "outcome": "fixed", "why": "The repository is now linked where the licence is named." },
+  { "point": "How big the memory grows is never said.", "outcome": "fixed", "why": "It now says the memory only grows, and gives its size at the end of round 3." },
+  { "point": "Speed and scale for a big firm are not given.", "outcome": "fixed", "why": "The page now says plainly that speed and scale were not measured." },
+  { "point": "The effort to write a tool is not given.", "outcome": "fixed", "why": "It now says each of the 12 tools on this page is one line of code." },
+  { "point": "It is unclear whether the browser demo sends anything out.", "outcome": "fixed", "why": "The demo step now says nothing is sent. It was already said under Your data, and the page's own rules forbid any connection." },
+  { "point": "The basis for 10,000 calls becoming 1,875 is not explained.", "outcome": "not changed", "why": "The box already says the big model was needed for 18 of 96 questions in round 2; 10,000 times that share is 1,875." },
+  { "point": "No cost per call is given.", "outcome": "not changed", "why": "There is no price on this page. You put in your own cost per call." },
+  { "point": "Support terms and their cost are not given.", "outcome": "not changed", "why": "Support is agreed per deployment, and no prices are given on this page." },
+  { "point": "There is no independent benchmark.", "outcome": "not changed", "why": "True. The page already says the questions come from our own question maker, not a public test set." },
+  { "point": "The risk of a wrong tool giving a wrong answer is not counted.", "outcome": "not changed", "why": "It is counted under What can go wrong: the tiny model alone let 5 wrong answers through in round 3; with two models agreeing, none." },
+  { "point": "The model files' source and checksums are not given.", "outcome": "not changed", "why": "Each model is named. Checksums are not on the page." }
+ ]
+}

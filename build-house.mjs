@@ -113,7 +113,7 @@ export function build() {
 
   const walk = (() => { try { return JSON.parse(read('runs/walk-house.json')); } catch { return null; } })();
   const walkHtml = !walk ? '<p>No buyer walk is recorded for this version of the page. Until one is, treat the page as unchecked by a reader.</p>'
-    : `<p>A local AI model (${esc(walk.model)}) read this page cold as ${walk.buyers.length} buyers: ${walk.readings} readings. It is a first check, not a customer's view.</p><p>It raised ${walk.points.length} points. ${walk.points.filter((x) => x.outcome === 'fixed').length} were fixed.</p><ul class="marks">${walk.points.map((x) => `<li><b>${x.outcome === 'fixed' ? 'Fixed' : 'Not changed'}.</b> ${esc(x.point)} <span class="dim">${esc(x.why)}</span></li>`).join('')}</ul>`;
+    : `<p>An AI model (${esc(walk.model)}${walk.where ? `, ${esc(walk.where)}` : ''}) read this page cold as ${walk.buyers.length} buyers: ${walk.readings} readings${walk.raw ? `, kept in <a href="${esc(walk.raw)}">${esc(walk.raw)}</a>` : ''}. It is a first check, not a customer's view.</p><p>It raised ${walk.points.length} points. ${walk.points.filter((x) => x.outcome === 'fixed').length} were fixed.</p><ul class="marks">${walk.points.map((x) => `<li><b>${x.outcome === 'fixed' ? 'Fixed' : 'Not changed'}.</b> ${esc(x.point)} <span class="dim">${esc(x.why)}</span></li>`).join('')}</ul>`;
 
   const eg = M ? saving(10000, 1, M) : null;
   const headline = holds ? 'The system sets the score. <em>Not the size.</em>' : 'A small AI that reaches for a <em>tool.</em>';
@@ -218,7 +218,7 @@ ${LOCAL_CSS.trim()}
     <h2 class="claim reveal">Four steps. <b>No sign-up.</b></h2>
     <ol class="steps reveal">
       <li>Press one of the questions in the box below.</li>
-      <li>Press <b>Run it</b>. The tool runs here, in your browser.</li>
+      <li>Press <b>Run it</b>. The tool runs here, in your browser. Nothing is sent anywhere.</li>
       <li>Read the answer the tool gave. That is the one kept.</li>
       <li>Now change the line to a plain guess, and run it again. It is turned away.</li>
     </ol>
@@ -264,6 +264,7 @@ ${LOCAL_CSS.trim()}
   <div class="wrap">
     <p class="kline reveal">Pass marks made public before each run</p>
     <h2 class="claim reveal">${met} of ${bars.length} met. <b>${missed ? `${missed} missed, and kept.` : 'None missed.'}</b></h2>
+    <p class="lede reveal">A pass mark is a number a run had to reach, made public first. Code checks the run against it. Missed and kept: the run fell short, and the mark stays here in red.</p>
     <div class="stack reveal">${marksHtml}</div>
   </div>
 </section>
@@ -272,7 +273,7 @@ ${P.sealed.length ? `
   <div class="wrap">
     <p class="kline reveal">Said in advance</p>
     <h2 class="claim reveal">Bigger models are next. <b>Our guess goes up first.</b></h2>
-    <p class="lede reveal">If the system sets the score, a bigger model alone should still lose to a small one inside it. We wrote that down before running it.${broke ? ' Where we were wrong, it stays here in red.' : ''}</p>
+    <p class="lede reveal">If the system sets the score, a bigger model alone should still lose to a small one inside it. We wrote that down before running it. These guesses are not among the ${bars.length} pass marks.${broke ? ' Where we were wrong, it stays here in red.' : ''}</p>
     <div class="stack reveal">${sealedHtml}</div>
   </div>
 </section>` : ''}
@@ -291,7 +292,7 @@ ${P.sealed.length ? `
     <h2 class="claim reveal">What it cannot do. <b>What can go wrong.</b></h2>
     <details class="honest reveal"><summary>What this does not claim</summary><div class="in">
       <p><b>Only questions a tool can check.</b> Sums, digits, dates, primes, letter counts and text fingerprints. It says nothing about writing, advice or judgement.</p>
-      <p><b>Small sets.</b> Each run is 30 to 96 questions, on one laptop with 16 GB of memory.</p>
+      <p><b>Small sets.</b> Each run is 30 to 96 questions, on one laptop with 16 GB of memory. Speed and scale were not measured.</p>
       <p><b>The big model here is a 7B model on that laptop.</b> It is not a large cloud model. No cloud model was measured.</p>
       <p><b>The questions come from our own question maker.</b> They are not a public test set.</p>
       <p><b>A tool that ran is not always the right tool.</b> A model can call the wrong tool and get a wrong answer that passes. That is why two models must agree.</p></div></details>
@@ -300,13 +301,14 @@ ${P.sealed.length ? `
       ${M ? `<p>When two models had to agree, it got ${M.rightAfter} of ${M.tasks} right and left ${M.unanswered} unanswered. One big model got ${M.rightBefore}. It made ${M.bigAfter + M.smallAfter} calls where the big model made ${M.bigBefore}, most of them small.</p>` : ''}
       ${curve ? `<p>One small model alone in the system is not safe. In round 3 the tiny model let ${curve['qwen2.5:0.5b'].estateWrongPassed} wrong answers through and left ${curve['qwen2.5:0.5b'].estateUnfinished} unanswered, of ${n3}.</p>` : ''}
       <p>A memory that keeps every answer let through gets worse, not better. Ours keeps only calls that two models agreed on.</p>
+      ${P.p3 && Array.isArray(P.p3.summary.E.memoryAtEnd) ? `<p>The memory is a plain list, and it only grows. Starting empty in round 3, it ended with ${P.p3.summary.E.memoryAtEnd.join(', ')} agreed calls in the ${P.p3.summary.E.memoryAtEnd.length} question sets. Nothing is removed yet.</p>` : ''}
       <p>A question with no tool for it cannot be answered this way. Someone has to write the tool first.</p></div></details>
     <details class="honest reveal"><summary>What you pay now, and what changes</summary><div class="in">
       <p>Most teams pay for a big model on every question, by the call or by the seat. Here the small models run on your own machine, and the big one is asked only when the small ones do not agree.</p>
       ${M ? `<p>In round 2 that was ${M.bigAfter} of ${M.tasks} questions. The box called Your own numbers applies that share to your work. It is a share from one kind of question. Yours may differ.</p>` : ''}
-      <p>The code is open, under the MIT licence. There is no licence fee.</p></div></details>
+      <p>The code is open, under the MIT licence, at <a href="https://github.com/sjgant80-hub/sovereign-reach">github.com/sjgant80-hub/sovereign-reach</a>. There is no licence fee.</p></div></details>
     <details class="honest reveal"><summary>How you would roll it out</summary><div class="in">
-      <ol><li>Pick one kind of exact work, like invoice totals or date checks.</li><li>Write a tool for each sum that work needs. A tool is a few lines of code.</li><li>Run your own questions through it, and count what is right.</li><li>Keep a person on the answers it leaves unanswered.</li><li>Add a second kind of work only when the first holds up.</li></ol></div></details>
+      <ol><li>Pick one kind of exact work, like invoice totals or date checks.</li><li>Write a tool for each sum that work needs. Each of the 12 tools on this page is one line of code.</li><li>Run your own questions through it, and count what is right.</li><li>Keep a person on the answers it leaves unanswered.</li><li>Add a second kind of work only when the first holds up.</li></ol></div></details>
     <details class="honest reveal"><summary>Your data, who owns it, and support</summary><div class="in">
       <p>The models and the tools run on your own machine. This page cannot connect to anything: its security rules forbid it.</p>
       <p>Your copy is yours to run, change and keep, with or without us.</p>

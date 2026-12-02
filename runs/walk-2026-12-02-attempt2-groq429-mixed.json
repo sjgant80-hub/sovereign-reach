@@ -1,0 +1,74 @@
+{
+ "page": "C:\\Users\\sjgan\\house-work\\sovereign-reach\\index.html",
+ "sha256": "5d1a5f9a8d74f26de849aaa72dfd7c09ac961c7c35b1f51dff54e02e06db2bac",
+ "chars": 17487,
+ "router": "http://127.0.0.1:17350",
+ "job": "longread",
+ "public": true,
+ "started": "2026-12-02T15:48:19.804Z",
+ "personas": [
+  {
+   "key": "CFO",
+   "who": "the CFO of a 400-person firm",
+   "cares": "what it costs, what it saves, what it replaces, and what could go wrong with the numbers"
+  },
+  {
+   "key": "CTO",
+   "who": "the CTO who also owns security",
+   "cares": "how it works, what runs where, what data leaves, what it depends on, and what is not proven"
+  },
+  {
+   "key": "COO",
+   "who": "the COO who runs the teams that would use it",
+   "cares": "how people would use it day to day, how to roll it out, and what happens when it fails"
+  },
+  {
+   "key": "OWNER",
+   "who": "the owner-manager of a 12-person business with no technical staff",
+   "cares": "whether you can understand it, try it in ten minutes, and whether it is for you"
+  }
+ ],
+ "readings": [
+  {
+   "who": "CFO",
+   "seconds": 3,
+   "status": 200,
+   "provider": "groq",
+   "profile": "groq-fast",
+   "model": "openai/gpt-oss-120b",
+   "reply": "- “**13 of 16 pass marks met · 3 missed and kept · 5 still sealing**” – the page never defines what a “pass mark” is, how it’s measured, or why the three missed items are “kept.”  \n- “**10,000 big‑model calls become 1,875**” – no cost per call, hardware utilisation, or workload assumptions are given, so the monetary savings cannot be calculated.  \n- “**Small sets. Each run is 30 to 96 questions, on one laptop with 16 GB of memory**” – no CPU/GPU specifications, inference latency, or scalability guidance for a 400‑person firm processing thousands of queries per day.  \n- “**The questions come from our own question maker. They are not a public test set**” – without an independent benchmark, the reported accuracy improvements may not generalise to real‑world data.  \n- “**No buyer walk is recorded for this version of the page**” – there is no third‑party validation or customer reference to confirm the claimed performance.  \n- “**The code is open, under the MIT licence. There is no licence fee**” – support, maintenance, and integration costs are not disclosed, leaving total ownership cost unclear.  \n- “**A tool that ran is not always the right tool. A model can call the wrong tool and get a wrong answer that passes**” – the risk of systematic tool‑selection errors is mentioned but no mitigation strategy or error‑rate estimate is provided.  \n- “**Memory keeps tool calls that were right, and shows the closest few to the next model**” – it is unclear how the memory size grows over time, what storage requirements are, and whether performance degrades as the knowledge base expands.",
+   "error": null
+  },
+  {
+   "who": "CTO",
+   "seconds": 4,
+   "status": 200,
+   "provider": "cohere",
+   "profile": "cohere-command",
+   "model": "command-a-plus-05-2026",
+   "reply": "We need to produce up to 8 real gaps: something unclear, missing, unconvincing, or a number you cannot interpret. One line each, starting with \"- \". Quote the words you mean. If the page is clear, write \"- none\". So we need to read the page and identify gaps.\n\nWe are the CTO who also owns security, skeptical, short of time. We need to list up to 8 real gaps. Gaps could be unclear claims, missing details, unconvincing evidence, ambiguous numbers, missing context, missing independent verification, missing performance metrics, missing cost details, missing security details, missing data about model training, missing reproducibility, missing details about memory retention, missing details about how the memory is used, missing details about the \"two must agree\" rule, missing details about the \"turn\" order, missing details about the \"question maker\", missing details about the \"tools\" and how they are tested, missing details about the \"big model\" being 7B vs 14B, missing details about the \"big model\" being local vs cloud, missing details about the \"big model\" cost, missing details about the \"big model\" being used only when small models disagree, missing details about the \"big model\" being used only for 18 of 96 questions, missing details about the \"big model\" being used only for 4 in second half, missing details about the \"big model\" being used only for 1 in smallest-first scenario, missing details about the \"big model\" being used only for 0 in two-model-agree scenario, missing details about the \"big model\" being used only for 0 in empty memory scenario, missing details about the \"big model\" being used only for 0 in round 3 scenario, missing details about the \"big model\" being used only for 0 in round 2 scenario, missing details about the \"big model\" being used only for 0 in round 1 scenario, missing details about the \"big model\" being used only for 0 in round 3 scenario, missing details about the \"big model\" being used only for 0 in round 2 scenario, missing details about the \"big model\" being used only for 0 in round 1 scenario. But we need to identify gaps, not just list everything.\n\nWe need to find up to 8 real gaps. Let's think about what is unclear or missing.\n\n1. The page claims \"The system sets the score. Not the size.\" but doesn't define what \"score\" means. Is it accuracy? It seems to be accuracy. But it's ambiguous. So gap: unclear definition of \"score\".\n\n2. The page says \"13 of 16 pass marks met · 3 missed and kept\". It lists pass marks H1, H2, I1, I2, I3, R1, R2, R3, R4, U1, U2, U3, V1, V2, V3, V4, B0, B1, B2, B3, B4. That's 21 pass marks? Actually they list 16 pass marks? Let's count: H1, H2, I1, I2, I3, R1, R2, R3, R4, U1, U2, U3, V1, V2, V3, V4 = 16. Then B0-B4 are additional? They are \"Said in advance\" about bigger model. So maybe the 16 are the main ones. The page says \"13 of 16 pass marks met\". So 3 missed: H1, U1, U2. Those are listed in red. So that's clear.\n\nBut the page also includes B0-B4 which are \"sealing now\". Those are not part of the 16? Possibly they are additional pass marks for bigger model. But it's unclear if they count toward the 16. So gap: ambiguous count of pass marks and inclusion of B0-B4.\n\n3. The page says \"The big model here is a 7B model on that laptop. It is not a large cloud model. No cloud model was measured.\" But later they talk about a bigger model (14B) and claim it will be measured. But they haven't measured it yet. So gap: missing measurement results for the 14B model.\n\n4. The page",
+   "error": null
+  },
+  {
+   "who": "COO",
+   "seconds": 5,
+   "status": 200,
+   "provider": "cohere",
+   "profile": "cohere-command",
+   "model": "command-a-plus-05-2026",
+   "reply": "We need to produce up to 8 real gaps: something unclear, missing, unconvincing, or a number you cannot interpret. One line each, starting with \"- \". Quote the words you mean. If the page is clear to you, write \"- none\". So we need to read the page and identify gaps.\n\nWe are the COO reading cold, sceptical, short of time. We need to list up to 8 real gaps. Gaps could be unclear claims, missing details, unconvincing evidence, ambiguous numbers, etc.\n\nWe need to quote the words we mean. So each line should start with \"- \" then a brief description of the gap, quoting the relevant text.\n\nWe need to ensure we have up to 8 lines. Could be fewer if we think less than 8. But we can list up to 8. Probably list 8.\n\nLet's scan the page for unclear or missing info.\n\n- The page claims \"13 of 16 pass marks met · 3 missed and kept\". But later they list pass marks H1, H2, I1, I2, I3, R1, R2, R3, R4, U1, U2, U3, V1, V2, V3, V4, B0, B1, B2, B3, B4. That's more than 16. Actually they have 21 pass marks? Let's count: H1, H2, I1, I2, I3, R1, R2, R3, R4, U1, U2, U3, V1, V2, V3, V4, B0, B1, B2, B3, B4 = 21. But they said 13 of 16 pass marks met. That seems inconsistent. So gap: unclear pass mark count.\n\n- The page says \"The tiny model (0.5B) with tools gets more right than the big model alone. 9 against 12 missed · kept\". But later they say \"The tiny model (0.5B) lost. It only called a tool 9 times in 30. The small model (1B) won.\" So the tiny model didn't beat the big model alone? Actually they claim it got more right than big model alone (9 vs 12 missed). But big model alone got 12 right out of 30? Actually big model alone got 12 of 30 right. So tiny model got 9 right, which is less than 12. So claim is contradictory. So gap: contradictory claim about tiny model beating big model.\n\n- The page says \"The big model here is a 7B model on that laptop. It is not a larger cloud model. No cloud model was measured.\" But they also mention a bigger model (14B) in B0-B4. So unclear: is the 14B model measured? It says \"sealing now\". So maybe not yet measured. Gap: unclear status of 14B model.\n\n- The page says \"The tiny model (0.5B) with tools gets more right than the big model alone. 9 against 12 missed · kept\". But later they say \"The tiny model (0.5B) lost. It only called a tool 9 times in 30.\" So the claim is contradictory. Already captured.\n\n- The page says \"The small model (1B) with tools gets more right than the big model alone. 24 against 18 met\". That seems fine.\n\n- The page says \"The tiny model (0.5B) with tools gets more right than the big model alone. 9 against 12 missed · kept\". But the big model alone got 12 right, tiny got 9, so it's not more right. So gap: contradictory claim.\n\n- The page says \"The tiny model (0.5B) with tools gets more right than the big model alone. 9 against 12 missed · kept\". But later they say \"The tiny model (0.5B) lost.\" So gap: contradictory claim.\n\n- The page says \"The tiny model (0.5B) with tools gets more right than the big model alone. 9 against 12 missed · kept\". But the big model alone got 12 right, tiny got 9, so it's not more right. So gap:",
+   "error": null
+  },
+  {
+   "who": "OWNER",
+   "seconds": 10,
+   "status": 200,
+   "provider": "cohere",
+   "profile": "cohere-command",
+   "model": "command-a-plus-05-2026",
+   "reply": "We need to produce up to 8 real gaps for the user: something unclear, missing, unconvincing, or a number you cannot interpret. One line each, starting with \"- \". Quote the words you mean. If the page is clear to you, write \"- none\". So we need to read the page and identify up to 8 gaps.\n\nWe are the owner-manager of a 12-person business with no technical staff. We care about whether we can understand it, try it in ten minutes, and whether it is for you. We are reading a product web page cold, for the first time. We are sceptical and short of time.\n\nWe need to list up to 8 real gaps: something unclear, missing, unconvincing, or a number you cannot interpret. One line each, starting with \"- \". Quote the words you mean.\n\nWe need to be concise, each line a gap. We can include quotes of the words we refer to.\n\nWe need to think about what a non-technical business owner would find unclear. The page is dense with technical details, many numbers, many sections. The user wants to know if they can understand it, try it in ten minutes, and whether it's for them.\n\nPotential gaps:\n\n- The page does not clearly state the cost or pricing model for the system. It mentions \"Your own numbers\" box but not actual pricing. Quote: \"Most teams pay for a big model on every question, by the call or by the seat.\" But no concrete numbers.\n\n- The page does not explain how to install or run the system on a laptop. It mentions \"run on your own hardware, offline\" but no step-by-step instructions.\n\n- The page does not provide a simple example of a question and answer flow that a non-technical user can try in ten minutes. It has a \"Try it yourself\" section but it's not obvious how to interact.\n\n- The page does not clearly define what \"tools\" are in plain language. It says \"tools are small pieces of real code. They multiply, count letters, find a weekday.\" But no concrete examples of tools for typical business tasks.\n\n- The page does not explain how the memory works and how it improves performance over time. It mentions \"memory keeps tool calls that were right\" but not how to see or manage it.\n\n- The page does not provide a clear summary of the benefits for each role (CEO, Finance, Operations, etc.) beyond bullet points. It might be unclear how the system helps each role.\n\n- The page does not give a clear answer to \"What does this system actually do for my business?\" It lists capabilities but not a business case.\n\n- The page does not explain the licensing and support terms clearly. It says \"open code, under the MIT licence\" but no mention of support cost or SLA.\n\n- The page does not provide a clear way to see the results of the \"Try it yourself\" demo. It says \"Press Run it. The tool runs here, in your browser.\" But no UI description.\n\n- The page does not explain how the \"two models must agree\" rule works in practice and why it matters for accuracy.\n\n- The page does not give a clear answer to \"How many big-model calls will I need per month?\" It gives an example: \"10,000 big-model calls become 1,875.\" But not how to calculate for a given volume.\n\n- The page does not explain the difference between the \"tiny model\" and \"small model\" in terms of performance and cost.\n\n- The page does not provide a clear conclusion or recommendation for a small business.\n\nWe need to pick up to 8 gaps. Choose the most salient for a non-technical business owner.\n\nPotential gaps:\n\n1. Unclear cost/pricing: \"Most teams pay for a big model on every question, by the call or by the seat.\" No concrete numbers.\n\n2. Missing step-by-step installation/run instructions: \"It runs on your own hardware, offline.\" No guide.\n\n3. Unclear how to try it in ten minutes: \"Press Run it. The tool runs here, in your browser.\" No UI description.\n\n4. Unclear what \"tools\" are for typical business tasks: \"tools are small pieces of real code. They multiply, count letters, find a weekday.\" No examples.\n\n5. Unclear benefit summary for each role: bullet points but not explained how it helps.\n\n6. Unclear overall",
+   "error": null
+  }
+ ],
+ "finished": "2026-12-02T15:48:41.940Z"
+}

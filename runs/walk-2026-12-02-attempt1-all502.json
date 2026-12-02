@@ -1,0 +1,74 @@
+{
+ "page": "C:\\Users\\sjgan\\house-work\\sovereign-reach\\index.html",
+ "sha256": "5d1a5f9a8d74f26de849aaa72dfd7c09ac961c7c35b1f51dff54e02e06db2bac",
+ "chars": 17487,
+ "router": "http://127.0.0.1:17350",
+ "job": "longread",
+ "public": true,
+ "started": "2026-12-02T15:46:46.291Z",
+ "personas": [
+  {
+   "key": "CFO",
+   "who": "the CFO of a 400-person firm",
+   "cares": "what it costs, what it saves, what it replaces, and what could go wrong with the numbers"
+  },
+  {
+   "key": "CTO",
+   "who": "the CTO who also owns security",
+   "cares": "how it works, what runs where, what data leaves, what it depends on, and what is not proven"
+  },
+  {
+   "key": "COO",
+   "who": "the COO who runs the teams that would use it",
+   "cares": "how people would use it day to day, how to roll it out, and what happens when it fails"
+  },
+  {
+   "key": "OWNER",
+   "who": "the owner-manager of a 12-person business with no technical staff",
+   "cares": "whether you can understand it, try it in ten minutes, and whether it is for you"
+  }
+ ],
+ "readings": [
+  {
+   "who": "CFO",
+   "seconds": 9,
+   "status": 502,
+   "provider": null,
+   "profile": null,
+   "model": null,
+   "reply": null,
+   "error": "all providers in the chain failed or are unavailable"
+  },
+  {
+   "who": "CTO",
+   "seconds": 4,
+   "status": 502,
+   "provider": null,
+   "profile": null,
+   "model": null,
+   "reply": null,
+   "error": "all providers in the chain failed or are unavailable"
+  },
+  {
+   "who": "COO",
+   "seconds": 2,
+   "status": 502,
+   "provider": null,
+   "profile": null,
+   "model": null,
+   "reply": null,
+   "error": "all providers in the chain failed or are unavailable"
+  },
+  {
+   "who": "OWNER",
+   "seconds": 4,
+   "status": 502,
+   "provider": null,
+   "profile": null,
+   "model": null,
+   "reply": null,
+   "error": "all providers in the chain failed or are unavailable"
+  }
+ ],
+ "finished": "2026-12-02T15:47:05.978Z"
+}

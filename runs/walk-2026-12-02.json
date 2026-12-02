@@ -1,0 +1,75 @@
+{
+ "page": "C:\\Users\\sjgan\\house-work\\sovereign-reach\\index.html",
+ "sha256": "5d1a5f9a8d74f26de849aaa72dfd7c09ac961c7c35b1f51dff54e02e06db2bac",
+ "paceSeconds": 65,
+ "chars": 17487,
+ "router": "http://127.0.0.1:17350",
+ "job": "longread",
+ "public": true,
+ "started": "2026-12-02T15:49:32.082Z",
+ "personas": [
+  {
+   "key": "CFO",
+   "who": "the CFO of a 400-person firm",
+   "cares": "what it costs, what it saves, what it replaces, and what could go wrong with the numbers"
+  },
+  {
+   "key": "CTO",
+   "who": "the CTO who also owns security",
+   "cares": "how it works, what runs where, what data leaves, what it depends on, and what is not proven"
+  },
+  {
+   "key": "COO",
+   "who": "the COO who runs the teams that would use it",
+   "cares": "how people would use it day to day, how to roll it out, and what happens when it fails"
+  },
+  {
+   "key": "OWNER",
+   "who": "the owner-manager of a 12-person business with no technical staff",
+   "cares": "whether you can understand it, try it in ten minutes, and whether it is for you"
+  }
+ ],
+ "readings": [
+  {
+   "who": "CFO",
+   "seconds": 22,
+   "status": 200,
+   "provider": "groq",
+   "profile": "groq-fast",
+   "model": "openai/gpt-oss-120b",
+   "reply": "- “What one big‑model call costs you” – the page never gives an actual dollar (or energy) cost per call, so you can’t translate the claimed reduction in big‑model calls into real savings.  \n- “Write a tool for each sum that work needs” – there is no estimate of the development time, staffing or maintenance cost to create and keep these tools up‑to‑date.  \n- “The big model here is a 7B model on that laptop. It is not a large cloud model.” – no comparison is provided between running a 7B locally and the typical cloud‑based models you may already be paying for, leaving the cost‑benefit unclear.  \n- “The questions come from our own question maker. They are not a public test set.” – without an independent, industry‑standard benchmark you can’t gauge how the accuracy will hold up on your actual workloads.  \n- “A model can call the wrong tool and get a wrong answer that passes.” – the probability of this happening and its potential financial impact are not quantified.  \n- “No buyer walk is recorded for this version of the page.” – there is no third‑party validation or case study to prove the system works in a production environment.  \n- “Small sets. Each run is 30 to 96 questions, on one laptop with 16 GB of memory.” – no information on scalability, throughput, or how performance changes with larger volumes typical of a 400‑person firm.  \n- “Support is agreed per deployment, in each deployment's agreement.” – the terms, response times, and cost of that support are not disclosed, making it hard to assess total ownership expense.",
+   "error": null
+  },
+  {
+   "who": "CTO",
+   "seconds": 4,
+   "status": 200,
+   "provider": "groq",
+   "profile": "groq-fast",
+   "model": "openai/gpt-oss-120b",
+   "reply": "- “It runs on your own hardware, offline. No data leaves the building.” Yet the demo runs “in your browser” – it’s unclear whether any telemetry, model binaries, or tool code are fetched from external servers.  \n- “The models run locally through Ollama, set to give the same reply each time.” How are the model files obtained, verified, and licensed? No download source or checksum is provided.  \n- “The code is open, under the MIT licence.” No repository URL or commit hash is given, so the exact version used for the published numbers cannot be inspected or audited.  \n- “10,000 big‑model calls become 1,875.” The basis for this cost‑reduction figure (pricing model, per‑call cost, hardware assumptions) is not explained.  \n- “The memory … shows the closest few to the next model.” The similarity metric, number of “closest” entries kept, and any weighting scheme are omitted.  \n- “Two must agree… An answer is kept only when",
+   "error": null
+  },
+  {
+   "who": "COO",
+   "seconds": 2,
+   "status": 200,
+   "provider": "groq",
+   "profile": "groq-fast",
+   "model": "openai/gpt-oss-120b",
+   "reply": "- “The questions come from our own question maker. They are not a public test set.” – No independent, real‑world benchmark or third‑party validation of accuracy.  \n- “What one big‑model call costs you … 10,000 big‑model calls become 1,875.” – No actual monetary cost figures or pricing assumptions are given, so ROI can’t be calculated.  \n- “Write a tool for each sum that work needs. A tool is a few lines of code.” – No estimate of the engineering effort, maintenance burden, or coverage required for a production workload.  \n- “Small sets. Each run is 30 to 96 questions, on one laptop with 16 GB of memory.” – No guidance on how the system scales to thousands or millions of daily queries or to larger hardware environments.  \n- “Two must agree … An answer is kept only when two different models make the same call.” – No latency or throughput numbers showing the impact of the agreement step on response time.  \n- “What can go wrong … 3 pass marks were missed: H1, U1, U2.” – No quantitative failure‑rate summary (e.g., % of queries that end up unanswered or wrong) across all runs.  \n- “The memory Keeps tool calls that were right, and shows the closest few to the next model.” – No details on memory size limits, eviction policy, or how performance degrades as the memory grows.  \n- “The code is open, under the MIT licence. There is no licence fee.” – No information on support SLAs, update cadence, or who is responsible for fixing bugs discovered in production.",
+   "error": null
+  },
+  {
+   "who": "OWNER",
+   "seconds": 3,
+   "status": 200,
+   "provider": "groq",
+   "profile": "groq-fast",
+   "model": "openai/gpt-oss-120b",
+   "reply": "- “The tools … multiply, count letters, find a weekday.” – No clear definition of what a “tool” is, how it’s created, or what programming skill is required to build one for our own business processes.  \n- “Questions a month … 10,000 big‑model calls become 1,875.” – The calculation behind this reduction is never explained; we can’t tell what cost savings this actually translates to for our budget.  \n- “13 of 16 pass marks met · 3 missed and kept.” – The term “pass marks” is never defined, nor is it obvious what a “missed and kept” result means for reliability.  \n- “Four steps. No sign‑up. … Press Run it. The tool runs here, in your browser.” – It’s unclear what software or environment is required (e.g., Ollama, Node.js) and whether a non‑technical employee can actually execute this without installing extra components.  \n- “The memory Keeps tool calls that were right, and shows the closest few to the next model.” – No description of how the memory is stored, how large it grows, or whether it needs ongoing maintenance or storage capacity.  \n- “What you pay now, and what changes … Most teams pay for a big model on every question, by the call or by the seat.” – No concrete pricing information is given for the small models, the big model, or the licensing of the open‑source code, so we can’t estimate total cost of ownership.  \n- “A tool that ran is not always the right tool. A model can call the wrong tool and get a wrong answer that passes.” – No mitigation strategy or error‑handling guidance is provided, leaving us unsure how to detect or correct such failures in production.  \n- “The code is open, under the MIT licence. Support is agreed per deployment, in each deployment's agreement.” – It’s vague what level of support is actually available, how quickly issues are resolved, and what the support contract would cost for a 12‑person business with no technical staff.",
+   "error": null
+  }
+ ],
+ "finished": "2026-12-02T15:53:18.571Z"
+}
