@@ -15,6 +15,7 @@ import { tonight } from './tasks.mjs';
 const read = (p) => readFileSync(new URL('./' + p, import.meta.url), 'utf8').split('\r\n').join('\n');
 const fmt = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
 const CREDIT = 'Powered by the Konomi architecture, created by Thomas Frumkin.';
+const CREDIT_GARY = 'DSI (Distributed Synthetic Intelligence) and GEP by Gary W. Floyd, Lumiea Systems Research Division — ThunderStruck Service LLC.';
 const SUPPLIER = '<a href="https://www.ai-nativesolutions.com">AI Native Solutions</a>';
 const REPO = 'https://github.com/sjgant80-hub/sovereign-reach';
 const CSP = "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'";
@@ -252,7 +253,7 @@ ${LOCAL_CSS.trim()}
   <div class="wrap">
     <p class="kline reveal">How it works</p>
     <h2 class="claim reveal">The model points. <b>The tool answers.</b></h2>
-    <p class="lede reveal">A model that works a sum out in its head can be sure and wrong. So this one is not asked to. It picks a tool, and code does the rest.</p>
+    <p class="lede reveal">A model that works a sum out in its head can be sure and wrong. It picks a tool and code does the rest.</p>
     ${flow}
     ${trace}
     <details class="fold reveal" id="built"><summary>How it is built: eight small parts, one job each</summary><div class="in">
@@ -265,7 +266,7 @@ ${LOCAL_CSS.trim()}
   <div class="wrap">
     <p class="kline reveal">Pass marks made public before each run</p>
     <h2 class="claim reveal">${met} of ${bars.length} met. <b>${missed ? `${missed} missed, and kept.` : 'None missed.'}</b></h2>
-    <p class="lede reveal">A pass mark is a number a run had to reach, made public first. Code checks it. Missed and kept: the run fell short, and stays here in red.</p>
+    <p class="lede reveal">A pass mark is a number a run had to reach, made public first. Code checks it. Missed and kept: the run fell short and stays in red.</p>
     <div class="stack reveal">${marksHtml}</div>
   </div>
 </section>
@@ -344,14 +345,14 @@ ${P.detail}
       <tr><td class="mono">saving.mjs</td><td>The sum behind Your own numbers.</td></tr>
       <tr><td class="mono">proof.mjs</td><td>Works out every pass mark on this page again from the run files.</td></tr>
       <tr><td class="mono">measure, inherit, revolver 1 to 3</td><td>The scripts that made each run. Running them needs Ollama and the models.</td></tr></table></div>
-      <p>Each of the first four is tested, and its tests are attacked with small code changes on every push. <a href="${REPO}">Read the code ↗</a></p></div></details>
+      <p>Each of the first four is tested, and its tests are attacked with small code changes on every push. <a href="${REPO}">Read the code ↗</a></p><p class="credits">${CREDIT} ${CREDIT_GARY}</p></div></details>
   </div>
 </section>
 
 <footer>
   <div class="wrap frow">
-    <div><div class="brand">Sovereign Reach</div><div class="fnote">Built by Kar · MIT licence (holder Simon Gant) · supplied by ${SUPPLIER}<br>${CREDIT}<br>Design credit: Gary W. Floyd, Lumiea Systems Research Division — ThunderStruck Service LLC — "NEXUS — Distributed Synthetic Intelligence: Architecture, Ethics, and the GEP-Native Mind," 2026.</div></div>
-    <div class="taglist"><span>›</span> The tool answers. The model points.<br><span>›</span> Every miss is kept.</div>
+    <div><div class="brand">Sovereign Reach</div><div class="fnote">Built by Kar · MIT licence (holder Simon Gant) · supplied by ${SUPPLIER}<br>${CREDIT}<br>${CREDIT_GARY}<br>Design credit: Gary W. Floyd, Lumiea Systems Research Division — ThunderStruck Service LLC — "NEXUS — Distributed Synthetic Intelligence: Architecture, Ethics, and the GEP-Native Mind," 2026.</div></div>
+    
   </div>
 </footer>
 <script type="module">
